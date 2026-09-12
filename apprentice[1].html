@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apprentice Guide | Pipewise</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #172033;
+        }
+
+        header {
+            background: white;
+            padding: 22px 30px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .brand {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .company-bar {
+            background: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .company-name {
+            color: #697386;
+            font-size: 22px;
+        }
+
+        .role {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 60px 28px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #697386;
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        .search-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #e1e5eb;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .search-card label {
+            display: block;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        #problem-search {
+            width: 100%;
+            padding: 18px;
+            font-size: 20px;
+            border: 1px solid #d5dae2;
+            border-radius: 12px;
+            outline: none;
+        }
+
+        #problem-search:focus {
+            border-color: #334155;
+        }
+
+        .search-button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 18px;
+            background: #30384d;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background: #20283a;
+        }
+
+        .hint {
+            color: #9aa3b2;
+            margin-top: 16px;
+            font-size: 17px;
+        }
+
+        .results-section {
+            margin-top: 45px;
+        }
+
+        .results-header {
+            font-size: 21px;
+            color: #697386;
+            margin-bottom: 20px;
+        }
+
+        .knowledge-card {
+            background: white;
+            padding: 28px;
+            margin-bottom: 20px;
+            border-radius: 18px;
+            border: 1px solid #e1e5eb;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .knowledge-card h3 {
+            font-size: 26px;
+            margin: 0 0 10px;
+        }
+
+        .knowledge-card p {
+            color: #697386;
+            font-size: 19px;
+            line-height: 1.5;
+        }
+
+        .knowledge-meta {
+            color: #8a93a3;
+            margin: 20px 0;
+        }
+
+        .view-guidance-button {
+            background: #30384d;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .view-guidance-button:hover {
+            background: #20283a;
+        }
+
+        .knowledge-empty {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #e1e5eb;
+        }
+
+        .knowledge-empty h3 {
+            font-size: 24px;
+        }
+
+        .knowledge-empty p {
+            color: #697386;
+            font-size: 18px;
+        }
+
+        .notice {
+            margin-top: 45px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e1e5eb;
+            color: #697386;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px 25px;
+            }
+
+            .brand {
+                font-size: 26px;
+            }
+
+            .company-bar {
+                padding: 25px;
+            }
+
+            .company-name,
+            .role {
+                font-size: 18px;
+            }
+
+            main {
+                padding: 45px 20px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .search-card {
+                padding: 25px;
+            }
+
+            .search-card label {
+                font-size: 19px;
+            }
+
+            #problem-search {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <header>
+        <div class="brand">
+            Pipewise
+        </div>
+    </header>
+
+
+    <div class="company-bar">
+
+        <div class="company-name">
+            Your Plumbing Company
+        </div>
+
+        <div class="role">
+            Apprentice
+        </div>
+
+    </div>
+
+
+    <main>
+
+        <section class="hero">
+
+            <h1>
+                How can we help?
+            </h1>
+
+            <p>
+                Search your company's plumbing knowledge for
+                guidance from experienced team members.
+            </p>
+
+        </section>
+
+
+        <section class="search-card">
+
+            <label for="problem-search">
+                What problem are you dealing with?
+            </label>
+
+            <input
+                type="text"
+                id="problem-search"
+                placeholder="Example: Water heater leak"
+            >
+
+            <button
+                type="button"
+                class="search-button"
+            >
+                Search
+            </button>
+
+            <div class="hint">
+                Describe the problem in your own words.
+            </div>
+
+        </section>
+
+
+        <section class="results-section">
+
+            <div id="apprentice-results">
+
+                <p class="results-header">
+                    Relevant company knowledge
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <div class="notice">
+
+            Company knowledge is intended to support field
+            training and decision-making. Apprentices should
+            follow company procedures and ask a qualified
+            senior plumber when unsure.
+
+        </div>
+
+    </main>
+
+
+    <!-- APP JS -->
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

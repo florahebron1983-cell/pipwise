@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Pipewise — Plumbing Business Software</title>
+
+  <meta
+    name="description"
+    content="Pipewise helps plumbing businesses manage customers, inspections, jobs and follow-ups in one workspace."
+  >
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+      background: #ffffff;
+      color: #101828;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+
+      background: rgba(255,255,255,0.94);
+
+      backdrop-filter: blur(14px);
+
+      border-bottom: 1px solid #eaecf0;
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      height: 74px;
+
+      margin: auto;
+      padding: 0 24px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .brand span {
+      color: #2563eb;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #667085;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .signin {
+      padding: 10px 16px;
+
+      color: #344054;
+
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-cta {
+      padding: 11px 19px;
+
+      background: #101828;
+      color: white;
+
+      border-radius: 9px;
+
+      font-size: 14px;
+      font-weight: 700;
+
+      transition: 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: #2563eb;
+    }
+
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      max-width: 1180px;
+
+      margin: auto;
+
+      padding:
+        105px 24px
+        90px;
+
+      display: grid;
+
+      grid-template-columns:
+        1.05fr
+        0.95fr;
+
+      gap: 70px;
+
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 7px 12px;
+
+      background: #eff6ff;
+
+      color: #2563eb;
+
+      border: 1px solid #dbeafe;
+
+      border-radius: 30px;
+
+      font-size: 13px;
+      font-weight: 700;
+
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: #22c55e;
+    }
+
+    .hero h1 {
+      max-width: 690px;
+
+      font-size:
+        clamp(43px, 5.5vw, 70px);
+
+      line-height: 1.02;
+
+      letter-spacing: -3px;
+
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: #2563eb;
+    }
+
+    .hero-description {
+      max-width: 600px;
+
+      color: #667085;
+
+      font-size: 18px;
+
+      line-height: 1.7;
+
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      padding: 14px 24px;
+
+      background: #101828;
+      color: white;
+
+      border-radius: 10px;
+
+      font-size: 15px;
+      font-weight: 700;
+
+      transition: 0.2s;
+    }
+
+    .primary-btn:hover {
+      background: #2563eb;
+
+      transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+      padding: 14px 24px;
+
+      background: white;
+      color: #344054;
+
+      border: 1px solid #d0d5dd;
+
+      border-radius: 10px;
+
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .secondary-btn:hover {
+      color: #2563eb;
+
+      border-color: #93c5fd;
+    }
+
+
+    /* =========================
+       HERO PRODUCT CARD
+    ========================= */
+
+    .product-card {
+      padding: 18px;
+
+      background: #f8fafc;
+
+      border: 1px solid #e4e7ec;
+
+      border-radius: 20px;
+
+      box-shadow:
+        0 25px 70px
+        rgba(16,24,40,0.10);
+    }
+
+    .browser-bar {
+      height: 40px;
+
+      display: flex;
+      align-items: center;
+
+      gap: 7px;
+
+      border-bottom:
+        1px solid #e4e7ec;
+
+      margin-bottom: 18px;
+    }
+
+    .browser-dot {
+      width: 9px;
+      height: 9px;
+
+      border-radius: 50%;
+
+      background: #d0d5dd;
+    }
+
+    .browser-title {
+      margin-left: 8px;
+
+      color: #667085;
+
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .workspace-title {
+      padding: 18px;
+
+      background: white;
+
+      border: 1px solid #eaecf0;
+
+      border-radius: 13px;
+
+      margin-bottom: 12px;
+    }
+
+    .workspace-title small {
+      color: #667085;
+      font-size: 12px;
+    }
+
+    .workspace-title h3 {
+      margin-top: 4px;
+
+      font-size: 21px;
+    }
+
+    .workspace-grid {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 12px;
+    }
+
+    .workspace-card {
+      padding: 18px;
+
+      background: white;
+
+      border:
+        1px solid #eaecf0;
+
+      border-radius: 13px;
+    }
+
+    .card-letter {
+      width: 36px;
+      height: 36px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 10px;
+
+      background: #eff6ff;
+
+      color: #2563eb;
+
+      font-weight: 800;
+
+      margin-bottom: 12px;
+    }
+
+    .workspace-card:nth-child(2)
+    .card-letter {
+      background: #ecfdf3;
+      color: #16a34a;
+    }
+
+    .workspace-card h4 {
+      font-size: 15px;
+    }
+
+    .workspace-card p {
+      color: #98a2b3;
+
+      font-size: 12px;
+
+      margin-top: 4px;
+    }
+
+
+    /* =========================
+       TRUST STRIP
+    ========================= */
+
+    .trust-strip {
+      border-top: 1px solid #f0f2f5;
+      border-bottom: 1px solid #f0f2f5;
+
+      background: #ffffff;
+    }
+
+    .trust-inner {
+      max-width: 1180px;
+
+      margin: auto;
+
+      padding: 25px 24px;
+
+      text-align: center;
+
+      color: #667085;
+
+      font-size: 14px;
+    }
+
+
+    /* =========================
+       FEATURES
+    ========================= */
+
+    .features {
+      background: #f8fafc;
+
+      padding: 100px 24px;
+    }
+
+    .section-inner {
+      max-width: 1180px;
+
+      margin: auto;
+    }
+
+    .section-heading {
+      max-width: 700px;
+
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      color: #2563eb;
+
+      font-size: 12px;
+      font-weight: 800;
+
+      text-transform: uppercase;
+
+      letter-spacing: 1.2px;
+
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 43px;
+
+      line-height: 1.12;
+
+      letter-spacing: -1.8px;
+
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: #667085;
+
+      font-size: 17px;
+    }
+
+    .feature-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 29px;
+
+      background: white;
+
+      border: 1px solid #eaecf0;
+
+      border-radius: 17px;
+
+      transition: 0.22s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+
+      box-shadow:
+        0 18px 40px
+        rgba(16,24,40,0.08);
+    }
+
+    .feature-icon {
+      width: 45px;
+      height: 45px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 12px;
+
+      background: #eff6ff;
+
+      color: #2563eb;
+
+      font-size: 18px;
+      font-weight: 800;
+
+      margin-bottom: 20px;
+    }
+
+    .feature-card:nth-child(2)
+    .feature-icon {
+      background: #fff7ed;
+      color: #ea580c;
+    }
+
+    .feature-card:nth-child(3)
+    .feature-icon {
+      background: #ecfdf3;
+      color: #16a34a;
+    }
+
+    .feature-card:nth-child(4)
+    .feature-icon {
+      background: #f5f3ff;
+      color: #7c3aed;
+    }
+
+    .feature-card:nth-child(5)
+    .feature-icon {
+      background: #fdf2f8;
+      color: #db2777;
+    }
+
+    .feature-card:nth-child(6)
+    .feature-icon {
+      background: #ecfeff;
+      color: #0891b2;
+    }
+
+    .feature-card h3 {
+      font-size: 19px;
+
+      margin-bottom: 9px;
+    }
+
+    .feature-card p {
+      color: #667085;
+
+      font-size: 14px;
+
+      line-height: 1.7;
+    }
+
+    .planned {
+      display: inline-block;
+
+      margin-top: 14px;
+
+      padding: 4px 8px;
+
+      background: #f2f4f7;
+
+      color: #667085;
+
+      border-radius: 6px;
+
+      font-size: 10px;
+      font-weight: 700;
+
+      text-transform: uppercase;
+    }
+
+
+    /* =========================
+       INSPECTION FEATURE
+    ========================= */
+
+    .inspection-section {
+      padding: 105px 24px;
+
+      background: white;
+    }
+
+    .inspection-grid {
+      max-width: 1180px;
+
+      margin: auto;
+
+      display: grid;
+
+      grid-template-columns:
+        0.9fr 1.1fr;
+
+      gap: 80px;
+
+      align-items: center;
+    }
+
+    .inspection-content h2 {
+      font-size: 43px;
+
+      line-height: 1.12;
+
+      letter-spacing: -1.8px;
+
+      margin-bottom: 18px;
+    }
+
+    .inspection-content h2 span {
+      color: #2563eb;
+    }
+
+    .inspection-content p {
+      color: #667085;
+
+      font-size: 17px;
+
+      line-height: 1.7;
+
+      margin-bottom: 25px;
+    }
+
+    .inspection-list {
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 13px;
+    }
+
+    .inspection-item {
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      color: #344054;
+
+      font-size: 14px;
+
+      font-weight: 600;
+    }
+
+    .check {
+      width: 25px;
+      height: 25px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: #ecfdf3;
+
+      color: #16a34a;
+
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .inspection-panel {
+      padding: 25px;
+
+      background: #f8fafc;
+
+      border: 1px solid #e4e7ec;
+
+      border-radius: 20px;
+    }
+
+    .inspection-panel-header {
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      margin-bottom: 18px;
+    }
+
+    .inspection-panel-header h3 {
+      font-size: 18px;
+    }
+
+    .inspection-status {
+      padding: 5px 9px;
+
+      border-radius: 20px;
+
+      background: #eff6ff;
+
+      color: #2563eb;
+
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .inspection-row {
+      padding: 16px;
+
+      background: white;
+
+      border: 1px solid #eaecf0;
+
+      border-radius: 12px;
+
+      margin-bottom: 10px;
+    }
+
+    .inspection-row small {
+      color: #98a2b3;
+
+      font-size: 11px;
+    }
+
+    .inspection-row strong {
+      display: block;
+
+      margin-top: 3px;
+
+      font-size: 14px;
+    }
+
+
+    /* =========================
+       WORKFLOW
+    ========================= */
+
+    .workflow {
+      padding: 100px 24px;
+
+      background: #f8fafc;
+
+      border-top: 1px solid #f0f2f5;
+    }
+
+    .workflow-grid {
+      max-width: 1000px;
+
+      margin: 50px auto 0;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(4, 1fr);
+
+      gap: 16px;
+    }
+
+    .step {
+      position: relative;
+
+      padding: 24px;
+
+      background: white;
+
+      border:
+        1px solid #eaecf0;
+
+      border-radius: 15px;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      background: #101828;
+      color: white;
+
+      border-radius: 9px;
+
+      font-size: 13px;
+      font-weight: 800;
+
+      margin-bottom: 18px;
+    }
+
+    .step h3 {
+      font-size: 16px;
+
+      margin-bottom: 7px;
+    }
+
+    .step p {
+      color: #667085;
+
+      font-size: 13px;
+    }
+
+
+    /* =========================
+       CTA
+    ========================= */
+
+    .cta {
+      max-width: 1180px;
+
+      margin: auto;
+
+      padding: 100px 24px;
+    }
+
+    .cta-box {
+      position: relative;
+
+      overflow: hidden;
+
+      padding: 70px 30px;
+
+      text-align: center;
+
+      background: #101828;
+
+      border-radius: 23px;
+    }
+
+    .cta-box::before {
+      content: "";
+
+      position: absolute;
+
+      width: 300px;
+      height: 300px;
+
+      border-radius: 50%;
+
+      background: #2563eb;
+
+      opacity: 0.12;
+
+      top: -170px;
+      right: -80px;
+    }
+
+    .cta-box h2 {
+      position: relative;
+
+      color: white;
+
+      font-size: 42px;
+
+      line-height: 1.15;
+
+      letter-spacing: -1.5px;
+
+      margin-bottom: 15px;
+    }
+
+    .cta-box p {
+      position: relative;
+
+      max-width: 600px;
+
+      margin: auto auto 28px;
+
+      color: #98a2b3;
+
+      font-size: 16px;
+    }
+
+    .cta-button {
+      position: relative;
+
+      display: inline-block;
+
+      padding: 14px 25px;
+
+      background: white;
+
+      color: #101828;
+
+      border-radius: 10px;
+
+      font-weight: 700;
+    }
+
+    .cta-button:hover {
+      color: #2563eb;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      border-top: 1px solid #eaecf0;
+
+      padding: 30px 24px;
+
+      color: #667085;
+
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+
+      margin: auto;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+    }
+
+    .footer-brand {
+      color: #101828;
+
+      font-size: 18px;
+
+      font-weight: 800;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 900px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+
+        padding-top: 70px;
+
+        gap: 50px;
+      }
+
+      .inspection-grid {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+      }
+
+      .feature-grid {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+
+      .workflow-grid {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+
+    }
+
+
+    @media (max-width: 560px) {
+
+      .nav-inner {
+        padding: 0 18px;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .brand {
+        font-size: 22px;
+      }
+
+      .hero {
+        padding:
+          65px 20px
+          70px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .primary-btn,
+      .secondary-btn {
+        width: 100%;
+
+        text-align: center;
+      }
+
+      .features {
+        padding: 70px 20px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading h2,
+      .inspection-content h2 {
+        font-size: 34px;
+      }
+
+      .inspection-section {
+        padding: 70px 20px;
+      }
+
+      .workflow {
+        padding: 70px 20px;
+      }
+
+      .workflow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta {
+        padding: 70px 20px;
+      }
+
+      .cta-box {
+        padding: 50px 22px;
+      }
+
+      .cta-box h2 {
+        font-size: 32px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+
+        gap: 8px;
+
+        text-align: center;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+
+  <nav class="navbar">
+
+    <div class="nav-inner">
+
+      <a
+        href="index.html"
+        class="brand"
+      >
+        Pipe<span>wise</span>
+      </a>
+
+
+      <div class="nav-links">
+
+        <a href="#features">
+          Features
+        </a>
+
+        <a href="#inspection">
+          Inspection
+        </a>
+
+        <a href="#workflow">
+          How it works
+        </a>
+
+      </div>
+
+
+      <div class="nav-actions">
+
+        <a
+          href="login.html"
+          class="signin"
+        >
+          Sign in
+        </a>
+
+        <a
+          href="login.html"
+          class="nav-cta"
+        >
+          Get started
+        </a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <main>
+
+    <section class="hero">
+
+      <div>
+
+        <div class="eyebrow">
+
+          <span class="status-dot"></span>
+
+          Built for plumbing businesses
+
+        </div>
+
+
+        <h1>
+
+          One workspace for
+          <span>better plumbing operations.</span>
+
+        </h1>
+
+
+        <p class="hero-description">
+
+          Pipewise helps plumbing businesses
+          organize customers, inspections, jobs
+          and follow-ups in one simple workspace.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+          <a
+            href="login.html"
+            class="primary-btn"
+          >
+            Get started
+          </a>
+
+
+          <a
+            href="#features"
+            class="secondary-btn"
+          >
+            Explore features
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- Product preview -->
+
+      <div class="product-card">
+
+        <div class="browser-bar">
+
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+
+          <span class="browser-title">
+            Pipewise workspace
+          </span>
+
+        </div>
+
+
+        <div class="workspace-title">
+
+          <small>
+            Business workspace
+          </small>
+
+          <h3>
+            Manage your work
+          </h3>
+
+        </div>
+
+
+        <div class="workspace-grid">
+
+
+          <div class="workspace-card">
+
+            <div class="card-letter">
+              C
+            </div>
+
+            <h4>
+              Customers
+            </h4>
+
+            <p>
+              Customer information
+            </p>
+
+          </div>
+
+
+          <div class="workspace-card">
+
+            <div class="card-letter">
+              I
+            </div>
+
+            <h4>
+              Inspections
+            </h4>
+
+            <p>
+              Plumbing inspections
+            </p>
+
+          </div>
+
+
+          <div class="workspace-card">
+
+            <div class="card-letter">
+              J
+            </div>
+
+            <h4>
+              Jobs
+            </h4>
+
+            <p>
+              Active plumbing work
+            </p>
+
+          </div>
+
+
+          <div class="workspace-card">
+
+            <div class="card-letter">
+              F
+            </div>
+
+            <h4>
+              Follow-ups
+            </h4>
+
+            <p>
+              Customer follow-ups
+            </p>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         STRIP
+    ========================== -->
+
+    <div class="trust-strip">
+
+      <div class="trust-inner">
+
+        Built around the everyday workflow
+        of a plumbing business.
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         FEATURES
+    ========================== -->
+
+    <section
+      class="features"
+      id="features"
+    >
+
+      <div class="section-inner">
+
+
+        <div class="section-heading">
+
+          <div class="section-label">
+            Core features
+          </div>
+
+          <h2>
+            Everything in one
+            focused workspace.
+          </h2>
+
+          <p>
+            Pipewise keeps the important parts
+            of your plumbing operation connected.
+          </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+
+          <!-- Customer -->
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              C
+            </div>
+
+            <h3>
+              Customer Management
+            </h3>
+
+            <p>
+              Store and organize customer details
+              so your team can quickly find the
+              information they need.
+            </p>
+
+          </article>
+
+
+          <!-- Inspection -->
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              I
+            </div>
+
+            <h3>
+              Plumbing Inspections
+            </h3>
+
+            <p>
+              Record inspection information and
+              connect plumbing issues to the
+              right customer and job.
+            </p>
+
+          </article>
+
+
+          <!-- Jobs -->
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              J
+            </div>
+
+            <h3>
+              Job Management
+            </h3>
+
+            <p>
+              Organize plumbing jobs and keep
+              work connected to the customer
+              and inspection.
+            </p>
+
+          </article>
+
+
+          <!-- Followups -->
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              F
+            </div>
+
+            <h3>
+              Follow-ups
+            </h3>
+
+            <p>
+              Keep track of customers who need
+              another call, message or follow-up.
+            </p>
+
+          </article>
+
+
+          <!-- Photos -->
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              P
+            </div>
+
+            <h3>
+              Inspection Photos
+            </h3>
+
+            <p>
+              Keep relevant inspection and job
+              photos connected to your business
+              records.
+            </p>
+
+          </article>
+
+
+          <!-- Auth -->
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              S
+            </div>
+
+            <h3>
+              Secure Workspace
+            </h3>
+
+            <p>
+              Sign in securely and access your
+              business workspace through
+              authenticated accounts.
+            </p>
+
+          </article>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         INSPECTION
+    ========================== -->
+
+    <section
+      class="inspection-section"
+      id="inspection"
+    >
+
+      <div class="inspection-grid">
+
+
+        <div class="inspection-content">
+
+          <div class="section-label">
+            The Pipewise workflow
+          </div>
+
+
+          <h2>
+
+            Turn a plumbing
+            <span>inspection</span>
+            into organized work.
+
+          </h2>
+
+
+          <p>
+
+            Pipewise is designed around the
+            real workflow of a plumbing business —
+            from customer information to inspection,
+            job and follow-up.
+
+          </p>
+
+
+          <div class="inspection-list">
+
+            <div class="inspection-item">
+
+              <span class="check">✓</span>
+
+              Connect inspection to a customer
+
+            </div>
+
+
+            <div class="inspection-item">
+
+              <span class="check">✓</span>
+
+              Record plumbing issues
+
+            </div>
+
+
+            <div class="inspection-item">
+
+              <span class="check">✓</span>
+
+              Keep inspection records organized
+
+            </div>
+
+
+            <div class="inspection-item">
+
+              <span class="check">✓</span>
+
+              Continue into job management
+
+            </div>
+
+
+            <div class="inspection-item">
+
+              <span class="check">✓</span>
+
+              Follow up with the customer
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="inspection-panel">
+
+          <div class="inspection-panel-header">
+
+            <h3>
+              Inspection
+            </h3>
+
+            <span class="inspection-status">
+              Workspace
+            </span>
+
+          </div>
+
+
+          <div class="inspection-row">
+
+            <small>
+              Customer
+            </small>
+
+            <strong>
+              Customer information
+            </strong>
+
+          </div>
+
+
+          <div class="inspection-row">
+
+            <small>
+              Inspection
+            </small>
+
+            <strong>
+              Plumbing issue record
+            </strong>
+
+          </div>
+
+
+          <div class="inspection-row">
+
+            <small>
+              Photos
+            </small>
+
+            <strong>
+              Inspection photo records
+            </strong>
+
+          </div>
+
+
+          <div class="inspection-row">
+
+            <small>
+              Next step
+            </small>
+
+            <strong>
+              Create and manage job
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         AI FUTURE FEATURE
+    ========================== -->
+
+    <section class="features">
+
+      <div class="section-inner">
+
+        <div class="section-heading">
+
+          <div class="section-label">
+            Coming later
+          </div>
+
+          <h2>
+            AI-powered inspection.
+          </h2>
+
+          <p>
+            A future Pipewise capability will use
+            AI to help analyze plumbing inspection
+            photos and provide useful inspection
+            insights.
+          </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              A
+            </div>
+
+            <h3>
+              Photo Analysis
+            </h3>
+
+            <p>
+              Upload an inspection photo and let
+              AI analyze the visible information.
+            </p>
+
+            <span class="planned">
+              Planned
+            </span>
+
+          </article>
+
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              R
+            </div>
+
+            <h3>
+              AI Inspection Results
+            </h3>
+
+            <p>
+              Receive structured AI-generated
+              observations from inspection images.
+            </p>
+
+            <span class="planned">
+              Planned
+            </span>
+
+          </article>
+
+
+          <article class="feature-card">
+
+            <div class="feature-icon">
+              W
+            </div>
+
+            <h3>
+              Smarter Workflows
+            </h3>
+
+            <p>
+              Use inspection information to make
+              the next business step easier.
+            </p>
+
+            <span class="planned">
+              Planned
+            </span>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         WORKFLOW
+    ========================== -->
+
+    <section
+      class="workflow"
+      id="workflow"
+    >
+
+      <div class="section-inner">
+
+        <div class="section-heading">
+
+          <div class="section-label">
+            How it works
+          </div>
+
+          <h2>
+            From customer to completed work.
+          </h2>
+
+          <p>
+            A simple workflow designed around
+            how plumbing businesses operate.
+          </p>
+
+        </div>
+
+
+        <div class="workflow-grid">
+
+
+          <div class="step">
+
+            <div class="step-number">
+              01
+            </div>
+
+            <h3>
+              Add customer
+            </h3>
+
+            <p>
+              Create and organize the
+              customer record.
+            </p>
+
+          </div>
+
+
+          <div class="step">
+
+            <div class="step-number">
+              02
+            </div>
+
+            <h3>
+              Inspect
+            </h3>
+
+            <p>
+              Record the plumbing issue
+              and inspection information.
+            </p>
+
+          </div>
+
+
+          <div class="step">
+
+            <div class="step-number">
+              03
+            </div>
+
+            <h3>
+              Manage job
+            </h3>
+
+            <p>
+              Continue the work through
+              job management.
+            </p>
+
+          </div>
+
+
+          <div class="step">
+
+            <div class="step-number">
+              04
+            </div>
+
+            <h3>
+              Follow up
+            </h3>
+
+            <p>
+              Keep the customer relationship
+              moving forward.
+            </p>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         CTA
+    ========================== -->
+
+    <section class="cta">
+
+      <div class="cta-box">
+
+        <h2>
+          Build a better plumbing workflow.
+        </h2>
+
+        <p>
+          Bring customers, inspections,
+          jobs and follow-ups together
+          with Pipewise.
+        </p>
+
+        <a
+          href="login.html"
+          class="cta-button"
+        >
+          Get started
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        Pipewise
+      </div>
+
+      <div>
+        Plumbing business software
+      </div>
+
+      <div>
+        © 2026 Pipewise
+      </div>
+
+    </div>
+
+  </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guidance | Pipewise</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #172033;
+        }
+
+        header {
+            background: white;
+            padding: 22px 30px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .brand {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 28px 30px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .company {
+            color: #697386;
+            font-size: 20px;
+        }
+
+        .role {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #30384d;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .title-card,
+        .info-card {
+            background: white;
+            border: 1px solid #e1e5eb;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef1f5;
+            color: #596273;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin: 5px 0 12px;
+        }
+
+        .subtitle {
+            color: #697386;
+            font-size: 19px;
+            line-height: 1.5;
+        }
+
+        h2 {
+            font-size: 25px;
+            margin-top: 0;
+        }
+
+        .content {
+            color: #4f596b;
+            font-size: 19px;
+            line-height: 1.7;
+        }
+
+        .notice {
+            background: white;
+            border: 1px solid #e1e5eb;
+            border-radius: 15px;
+            padding: 22px;
+            color: #697386;
+            line-height: 1.5;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px 25px;
+            }
+
+            .brand {
+                font-size: 26px;
+            }
+
+            .top-bar {
+                padding: 24px 25px;
+            }
+
+            .company,
+            .role {
+                font-size: 17px;
+            }
+
+            main {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+
+            .content {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">Pipewise</div>
+    </header>
+
+    <div class="top-bar">
+
+        <div class="company">
+            Your Plumbing Company
+        </div>
+
+        <div class="role">
+            Apprentice
+        </div>
+
+    </div>
+
+    <main>
+
+        <a href="apprentice.html" class="back">
+            ← Back to Apprentice Guide
+        </a>
+
+        <div class="title-card">
+
+            <div class="badge">
+                GUIDANCE
+            </div>
+
+            <h1 id="guidance-title">
+                Loading guidance...
+            </h1>
+
+            <div class="subtitle" id="guidance-subtitle">
+                Loading...
+            </div>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <h2>
+                What did you notice?
+            </h2>
+
+            <div class="content" id="guidance-problem">
+                Loading...
+            </div>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <h2>
+                How did you solve it?
+            </h2>
+
+            <div class="content" id="guidance-solution">
+                Loading...
+            </div>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <h2>
+                Important things to remember
+            </h2>
+
+            <div class="content" id="guidance-tips">
+                Loading...
+            </div>
+
+        </div>
+
+
+        <div class="notice">
+
+            Company knowledge is intended to support field
+            training and decision-making. Apprentices should
+            follow company procedures and ask a qualified
+            senior plumber when unsure.
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const savedKnowledge =
+                localStorage.getItem("selectedKnowledge");
+
+            if (!savedKnowledge) {
+
+                document.getElementById("guidance-title").textContent =
+                    "No guidance selected";
+
+                document.getElementById("guidance-subtitle").textContent =
+                    "Please go back and select a knowledge item.";
+
+                document.getElementById("guidance-problem").textContent =
+                    "";
+
+                document.getElementById("guidance-solution").textContent =
+                    "";
+
+                document.getElementById("guidance-tips").textContent =
+                    "";
+
+                return;
+            }
+
+
+            let knowledge;
+
+            try {
+
+                knowledge = JSON.parse(savedKnowledge);
+
+            } catch (error) {
+
+                console.error(error);
+
+                return;
+            }
+
+
+            document.getElementById("guidance-title").textContent =
+                knowledge.title || "Plumbing Guidance";
+
+            document.getElementById("guidance-subtitle").textContent =
+                knowledge.category || "Company plumbing knowledge";
+
+            document.getElementById("guidance-problem").textContent =
+                knowledge.problem || "No problem information available.";
+
+            document.getElementById("guidance-solution").textContent =
+                knowledge.solution || "No solution information available.";
+
+            document.getElementById("guidance-tips").textContent =
+                knowledge.tips || "No additional tips available.";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

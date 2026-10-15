@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Pipewise - Knowledge Library</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background: #f7f9fc;
+
+            color: #172033;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+
+            height: 68px;
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #e8edf3;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+        }
+
+
+        .brand {
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            letter-spacing: -.7px;
+
+        }
+
+
+        .brand span {
+            color: #2563eb;
+        }
+
+
+        .back-link {
+
+            color: #667085;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 650;
+
+        }
+
+
+        .back-link:hover {
+            color: #2563eb;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        main {
+
+            width: min(
+                1100px,
+                92%
+            );
+
+            margin:
+                42px auto 80px;
+
+        }
+
+
+        .hero {
+
+            display: flex;
+
+            align-items: end;
+
+            justify-content:
+                space-between;
+
+            gap: 25px;
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .eyebrow {
+
+            color: #2563eb;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        h1 {
+
+            font-size:
+                clamp(
+                    32px,
+                    5vw,
+                    46px
+                );
+
+            line-height: 1;
+
+            letter-spacing: -1.8px;
+
+            margin-bottom: 11px;
+
+        }
+
+
+        .hero-text {
+
+            color: #667085;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            max-width: 570px;
+
+        }
+
+
+        .add-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            padding:
+                12px 17px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            font-weight: 750;
+
+            white-space: nowrap;
+
+        }
+
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* =========================
+           TOOLBAR
+        ========================= */
+
+        .toolbar {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .search-wrap {
+
+            flex: 1;
+
+        }
+
+
+        #searchInput {
+
+            width: 100%;
+
+            height: 44px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #dce2ea;
+
+            border-radius: 10px;
+
+            padding:
+                0 14px;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+        }
+
+
+        #searchInput:focus {
+
+            border-color:
+                #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .08
+                );
+
+        }
+
+
+        .count {
+
+            color: #667085;
+
+            font-size: 12px;
+
+            white-space: nowrap;
+
+        }
+
+
+        .count strong {
+            color: #172033;
+        }
+
+
+        /* =========================
+           LOADING
+        ========================= */
+
+        .pw-loading {
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            padding: 20px;
+
+            color: #667085;
+
+            font-size: 12px;
+
+        }
+
+
+        .pw-loading.show {
+            display: flex;
+        }
+
+
+        .spinner {
+
+            width: 17px;
+
+            height: 17px;
+
+            border:
+                2px solid #dbe5f4;
+
+            border-top-color:
+                #2563eb;
+
+            border-radius: 50%;
+
+            animation:
+                spin .7s linear infinite;
+
+        }
+
+
+        @keyframes spin {
+
+            to {
+                transform:
+                    rotate(360deg);
+            }
+
+        }
+
+
+        /* =========================
+           GRID
+        ========================= */
+
+        #knowledgeContainer {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap: 18px;
+
+        }
+
+
+        /* =========================
+           KNOWLEDGE CARD
+        ========================= */
+
+        .knowledge-card {
+
+            background: #ffffff;
+
+            border:
+                1px solid #e5eaf0;
+
+            border-radius: 17px;
+
+            overflow: visible;
+
+            box-shadow:
+                0 4px 16px
+                rgba(
+                    16,
+                    24,
+                    40,
+                    .035
+                );
+
+            transition:
+                .2s ease;
+
+        }
+
+
+        .knowledge-card:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 12px 28px
+                rgba(
+                    16,
+                    24,
+                    40,
+                    .08
+                );
+
+        }
+
+
+        .card-top-line {
+
+            height: 3px;
+
+            background:
+                #2563eb;
+
+            border-radius:
+                17px 17px 0 0;
+
+        }
+
+
+        .card-content {
+
+            padding: 19px;
+
+        }
+
+
+        /* =========================
+           CARD HEADER
+        ========================= */
+
+        .card-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            gap: 12px;
+
+            margin-bottom: 14px;
+
+        }
+
+
+        .category-badge {
+
+            display: inline-flex;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            border-radius: 999px;
+
+            padding:
+                5px 9px;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .card-heading h2 {
+
+            color: #111827;
+
+            font-size: 19px;
+
+            line-height: 1.3;
+
+            letter-spacing: -.4px;
+
+        }
+
+
+        .card-date {
+
+            color: #98a2b3;
+
+            font-size: 10px;
+
+            margin-top: 5px;
+
+        }
+
+
+        /* =========================
+           MENU
+        ========================= */
+
+        .card-menu {
+
+            position: relative;
+
+        }
+
+
+        .menu-btn {
+
+            width: 32px;
+
+            height: 32px;
+
+            border:
+                1px solid #e3e8ef;
+
+            background: #ffffff;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            color: #667085;
+
+            font-size: 18px;
+
+        }
+
+
+        .menu-btn:hover {
+
+            background: #f8fafc;
+
+            color: #2563eb;
+
+        }
+
+
+        .card-menu-dropdown {
+
+            display: none;
+
+            position: absolute;
+
+            top: 38px;
+
+            right: 0;
+
+            width: 120px;
+
+            background: #ffffff;
+
+            border:
+                1px solid #e1e6ed;
+
+            border-radius: 9px;
+
+            padding: 5px;
+
+            box-shadow:
+                0 12px 25px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    .12
+                );
+
+            z-index: 100;
+
+        }
+
+
+        .card-menu-dropdown.show {
+            display: block;
+        }
+
+
+        .card-menu-dropdown button {
+
+            width: 100%;
+
+            border: none;
+
+            background: transparent;
+
+            padding:
+                8px 9px;
+
+            text-align: left;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            font-weight: 650;
+
+            color: #334155;
+
+        }
+
+
+        .card-menu-dropdown button:hover {
+            background: #f8fafc;
+        }
+
+
+        .card-menu-dropdown .danger {
+            color: #dc2626;
+        }
+
+
+        /* =========================
+           MEDIA SUMMARY
+        ========================= */
+
+        .media-summary {
+
+            display: flex;
+
+            gap: 7px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .media-count {
+
+            padding:
+                6px 9px;
+
+            border-radius: 8px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            border:
+                1px solid #e8edf3;
+
+            background: #f8fafc;
+
+            color: #475569;
+
+        }
+
+
+        .photo-count strong {
+            color: #2563eb;
+        }
+
+
+        .video-count strong {
+            color: #7c3aed;
+        }
+
+
+        /* =========================
+           SAVED MEDIA TITLE
+        ========================= */
+
+        .saved-media-title {
+
+            color: #475467;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: .7px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        /* =========================
+           MEDIA GRID
+        ========================= */
+
+        .media-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap: 8px;
+
+        }
+
+
+        .media-card {
+
+            min-width: 0;
+
+            border:
+                1px solid #e5eaf0;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            background: #fafbfd;
+
+        }
+
+
+        .media-preview {
+
+            position: relative;
+
+            height: 125px;
+
+            background: #edf1f6;
+
+        }
+
+
+        .media-preview img,
+        .media-preview video {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+        }
+
+
+        .media-preview video {
+
+            background: #111827;
+
+        }
+
+
+        .media-badge {
+
+            position: absolute;
+
+            left: 7px;
+
+            top: 7px;
+
+            background:
+                rgba(
+                    17,
+                    24,
+                    39,
+                    .78
+                );
+
+            color: #ffffff;
+
+            border-radius: 5px;
+
+            padding:
+                4px 6px;
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+        }
+
+
+        .media-delete {
+
+            position: absolute;
+
+            right: 6px;
+
+            top: 6px;
+
+            width: 25px;
+
+            height: 25px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .94
+                );
+
+            color: #dc2626;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+        }
+
+
+        .media-delete:hover {
+
+            background:
+                #fff1f2;
+
+        }
+
+
+        .media-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding:
+                8px;
+
+        }
+
+
+        .media-icon {
+
+            font-size: 12px;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .media-file-name {
+
+            color: #475467;
+
+            font-size: 10px;
+
+            font-weight: 650;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+
+        }
+
+
+        /* =========================
+           NO MEDIA
+        ========================= */
+
+        .no-media {
+
+            grid-column:
+                1 / -1;
+
+            border:
+                1px dashed #d8e0e9;
+
+            border-radius: 10px;
+
+            padding: 18px;
+
+            text-align: center;
+
+            color: #98a2b3;
+
+            font-size: 11px;
+
+            background: #fafbfd;
+
+        }
+
+
+        .no-media-icon {
+
+            width: 28px;
+
+            height: 28px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin:
+                0 auto 7px;
+
+            border-radius: 8px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 16px;
+
+        }
+
+
+        .media-error {
+
+            padding: 12px;
+
+            min-height: 90px;
+
+        }
+
+
+        .media-error-icon {
+
+            color: #dc2626;
+
+            font-weight: 800;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        /* =========================
+           ADD MEDIA
+        ========================= */
+
+        .add-media-row {
+
+            display: flex;
+
+            gap: 7px;
+
+            margin-top: 8px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .add-media-btn {
+
+            flex: 1;
+
+            height: 35px;
+
+            border:
+                1px dashed #cbd5e1;
+
+            border-radius: 8px;
+
+            background: #f8fafc;
+
+            color: #475569;
+
+            cursor: pointer;
+
+            font-size: 10px;
+
+            font-weight: 750;
+
+        }
+
+
+        .add-media-btn:hover {
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            border-color:
+                #93c5fd;
+
+        }
+
+
+        /* =========================
+           INFO
+        ========================= */
+
+        .info-section {
+
+            padding-top: 14px;
+
+            border-top:
+                1px solid #edf0f4;
+
+            margin-top: 14px;
+
+        }
+
+
+        .info-label {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #667085;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: .6px;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .info-label span {
+
+            width: 5px;
+
+            height: 5px;
+
+            border-radius: 50%;
+
+            background: #2563eb;
+
+        }
+
+
+        .info-section p,
+        .important-section p {
+
+            color: #475467;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================
+           IMPORTANT
+        ========================= */
+
+        .important-section {
+
+            margin-top: 15px;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background: #f8fbff;
+
+            border:
+                1px solid #e0ebff;
+
+        }
+
+
+        .important-section .info-label {
+
+            color: #2563eb;
+
+        }
+
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty-state {
+
+            grid-column:
+                1 / -1;
+
+            background: #ffffff;
+
+            border:
+                1px dashed #d5dde7;
+
+            border-radius: 16px;
+
+            padding: 55px 20px;
+
+            text-align: center;
+
+        }
+
+
+        .empty-icon {
+
+            width: 44px;
+
+            height: 44px;
+
+            margin:
+                0 auto 13px;
+
+            border-radius: 12px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 20px;
+
+        }
+
+
+        .empty-state h2 {
+
+            font-size: 19px;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .empty-state p {
+
+            color: #7a8495;
+
+            font-size: 12px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .empty-button {
+
+            display: inline-block;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            border-radius: 9px;
+
+            padding:
+                10px 14px;
+
+            font-size: 12px;
+
+            font-weight: 750;
+
+        }
+
+
+        /* =========================
+           ERROR
+        ========================= */
+
+        .knowledge-error {
+
+            grid-column:
+                1 / -1;
+
+            background: #ffffff;
+
+            border:
+                1px solid #f0d7d7;
+
+            border-radius: 15px;
+
+            padding: 28px;
+
+            text-align: center;
+
+        }
+
+
+        .error-icon {
+
+            margin-bottom: 8px;
+
+            color: #dc2626;
+
+            font-weight: 900;
+
+            font-size: 20px;
+
+        }
+
+
+        .knowledge-error h3 {
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .knowledge-error p {
+
+            color: #667085;
+
+            font-size: 12px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .knowledge-error button {
+
+            border: none;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            padding:
+                9px 13px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================
+           HIDDEN INPUT
+        ========================= */
+
+        .hidden-file-input {
+            display: none;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (
+            max-width: 760px
+        ) {
+
+            header {
+                padding: 0 5%;
+            }
+
+
+            main {
+
+                width: 94%;
+
+                margin-top: 30px;
+
+            }
+
+
+            .hero {
+
+                display: block;
+
+            }
+
+
+            .add-btn {
+
+                margin-top: 18px;
+
+            }
+
+
+            .toolbar {
+
+                align-items:
+                    stretch;
+
+                flex-direction:
+                    column;
+
+            }
+
+
+            #knowledgeContainer {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .media-preview {
+
+                height: 145px;
+
+            }
+
+        }
+
+/* =========================================
+   PIPEWISE KNOWLEDGE LIBRARY - NEW UI
+   ========================================= */
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 28px 0 50px;
+    align-items: stretch;
+}
+
+.knowledge-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5eaf3;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(25, 50, 90, 0.045);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.knowledge-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 38px rgba(25, 50, 90, 0.11);
+    border-color: #c8d9ff;
+}
+
+.knowledge-card-accent {
+    height: 5px;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+}
+
+.knowledge-card-body {
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.knowledge-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.knowledge-category {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: #eaf2ff;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+.knowledge-card-date {
+    color: #94a3b8;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.knowledge-card h3 {
+    margin: 0 0 12px;
+    color: #14213d;
+    font-size: 20px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.knowledge-card-description {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.knowledge-card-label {
+    display: block;
+    margin: 20px 0 7px;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.knowledge-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: auto;
+    padding-top: 23px;
+}
+
+.knowledge-card-footer button,
+.knowledge-card-footer a {
+    min-height: 42px;
+    padding: 10px 13px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.18s ease;
+}
+
+.knowledge-view-btn {
+    flex: 1 1 100%;
+    border: 1px solid #1d4ed8;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.knowledge-view-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.knowledge-edit-btn {
+    flex: 1;
+    border: 1px solid #c7d2fe;
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.knowledge-edit-btn:hover {
+    background: #e0e7ff;
+}
+
+.knowledge-delete-btn {
+    flex: 1;
+    border: 1px solid #fecdd3;
+    background: #fff1f2;
+    color: #be123c;
+}
+
+.knowledge-delete-btn:hover {
+    background: #ffe4e6;
+}
+
+.knowledge-media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.knowledge-media-preview {
+    width: 100%;
+    height: 120px;
+    display: block;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #f1f5f9;
+    border: 1px solid #e5eaf3;
+}
+
+.knowledge-media-count {
+    margin-top: 12px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.knowledge-empty-message {
+    grid-column: 1 / -1;
+    padding: 48px 20px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 18px;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.knowledge-empty-message h3 {
+    color: #0f172a;
+}
+
+.knowledge-empty-message p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.knowledge-alert {
+    grid-column: 1 / -1;
+    padding: 18px;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+/* Edit modal */
+
+.pw-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.pw-modal.is-open {
+    display: flex;
+}
+
+.pw-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+}
+
+.pw-modal-box {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 620px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 25px 80px rgba(15, 23, 42, 0.25);
+}
+
+.pw-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.pw-modal-eyebrow {
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.pw-modal-header h2 {
+    margin: 8px 0;
+    color: #0f172a;
+    font-size: 25px;
+}
+
+.pw-modal-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pw-modal-close {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+#editKnowledgeForm label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+#editKnowledgeForm input,
+#editKnowledgeForm select,
+#editKnowledgeForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#editKnowledgeForm textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+#editKnowledgeForm input:focus,
+#editKnowledgeForm select:focus,
+#editKnowledgeForm textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.pw-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.pw-btn {
+    min-height: 43px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.pw-btn-cancel {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+}
+
+.pw-btn-save {
+    border: 1px solid #1d4ed8;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.pw-btn-save:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.pw-form-message {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pw-form-message.error {
+    color: #be123c;
+}
+
+.pw-form-message.success {
+    color: #047857;
+}
+
+@media (max-width: 1050px) {
+    .knowledge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .knowledge-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .knowledge-card-body {
+        padding: 19px;
+    }
+
+    .pw-modal-box {
+        padding: 20px;
+    }
+
+    .knowledge-card h3 {
+        font-size: 19px;
+    }
+}  
+/* ===== Knowledge Edit Media UI ===== */
+
+.edit-media-section {
+    margin: 24px 0;
+    padding: 22px;
+    background: linear-gradient(145deg, #f8fbff, #eef5ff);
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+}
+
+.edit-media-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.edit-media-heading h3 {
+    margin: 0 0 6px;
+    color: #172554;
+    font-size: 19px;
+}
+
+.edit-media-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.media-badge {
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.edit-existing-media,
+.edit-selected-media {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.edit-media-item {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.edit-media-item img,
+.edit-media-item video {
+    display: block;
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    background: #e2e8f0;
+}
+
+.edit-media-info {
+    padding: 11px;
+}
+
+.edit-media-name {
+    overflow-wrap: anywhere;
+    color: #334155;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.edit-media-delete {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #fecdd3;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #be123c;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.edit-media-delete:hover {
+    background: #ffe4e6;
+}
+
+.media-upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 14px;
+    border: 2px dashed #93c5fd;
+    border-radius: 14px;
+    background: #fff;
+    color: #1e40af;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.media-upload-box:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.media-upload-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 28px;
+}
+
+.media-upload-box strong {
+    font-size: 14px;
+}
+
+.media-upload-box span:last-of-type {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.media-upload-box input {
+    width: 100%;
+    max-width: 250px;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #475569;
+}
+
+.media-loading {
+    grid-column: 1 / -1;
+    padding: 18px;
+    color: #64748b;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .edit-media-section {
+        padding: 14px;
+    }
+
+    .edit-media-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .edit-existing-media,
+    .edit-selected-media {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+} 
+
+/* Edit Knowledge Media UI */
+
+.edit-media-section {
+    margin: 24px 0;
+    padding: 20px;
+    background: #f8faff;
+    border: 1px solid #dbe7f5;
+    border-radius: 16px;
+}
+
+.edit-media-section h3 {
+    margin: 0 0 8px;
+    color: #173b72;
+    font-size: 18px;
+}
+
+.edit-media-subtitle {
+    margin-bottom: 16px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.edit-existing-media {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.edit-media-item {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #dce5f1;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 64, 120, 0.07);
+}
+
+.edit-media-item img,
+.edit-media-item video {
+    display: block;
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    background: #e2e8f0;
+}
+
+.edit-media-info {
+    padding: 10px;
+}
+
+.edit-media-name {
+    overflow-wrap: anywhere;
+    color: #334155;
+    font-size: 12px;
+}
+
+.edit-upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 16px;
+    text-align: center;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 2px dashed #93b4f5;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+.edit-upload-box:hover {
+    background: #dbeafe;
+    border-color: #2563eb;
+}
+
+.edit-upload-icon {
+    font-size: 30px;
+}
+
+.edit-upload-box small {
+    color: #64748b;
+}
+
+#editNewMedia {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .edit-media-section {
+        padding: 14px;
+    }
+
+    .edit-existing-media {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}  
+
+
+/* Knowledge card UI */
+.knowledge-card {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.knowledge-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
+}
+
+.knowledge-card-accent {
+    height: 5px;
+    background: linear-gradient(90deg, #2563eb, #06b6d4);
+}
+
+.knowledge-card-body {
+    padding: 22px;
+}
+
+.knowledge-card-top,
+.knowledge-card-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.knowledge-card-top {
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.knowledge-category {
+    display: inline-flex;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.knowledge-card-date {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.knowledge-card-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.knowledge-card-description {
+    color: #334155;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.knowledge-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.knowledge-media-preview {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f1f5f9;
+}
+
+.knowledge-card-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.knowledge-card-footer button,
+.knowledge-empty-message a {
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.knowledge-view-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.knowledge-edit-btn {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe !important;
+}
+
+.knowledge-delete-btn {
+    background: #fff1f2;
+    color: #be123c;
+    border-color: #fecdd3 !important;
+}
+
+.knowledge-card-footer button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* Edit modal media layout */
+#editKnowledgeMedia,
+#editNewMediaPreview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.edit-media-item {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    padding: 8px;
+    border: 1px solid #dbe3ef;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.edit-media-item img,
+.edit-media-item video {
+    display: block;
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f1f5f9;
+}
+
+.edit-media-item p {
+    margin: 8px 0 2px;
+    color: #334155;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.edit-media-remove-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #dc2626;
+    color: white;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, .2);
+}
+
+.edit-media-remove-btn:hover {
+    background: #991b1b;
+}
+
+.edit-media-remove-btn:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+@media (max-width: 480px) {
+    .knowledge-card-body {
+        padding: 16px;
+    }
+
+    .knowledge-card-footer button {
+        flex: 1 1 100%;
+    }
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="brand">
+        pipe<span>wise</span>
+    </div>
+
+    <a
+        href="dashboard.html"
+        class="back-link"
+    >
+        Dashboard
+    </a>
+
+</header>
+
+
+<main>
+
+
+    <!-- =========================
+         LOADING
+    ========================= -->
+
+    <div
+        id="knowledgeLoading"
+        class="pw-loading show"
+    >
+
+        <div class="spinner"></div>
+
+        <span>
+            Loading knowledge...
+        </span>
+
+    </div>
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+        <div>
+
+            <div class="eyebrow">
+                Team Knowledge
+            </div>
+
+            <h1>
+                Knowledge library.
+            </h1>
+
+            <p class="hero-text">
+                Save real plumbing experience,
+                photos, and videos in one place.
+            </p>
+
+        </div>
+
+
+        <a
+            href="add-knowledge.html"
+            class="add-btn"
+        >
+            + Add Knowledge
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         SEARCH
+    ========================= -->
+
+    <section class="toolbar">
+
+        <div class="search-wrap">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search title, category, photo or video name..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <div class="count">
+
+            <strong id="totalCount">
+                0
+            </strong>
+
+            knowledge
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CARDS
+    ========================= -->
+
+    
+<section id="knowledgeContainer" class="knowledge-grid">
+
+    <div class="empty-state">
+        <div class="empty-icon">📘</div>
+
+        <h2>Your knowledge library is ready</h2>
+
+        <p>
+            Save practical plumbing experience and make it
+            easy for your team to learn.
+        </p>
+
+        <a href="add-knowledge.html" class="empty-add">
+            + Add Your First Knowledge
+        </a>
+    </div>
+
+</section>
+
+  <!-- EDIT KNOWLEDGE MODAL -->
+<div id="editKnowledgeModal" class="pw-modal" aria-hidden="true">
+
+    <div class="pw-modal-backdrop" data-close-edit></div>
+
+    <div class="pw-modal-box">
+
+        <div class="pw-modal-header">
+            <div>
+                <span class="pw-modal-eyebrow">KNOWLEDGE LIBRARY</span>
+                <h2>Edit Knowledge</h2>
+                <p>Update your plumbing team's experience.</p>
+            </div>
+
+            <button
+                type="button"
+                class="pw-modal-close"
+                data-close-edit
+                aria-label="Close"
+            >×</button>
+        </div>
+
+        <form id="editKnowledgeForm">
+
+            <input type="hidden" id="editKnowledgeId">
+
+            <label for="editTitle">Knowledge title</label>
+
+            <input
+                id="editTitle"
+                type="text"
+                maxlength="150"
+                required
+                placeholder="e.g. Water heater troubleshooting"
+            >
+
+            <label for="editCategory">Category</label>
+
+            <select id="editCategory" required>
+                <option value="">Choose a category</option>
+                <option value="Water Heater">Water Heater</option>
+                <option value="Drain">Drain</option>
+                <option value="Leak">Leak</option>
+                <option value="Pipe Repair">Pipe Repair</option>
+                <option value="Inspection">Inspection</option>
+                <option value="Safety">Safety</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="editWhatNoticed">Problem / What was noticed</label>
+
+            <textarea
+                id="editWhatNoticed"
+                rows="4"
+                required
+                placeholder="Describe the issue..."
+            ></textarea>
+
+            <label for="editHowSolved">How it was solved</label>
+
+            <textarea
+                id="editHowSolved"
+                rows="4"
+                required
+                placeholder="Explain the solution..."
+            ></textarea>
+
+            <label for="editImportantThings">Important notes</label>
+
+            <textarea
+                id="editImportantThings"
+                rows="3"
+                placeholder="Safety notes, tools, precautions..."
+            ></textarea>
+
+            <div id="editKnowledgeMessage" class="pw-form-message"></div>
+<!-- Existing Photos & Videos -->
+<div class="edit-media-section">
+    <h3>📸 Existing Photos & Videos</h3>
+
+    <p class="edit-media-subtitle">
+        Photos and videos already saved in this knowledge card.
+    </p>
+
+    <div id="editExistingMedia" class="edit-existing-media">
+        <p>Loading saved media...</p>
+    </div>
+</div>
+
+<!-- Add New Photos & Videos -->
+
+<div class="edit-saved-media-section">
+    <h3>Current Photos & Videos</h3>
+    <div id="editKnowledgeMedia" class="edit-knowledge-media"></div>
+</div>
+
+<div class="edit-new-media-section">
+    <label for="editNewMedia">Add Photos or Videos</label>
+    <input
+        type="file"
+        id="editNewMedia"
+        accept="image/*,video/*"
+        multiple
+    >
+    <div id="editNewMediaPreview" class="edit-knowledge-media"></div>
+</div>
+
+    
+            <div class="pw-modal-actions">
+
+                <button
+                    type="button"
+                    class="pw-btn pw-btn-cancel"
+                    data-close-edit
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="saveKnowledgeEditBtn"
+                    class="pw-btn pw-btn-save"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>  
+
+
+</main>
+
+
+<!-- =========================
+     FILE INPUTS
+========================= -->
+
+<input
+    type="file"
+    id="extraPhotoInput"
+    class="hidden-file-input"
+    accept="image/jpeg,image/png,image/webp"
+    multiple
+>
+
+
+<input
+    type="file"
+    id="extraVideoInput"
+    class="hidden-file-input"
+    accept="video/mp4,video/webm,video/quicktime"
+    multiple
+>
+
+
+<!-- Supabase -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<!-- Existing Pipewise app -->
+
+<script src="pipewise.js/app.js"></script>
+
+
+<!-- Knowledge JS -->
+
+<script src="pipewise.js/js/knowledge.js"></script>
+
+
+</body>
+
+</html>
+

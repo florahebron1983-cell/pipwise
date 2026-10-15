@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Pipewise - Add Knowledge</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background: #f7f9fc;
+            color: #172033;
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            height: 68px;
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #e8edf3;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+        }
+
+
+        .brand {
+            font-size: 21px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.7px;
+
+            color: #111827;
+        }
+
+
+        .brand span {
+            color: #2563eb;
+        }
+
+
+        .back-link {
+            text-decoration: none;
+
+            color: #667085;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .back-link:hover {
+            color: #2563eb;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        main {
+            width: min(900px, 92%);
+
+            margin:
+                46px auto 80px;
+        }
+
+
+        .hero {
+            margin-bottom: 30px;
+        }
+
+
+        .eyebrow {
+            display: inline-block;
+
+            color: #2563eb;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.1px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 11px;
+        }
+
+
+        h1 {
+            color: #111827;
+
+            font-size:
+                clamp(32px, 5vw, 46px);
+
+            line-height: 1.05;
+
+            letter-spacing: -1.8px;
+
+            margin-bottom: 13px;
+        }
+
+
+        .hero-text {
+            color: #667085;
+
+            max-width: 650px;
+
+            font-size: 15px;
+
+            line-height: 1.65;
+        }
+
+
+        /* =========================
+           FORM CARD
+        ========================= */
+
+        .form-card {
+            background: #ffffff;
+
+            border:
+                1px solid #e5eaf0;
+
+            border-radius: 22px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(16, 24, 40, 0.05);
+        }
+
+
+        .step {
+            padding-bottom: 30px;
+
+            margin-bottom: 30px;
+
+            border-bottom:
+                1px solid #edf0f4;
+        }
+
+
+        .step:last-of-type {
+            border-bottom: none;
+
+            margin-bottom: 0;
+        }
+
+
+        .step-number {
+            color: #2563eb;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: .7px;
+
+            margin-bottom: 7px;
+
+            text-transform: uppercase;
+        }
+
+
+        .step-title {
+            color: #172033;
+
+            font-size: 18px;
+
+            font-weight: 750;
+
+            margin-bottom: 5px;
+        }
+
+
+        .step-description {
+            color: #7a8495;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin-bottom: 18px;
+        }
+
+
+        label {
+            display: block;
+
+            color: #344054;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+
+            border:
+                1px solid #d9e0e8;
+
+            border-radius: 12px;
+
+            background: #ffffff;
+
+            color: #172033;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition:
+                border-color .2s,
+                box-shadow .2s;
+        }
+
+
+        input,
+        select {
+            height: 48px;
+
+            padding: 0 14px;
+        }
+
+
+        textarea {
+            min-height: 135px;
+
+            padding: 14px;
+
+            resize: vertical;
+
+            line-height: 1.6;
+        }
+
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #a0a8b6;
+        }
+
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37, 99, 235, .09);
+        }
+
+
+        /* =========================
+           IMPORTANT BOX
+        ========================= */
+
+        .important-box {
+            background: #f8fbff;
+
+            border:
+                1px solid #dceaff;
+
+            border-radius: 15px;
+
+            padding: 16px;
+        }
+
+
+        .important-box textarea {
+            border-color: #dbe7f7;
+        }
+
+
+        /* =========================
+           MEDIA UPLOAD
+        ========================= */
+
+        .media-section {
+            margin-top: 5px;
+        }
+
+
+        .media-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        .media-box {
+            border:
+                1px solid #dce3ec;
+
+            border-radius: 16px;
+
+            padding: 18px;
+
+            background: #fbfcfe;
+        }
+
+
+        .media-box:hover {
+            border-color: #bfd2f4;
+        }
+
+
+        .media-icon {
+            width: 42px;
+
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: #eef4ff;
+
+            color: #2563eb;
+
+            font-size: 20px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .media-title {
+            font-size: 14px;
+
+            font-weight: 750;
+
+            color: #172033;
+
+            margin-bottom: 5px;
+        }
+
+
+        .media-description {
+            color: #7a8495;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            margin-bottom: 14px;
+        }
+
+
+        .file-input {
+            display: none;
+        }
+
+
+        .choose-btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-height: 42px;
+
+            padding:
+                0 15px;
+
+            border:
+                1px solid #cbd8eb;
+
+            border-radius: 10px;
+
+            background: #ffffff;
+
+            color: #2563eb;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+
+        .choose-btn:hover {
+            background: #f4f7ff;
+
+            border-color: #2563eb;
+        }
+
+
+        .file-limit {
+            margin-top: 9px;
+
+            color: #98a2b3;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================
+           PREVIEW
+        ========================= */
+
+        .preview-area {
+            margin-top: 20px;
+
+            display: none;
+        }
+
+
+        .preview-area.show {
+            display: block;
+        }
+
+
+        .preview-header {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 12px;
+        }
+
+
+        .preview-title {
+            font-size: 13px;
+
+            font-weight: 750;
+
+            color: #344054;
+        }
+
+
+        .preview-count {
+            font-size: 11px;
+
+            color: #667085;
+        }
+
+
+        .preview-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+        }
+
+
+        .preview-card {
+            position: relative;
+
+            overflow: hidden;
+
+            border:
+                1px solid #e1e7ef;
+
+            border-radius: 12px;
+
+            background: #ffffff;
+
+            min-height: 120px;
+        }
+
+
+        .preview-card img,
+        .preview-card video {
+            width: 100%;
+
+            height: 120px;
+
+            display: block;
+
+            object-fit: cover;
+
+            background: #eef2f7;
+        }
+
+
+        .preview-file-name {
+            padding:
+                8px 10px;
+
+            font-size: 10px;
+
+            color: #667085;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+
+        .remove-file {
+            position: absolute;
+
+            top: 7px;
+
+            right: 7px;
+
+            width: 27px;
+
+            height: 27px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: rgba(17, 24, 39, .78);
+
+            color: #ffffff;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .remove-file:hover {
+            background: #dc2626;
+        }
+
+
+        /* =========================
+           FOOTER ACTION
+        ========================= */
+
+        .action-area {
+            border-top:
+                1px solid #edf0f4;
+
+            margin-top: 5px;
+
+            padding-top: 23px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        .save-description {
+            color: #8a94a6;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            max-width: 420px;
+        }
+
+
+        .save-btn {
+            border: none;
+
+            border-radius: 11px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 750;
+
+            padding:
+                13px 23px;
+
+            white-space: nowrap;
+
+            transition:
+                background .2s,
+                transform .15s;
+        }
+
+
+        .save-btn:hover {
+            background: #1d4ed8;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        .save-btn:disabled {
+            opacity: .65;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        .message {
+            min-height: 18px;
+
+            margin-top: 14px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 0 5%;
+            }
+
+
+            main {
+                width: 94%;
+
+                margin-top: 32px;
+            }
+
+
+            .form-card {
+                padding: 21px;
+
+                border-radius: 17px;
+            }
+
+
+            .media-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .preview-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .action-area {
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .save-btn {
+                width: 100%;
+            }
+
+        }
+
+
+        @media (max-width: 430px) {
+
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="brand">
+        Pipe<span>wise</span>
+    </div>
+
+    <a
+        href="knowledge.html"
+        class="back-link"
+    >
+        ← Knowledge Library
+    </a>
+
+</header>
+
+
+
+<main>
+
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            Knowledge Capture
+        </div>
+
+        <h1>
+            Capture the experience.
+        </h1>
+
+        <p class="hero-text">
+            Turn a real plumbing situation into clear,
+            reusable knowledge for your team.
+        </p>
+
+    </section>
+
+
+
+    <form
+        id="knowledgeForm"
+        class="form-card"
+    >
+
+
+        <!-- =========================
+             01 SITUATION
+        ========================== -->
+
+        <section class="step">
+
+            <div class="step-number">
+                01 · Situation
+            </div>
+
+            <div class="step-title">
+                What happened?
+            </div>
+
+            <div class="step-description">
+                Give this piece of knowledge a clear name
+                that another plumber can understand quickly.
+            </div>
+
+
+            <label for="title">
+                Knowledge title
+            </label>
+
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Example: Low water pressure in an older home"
+                required
+            >
+
+        </section>
+
+
+
+        <!-- =========================
+             02 CATEGORY
+        ========================== -->
+
+        <section class="step">
+
+            <div class="step-number">
+                02 · Classification
+            </div>
+
+            <div class="step-title">
+                What type of knowledge is this?
+            </div>
+
+            <div class="step-description">
+                Choose the category that best describes the situation.
+            </div>
+
+
+            <label for="category">
+                Category
+            </label>
+
+            <select
+                id="category"
+                name="category"
+                required
+            >
+
+                <option value="">
+                    Select category
+                </option>
+
+                <option value="Diagnosis">
+                    Diagnosis
+                </option>
+
+                <option value="Troubleshooting">
+                    Troubleshooting
+                </option>
+
+                <option value="Repair">
+                    Repair
+                </option>
+
+                <option value="Installation">
+                    Installation
+                </option>
+
+                <option value="Inspection">
+                    Inspection
+                </option>
+
+                <option value="Safety">
+                    Safety
+                </option>
+
+                <option value="Code">
+                    Code / Regulations
+                </option>
+
+                <option value="Tools">
+                    Tools
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+        </section>
+
+
+
+        <!-- =========================
+             03 OBSERVATION
+        ========================== -->
+
+        <section class="step">
+
+            <div class="step-number">
+                03 · Observation
+            </div>
+
+            <div class="step-title">
+                What did you notice?
+            </div>
+
+            <div class="step-description">
+                Record the clues, symptoms, patterns, or unusual details
+                that helped you understand the problem.
+            </div>
+
+
+            <label for="whatNoticed">
+                Your observations
+            </label>
+
+            <textarea
+                id="whatNoticed"
+                name="whatNoticed"
+                placeholder="What did you see, hear, measure, or notice?"
+                required
+            ></textarea>
+
+        </section>
+
+
+
+        <!-- =========================
+             04 SOLUTION
+        ========================== -->
+
+        <section class="step">
+
+            <div class="step-number">
+                04 · Solution
+            </div>
+
+            <div class="step-title">
+                How did you solve it?
+            </div>
+
+            <div class="step-description">
+                Explain the approach you took and what fixed the issue.
+            </div>
+
+
+            <label for="howSolved">
+                Your solution
+            </label>
+
+            <textarea
+                id="howSolved"
+                name="howSolved"
+                placeholder="Describe the checks, decisions, repair, or steps that solved the problem..."
+                required
+            ></textarea>
+
+        </section>
+
+
+
+        <!-- =========================
+             05 TAKEAWAY
+        ========================== -->
+
+        <section class="step">
+
+            <div class="step-number">
+                05 · Takeaway
+            </div>
+
+            <div class="step-title">
+                Important things to remember
+            </div>
+
+            <div class="step-description">
+                Capture the final lesson that another plumber should
+                remember when they face a similar situation.
+            </div>
+
+
+            <div class="important-box">
+
+                <textarea
+                    id="importantThings"
+                    name="importantThings"
+                    placeholder="What is the most important thing another plumber should remember?"
+                    required
+                ></textarea>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             06 MEDIA
+        ========================== -->
+
+        <section class="step media-section">
+
+            <div class="step-number">
+                06 · Media
+            </div>
+
+            <div class="step-title">
+                Add photos or videos
+            </div>
+
+            <div class="step-description">
+                Show the real plumbing situation so your team can
+                understand the problem faster.
+            </div>
+
+
+            <div class="media-grid">
+
+
+                <!-- PHOTO -->
+
+                <div class="media-box">
+
+                    <div class="media-icon">
+                        📷
+                    </div>
+
+                    <div class="media-title">
+                        Photos
+                    </div>
+
+                    <div class="media-description">
+                        Add multiple photos of the issue,
+                        parts, tools, or completed repair.
+                    </div>
+
+
+                    <label
+                        for="photoFiles"
+                        class="choose-btn"
+                    >
+                        + Add Photos
+                    </label>
+
+                    <input
+                        type="file"
+                        id="photoFiles"
+                        class="file-input"
+                        accept="image/jpeg,image/png,image/webp"
+                        multiple
+                    >
+
+
+                    <div class="file-limit">
+                        JPG, PNG, WebP · Max 8 MB each
+                    </div>
+
+                </div>
+
+
+
+                <!-- VIDEO -->
+
+                <div class="media-box">
+
+                    <div class="media-icon">
+                        🎥
+                    </div>
+
+                    <div class="media-title">
+                        Videos
+                    </div>
+
+                    <div class="media-description">
+                        Add multiple short videos showing
+                        the issue, diagnosis, or repair.
+                    </div>
+
+
+                    <label
+                        for="videoFiles"
+                        class="choose-btn"
+                    >
+                        + Add Videos
+                    </label>
+
+                    <input
+                        type="file"
+                        id="videoFiles"
+                        class="file-input"
+                        accept="video/mp4,video/webm,video/quicktime"
+                        multiple
+                    >
+
+
+                    <div class="file-limit">
+                        MP4, WebM, MOV · Max 50 MB each
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MEDIA PREVIEW -->
+
+            <div
+                id="photoPreviewArea"
+                class="preview-area"
+            >
+
+                <div class="preview-header">
+
+                    <div class="preview-title">
+                        Selected Photos
+                    </div>
+
+                    <div
+                        id="photoCount"
+                        class="preview-count"
+                    >
+                        0 photos
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="photoPreviewGrid"
+                    class="preview-grid"
+                ></div>
+
+            </div>
+
+
+
+            <div
+                id="videoPreviewArea"
+                class="preview-area"
+            >
+
+                <div class="preview-header">
+
+                    <div class="preview-title">
+                        Selected Videos
+                    </div>
+
+                    <div
+                        id="videoCount"
+                        class="preview-count"
+                    >
+                        0 videos
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="videoPreviewGrid"
+                    class="preview-grid"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             SAVE
+        ========================== -->
+
+        <div class="action-area">
+
+            <div class="save-description">
+                Your knowledge and media will become part of
+                your private Pipewise workspace.
+            </div>
+
+
+            <button
+                type="submit"
+                class="save-btn"
+                id="saveKnowledgeBtn"
+            >
+                Save Knowledge
+            </button>
+
+        </div>
+
+
+        <div
+            id="message"
+            class="message"
+            aria-live="polite"
+        ></div>
+
+
+    </form>
+
+</main>
+
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<!-- PIPEWISE APP -->
+
+<script src="pipewise.js/app.js"></script>
+
+
+
+<script>
+
+    /* =====================================================
+       MEDIA STATE
+    ===================================================== */
+
+    let selectedPhotos = [];
+
+    let selectedVideos = [];
+
+
+
+    /* =====================================================
+       DOM
+    ===================================================== */
+
+    const form =
+        document.getElementById(
+            "knowledgeForm"
+        );
+
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+
+    const saveButton =
+        document.getElementById(
+            "saveKnowledgeBtn"
+        );
+
+
+    const photoInput =
+        document.getElementById(
+            "photoFiles"
+        );
+
+
+    const videoInput =
+        document.getElementById(
+            "videoFiles"
+        );
+
+
+    const photoPreviewArea =
+        document.getElementById(
+            "photoPreviewArea"
+        );
+
+
+    const videoPreviewArea =
+        document.getElementById(
+            "videoPreviewArea"
+        );
+
+
+    const photoPreviewGrid =
+        document.getElementById(
+            "photoPreviewGrid"
+        );
+
+
+    const videoPreviewGrid =
+        document.getElementById(
+            "videoPreviewGrid"
+        );
+
+
+    const photoCount =
+        document.getElementById(
+            "photoCount"
+        );
+
+
+    const videoCount =
+        document.getElementById(
+            "videoCount"
+        );
+
+
+
+    /* =====================================================
+       ADD PHOTOS
+    ===================================================== */
+
+    photoInput.addEventListener(
+        "change",
+        function () {
+
+            const files =
+                Array.from(
+                    photoInput.files
+                );
+
+
+            for (
+                const file of files
+            ) {
+
+                if (
+                    file.size >
+                    8 * 1024 * 1024
+                ) {
+
+                    alert(
+                        `${file.name} is larger than 8 MB.`
+                    );
+
+                    continue;
+                }
+
+
+                const validTypes = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+
+                if (
+                    !validTypes.includes(
+                        file.type
+                    )
+                ) {
+
+                    alert(
+                        `${file.name}: use JPG, PNG or WebP.`
+                    );
+
+                    continue;
+                }
+
+
+                const alreadyAdded =
+                    selectedPhotos.some(
+                        function(existing) {
+
+                            return (
+                                existing.name ===
+                                    file.name &&
+                                existing.size ===
+                                    file.size
+                            );
+                        }
+                    );
+
+
+                if (
+                    !alreadyAdded
+                ) {
+
+                    selectedPhotos.push(
+                        file
+                    );
+                }
+            }
+
+
+            renderPhotoPreviews();
+
+
+            /*
+                Reset input so the same
+                file can be selected again
+            */
+
+            photoInput.value = "";
+
+        }
+    );
+
+
+
+    /* =====================================================
+       ADD VIDEOS
+    ===================================================== */
+
+    videoInput.addEventListener(
+        "change",
+        function () {
+
+            const files =
+                Array.from(
+                    videoInput.files
+                );
+
+
+            for (
+                const file of files
+            ) {
+
+                if (
+                    file.size >
+                    50 * 1024 * 1024
+                ) {
+
+                    alert(
+                        `${file.name} is larger than 50 MB.`
+                    );
+
+                    continue;
+                }
+
+
+                const validTypes = [
+                    "video/mp4",
+                    "video/webm",
+                    "video/quicktime"
+                ];
+
+
+                if (
+                    !validTypes.includes(
+                        file.type
+                    )
+                ) {
+
+                    alert(
+                        `${file.name}: use MP4, WebM or MOV.`
+                    );
+
+                    continue;
+                }
+
+
+                const alreadyAdded =
+                    selectedVideos.some(
+                        function(existing) {
+
+                            return (
+                                existing.name ===
+                                    file.name &&
+                                existing.size ===
+                                    file.size
+                            );
+                        }
+                    );
+
+
+                if (
+                    !alreadyAdded
+                ) {
+
+                    selectedVideos.push(
+                        file
+                    );
+                }
+            }
+
+
+            renderVideoPreviews();
+
+
+            videoInput.value = "";
+
+        }
+    );
+
+
+
+    /* =====================================================
+       RENDER PHOTO PREVIEWS
+    ===================================================== */
+
+    function renderPhotoPreviews() {
+
+        photoPreviewGrid.innerHTML = "";
+
+
+        if (
+            selectedPhotos.length === 0
+        ) {
+
+            photoPreviewArea.classList.remove(
+                "show"
+            );
+
+            photoCount.textContent =
+                "0 photos";
+
+            return;
+        }
+
+
+        photoPreviewArea.classList.add(
+            "show"
+        );
+
+
+        photoCount.textContent =
+            `${selectedPhotos.length} ${
+                selectedPhotos.length === 1
+                    ? "photo"
+                    : "photos"
+            }`;
+
+
+        selectedPhotos.forEach(
+            function(file, index) {
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+                card.className =
+                    "preview-card";
+
+
+                const image =
+                    document.createElement(
+                        "img"
+                    );
+
+                image.alt =
+                    file.name;
+
+
+                const objectUrl =
+                    URL.createObjectURL(
+                        file
+                    );
+
+                image.src =
+                    objectUrl;
+
+
+                const removeButton =
+                    document.createElement(
+                        "button"
+                    );
+
+                removeButton.type =
+                    "button";
+
+                removeButton.className =
+                    "remove-file";
+
+                removeButton.innerHTML =
+                    "×";
+
+                removeButton.title =
+                    "Remove photo";
+
+
+                removeButton.addEventListener(
+                    "click",
+                    function() {
+
+                        selectedPhotos.splice(
+                            index,
+                            1
+                        );
+
+                        URL.revokeObjectURL(
+                            objectUrl
+                        );
+
+                        renderPhotoPreviews();
+                    }
+                );
+
+
+                const fileName =
+                    document.createElement(
+                        "div"
+                    );
+
+                fileName.className =
+                    "preview-file-name";
+
+                fileName.textContent =
+                    file.name;
+
+
+                card.appendChild(
+                    image
+                );
+
+                card.appendChild(
+                    removeButton
+                );
+
+                card.appendChild(
+                    fileName
+                );
+
+
+                photoPreviewGrid.appendChild(
+                    card
+                );
+            }
+        );
+    }
+
+
+
+    /* =====================================================
+       RENDER VIDEO PREVIEWS
+    ===================================================== */
+
+    function renderVideoPreviews() {
+
+        videoPreviewGrid.innerHTML = "";
+
+
+        if (
+            selectedVideos.length === 0
+        ) {
+
+            videoPreviewArea.classList.remove(
+                "show"
+            );
+
+            videoCount.textContent =
+                "0 videos";
+
+            return;
+        }
+
+
+        videoPreviewArea.classList.add(
+            "show"
+        );
+
+
+        videoCount.textContent =
+            `${selectedVideos.length} ${
+                selectedVideos.length === 1
+                    ? "video"
+                    : "videos"
+            }`;
+
+
+        selectedVideos.forEach(
+            function(file, index) {
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+                card.className =
+                    "preview-card";
+
+
+                const video =
+                    document.createElement(
+                        "video"
+                    );
+
+                video.controls =
+                    true;
+
+                video.preload =
+                    "metadata";
+
+
+                const objectUrl =
+                    URL.createObjectURL(
+                        file
+                    );
+
+                video.src =
+                    objectUrl;
+
+
+                const removeButton =
+                    document.createElement(
+                        "button"
+                    );
+
+                removeButton.type =
+                    "button";
+
+                removeButton.className =
+                    "remove-file";
+
+                removeButton.innerHTML =
+                    "×";
+
+                removeButton.title =
+                    "Remove video";
+
+
+                removeButton.addEventListener(
+                    "click",
+                    function() {
+
+                        selectedVideos.splice(
+                            index,
+                            1
+                        );
+
+                        URL.revokeObjectURL(
+                            objectUrl
+                        );
+
+                        renderVideoPreviews();
+                    }
+                );
+
+
+                const fileName =
+                    document.createElement(
+                        "div"
+                    );
+
+                fileName.className =
+                    "preview-file-name";
+
+                fileName.textContent =
+                    file.name;
+
+
+                card.appendChild(
+                    video
+                );
+
+                card.appendChild(
+                    removeButton
+                );
+
+                card.appendChild(
+                    fileName
+                );
+
+
+                videoPreviewGrid.appendChild(
+                    card
+                );
+            }
+        );
+    }
+
+
+
+    /* =====================================================
+       FORM SUBMIT
+    ===================================================== */
+
+    form.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+
+            message.textContent =
+                "";
+
+            message.style.color =
+                "";
+
+
+            saveButton.disabled =
+                true;
+
+            saveButton.textContent =
+                "Saving...";
+
+
+            try {
+
+                /* ---------- USER ---------- */
+
+                const user =
+                    await getCurrentUser();
+
+
+                if (!user) {
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+
+
+                /* ---------- TEXT ---------- */
+
+                const title =
+                    document
+                        .getElementById(
+                            "title"
+                        )
+                        .value
+                        .trim();
+
+
+                const category =
+                    document
+                        .getElementById(
+                            "category"
+                        )
+                        .value;
+
+
+                const whatNoticed =
+                    document
+                        .getElementById(
+                            "whatNoticed"
+                        )
+                        .value
+                        .trim();
+
+
+                const howSolved =
+                    document
+                        .getElementById(
+                            "howSolved"
+                        )
+                        .value
+                        .trim();
+
+
+                const importantThings =
+                    document
+                        .getElementById(
+                            "importantThings"
+                        )
+                        .value
+                        .trim();
+
+
+
+                /* ---------- VALIDATION ---------- */
+
+                if (
+                    !title ||
+                    !category ||
+                    !whatNoticed ||
+                    !howSolved ||
+                    !importantThings
+                ) {
+
+                    throw new Error(
+                        "Please complete all required fields."
+                    );
+                }
+
+
+
+                /* =================================================
+                   SAVE CARD + MEDIA
+                ================================================= */
+
+                await addKnowledge({
+
+                    title:
+                        title,
+
+                    category:
+                        category,
+
+                    whatNoticed:
+                        whatNoticed,
+
+                    howSolved:
+                        howSolved,
+
+                    importantThings:
+                        importantThings,
+
+                    photoFiles:
+                        selectedPhotos,
+
+                    videoFiles:
+                        selectedVideos
+
+                });
+
+
+
+                /* ---------- SUCCESS ---------- */
+
+                message.textContent =
+                    "Knowledge saved successfully.";
+
+                message.style.color =
+                    "#16a34a";
+
+
+                saveButton.textContent =
+                    "Saved ✓";
+
+
+                setTimeout(
+                    function () {
+
+                        window.location.href =
+                            "knowledge.html";
+
+                    },
+                    900
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Knowledge save error:",
+                    error
+                );
+
+
+                message.textContent =
+                    error.message ||
+                    "Unable to save knowledge.";
+
+
+                message.style.color =
+                    "#dc2626";
+
+
+                saveButton.disabled =
+                    false;
+
+                saveButton.textContent =
+                    "Save Knowledge";
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pipewise - Settings</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      color: #111827;
+    }
+
+    .header {
+      height: 64px;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #2563eb;
+    }
+
+    .back {
+      border: none;
+      background: none;
+      color: #2563eb;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .card-title {
+      padding: 20px 22px;
+      font-size: 17px;
+      font-weight: 600;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .item {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .item:hover {
+      background: #f9fafb;
+    }
+
+    .item-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .item-description {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .email {
+      font-size: 14px;
+      color: #374151;
+      word-break: break-word;
+    }
+
+    .arrow {
+      color: #9ca3af;
+      font-size: 20px;
+    }
+
+    .signout {
+      color: #dc2626;
+    }
+
+    .loading {
+      color: #9ca3af;
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        padding: 0 16px;
+      }
+
+      .container {
+        margin-top: 28px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+
+    <div class="logo">
+      Pipe<span>wise</span>
+    </div>
+
+    <button class="back" onclick="window.location.href='dashboard.html'">
+      ← Dashboard
+    </button>
+
+  </header>
+
+
+  <main class="container">
+<main>
+    <div id="settingsLoading" class="pw-loading show">
+        <div class="pw-spinner"></div>
+        <span>Loading settings...</span>
+    </div>
+
+    <!-- Existing Settings content -->
+</main>
+    <h1>Settings</h1>
+
+    <p class="subtitle">
+      Manage your account and get help.
+    </p>
+
+
+    <!-- ACCOUNT -->
+
+    <section class="card">
+
+      <div class="card-title">
+        Account
+      </div>
+
+      <div class="item">
+
+        <div class="item-left">
+
+          <div class="item-name">
+            Signed in as
+          </div>
+
+          <div id="userEmail" class="email loading">
+            Loading...
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- HELP -->
+
+    <section class="card">
+
+      <div class="card-title">
+        Help
+      </div>
+
+      <div class="item" onclick="window.location.href='help.html'">
+
+        <div class="item-left">
+
+          <div class="item-name">
+            Help & Support
+          </div>
+
+          <div class="item-description">
+            Get help using Pipewise
+          </div>
+
+        </div>
+
+        <div class="arrow">
+          ›
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SIGN OUT -->
+
+    <section class="card">
+
+      <div
+        class="item"
+        onclick="handleSignOut()"
+      >
+
+        <div class="item-left">
+
+          <div class="item-name signout">
+            Sign out
+          </div>
+
+          <div class="item-description">
+            Sign out of your Pipewise account
+          </div>
+
+        </div>
+
+        <div class="arrow">
+          ›
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- Supabase -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Pipewise app.js -->
+
+  <script src="pipewise.js/app.js"></script>
+<link rel="stylesheet" href="pipwise.css/loading.css">
+
+  <script>
+
+    async function loadAccount() {
+
+      const emailElement =
+        document.getElementById("userEmail");
+
+      const user =
+        await getCurrentUser();
+
+      if (!user) {
+
+        window.location.href =
+          "login.html";
+
+        return;
+      }
+
+      emailElement.textContent =
+        user.email || "No email available";
+
+      emailElement.classList.remove("loading");
+    }
+
+
+    async function handleSignOut() {
+
+      try {
+
+        await logoutUser();
+
+        window.location.href =
+          "login.html";
+
+      } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to sign out. Please try again.");
+
+      }
+
+    }
+
+
+    loadAccount();
+
+  </script>
+
+</body>
+</html>

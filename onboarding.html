@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --text: #172033;
+    --muted: #748096;
+    --border: #e7ebf2;
+    --background: #f6f8fc;
+    --white: #ffffff;
+    --green: #16a34a;
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: inline-block;
+    margin: 0 0 42px 10px;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.brand-pipe {
+    color: var(--primary);
+}
+
+.brand-wise {
+    color: #111827;
+}
+
+.sidebar-label {
+    margin: 0 0 14px 10px;
+    color: #9aa3b4;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    color: #647087;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-link span {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.nav-link:hover {
+    background: #f6f8fc;
+    color: var(--primary);
+}
+
+.nav-link.active {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-help {
+    padding: 16px;
+    background: #f6f8fc;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.sidebar-help strong {
+    font-size: 13px;
+}
+
+.sidebar-help p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.signout-btn {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: #647087;
+    text-align: left;
+}
+
+/* Main */
+
+.main-content {
+    width: calc(100% - 245px);
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 34px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin: 0 0 10px;
+}
+
+h1,
+h2,
+p {
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: -1px;
+}
+
+.page-subtitle,
+.section-description {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.page-subtitle {
+    margin: 9px 0 0;
+}
+
+.user-badge {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 260px;
+    padding: 10px 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: #59657b;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.user-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+/* Messages */
+
+.message-box {
+    display: none;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    line-height: 1.5;
+}
+
+.message-box.show {
+    display: block;
+}
+
+.message-box.success {
+    background: #ecfdf3;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.message-box.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.message-box.info {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+/* Statistics */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 3px 12px rgba(23, 32, 51, 0.025);
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.blue-icon {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.green-icon {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+.purple-icon {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 17px 0 7px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.stat-note {
+    color: #9aa3b4;
+    font-size: 11px;
+}
+
+.mini-progress {
+    height: 6px;
+    background: #e8edf6;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.mini-progress div {
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    transition: width 0.3s;
+}
+
+/* Panels */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 12px rgba(23, 32, 51, 0.025);
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+.section-description {
+    margin: 8px 0 0;
+    font-size: 12px;
+}
+
+.step-badge {
+    white-space: nowrap;
+    padding: 8px 11px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Form */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    min-width: 0;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dfe5ef;
+    border-radius: 10px;
+    background: #fff;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.form-group input::placeholder {
+    color: #a5adbb;
+}
+
+.field-help {
+    margin: -2px 0 13px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.knowledge-picker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.knowledge-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.knowledge-option:hover {
+    border-color: #b8cdfb;
+    background: #fbfdff;
+}
+
+.knowledge-option.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.knowledge-option input {
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    accent-color: var(--primary);
+}
+
+.knowledge-option strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.knowledge-option small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.selected-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.primary-btn,
+.secondary-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    color: white;
+    background: var(--primary);
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-btn {
+    color: #475569;
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.secondary-btn:hover {
+    background: #f8fafc;
+}
+
+/* Tracks */
+
+.tracks-heading {
+    align-items: center;
+}
+
+.tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.track-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: 0.2s;
+}
+
+.track-card:hover {
+    border-color: #c7d7fc;
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.06);
+}
+
+.track-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.track-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.track-card h3 {
+    margin: 15px 0 7px;
+    font-size: 16px;
+}
+
+.track-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.lesson-count {
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: #f4f6fa;
+    color: #647087;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.track-progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 18px 0 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.track-progress {
+    height: 7px;
+    border-radius: 10px;
+    background: #e8edf6;
+    overflow: hidden;
+}
+
+.track-progress div {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+.track-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.track-open-btn {
+    color: var(--primary);
+    border: 0;
+    background: transparent;
+    padding: 5px 0;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.track-date {
+    color: #9aa3b4;
+    font-size: 10px;
+}
+
+/* Track detail */
+
+.track-detail {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.track-card.expanded .track-detail {
+    display: block;
+}
+
+.lesson-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f2f7;
+}
+
+.lesson-row:last-child {
+    border-bottom: 0;
+}
+
+.lesson-checkbox {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+.lesson-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.lesson-info strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.lesson-info small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.lesson-row.is-completed .lesson-info strong {
+    color: #7b8798;
+    text-decoration: line-through;
+}
+
+.lesson-status {
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+    margin-top: 4px;
+}
+
+.lesson-status.done {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.empty-state {
+    padding: 26px 18px;
+    text-align: center;
+    border: 1px dashed #dbe2ee;
+    border-radius: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+.page-footer {
+    text-align: center;
+    padding: 15px;
+    color: #9aa3b4;
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+    .sidebar {
+        width: 205px;
+        min-width: 205px;
+    }
+
+    .main-content {
+        width: calc(100% - 205px);
+        padding: 24px;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 760px) {
+    .app-layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 17px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        margin: 0 0 17px 4px;
+    }
+
+    .sidebar-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .nav-link {
+        flex-shrink: 0;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .nav-link span {
+        font-size: 15px;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 20px 14px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .user-badge {
+        max-width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .form-grid,
+    .knowledge-picker,
+    .tracks-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .primary-btn {
+        width: 100%;
+    }
+
+    .tracks-heading {
+        align-items: flex-start;
+    }
+
+    .track-actions {
+        align-items: flex-start;
+    }
+}
+
+
+</style>
+    <title>Onboarding | Pipewise</title>
+
+
+    <!-- Supabase library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Existing Pipewise Supabase setup -->
+    <script src="pipewise.js/app.js" defer></script>
+
+    <!-- Onboarding page logic -->
+
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="brand">
+                <span class="brand-pipe">pipe</span><span class="brand-wise">wise</span>
+            </a>
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="customers.html" class="nav-link">
+                    <span>♙</span> Customers
+                </a>
+
+                <a href="inspection.html" class="nav-link">
+                    <span>✓</span> Inspections
+                </a>
+
+                <a href="guidance.html" class="nav-link">
+                    <span>▤</span> Knowledge Library
+                </a>
+
+                <a href="onboarding.html" class="nav-link active">
+                    <span>◉</span> Onboarding
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <strong>Need help?</strong>
+                    <p>Manage your team's training in one place.</p>
+                </div>
+
+                <button id="signOutBtn" class="signout-btn" type="button">
+                    Sign out
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">TEAM DEVELOPMENT</p>
+                    <h1>Onboarding & Progress</h1>
+                    <p class="page-subtitle">
+                        Build training tracks and keep learning organized.
+                    </p>
+                </div>
+
+                <div class="user-badge">
+                    <span class="user-dot"></span>
+                    <span id="userEmail">Loading account...</span>
+                </div>
+            </header>
+
+            <!-- Message area -->
+            <div id="messageBox" class="message-box" role="status"></div>
+
+            <!-- Overview -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon blue-icon">▤</div>
+                    <p class="stat-label">Training Tracks</p>
+                    <h2 id="totalTracks">0</h2>
+                    <span class="stat-note">Created tracks</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green-icon">✓</div>
+                    <p class="stat-label">Completed Lessons</p>
+                    <h2 id="completedLessons">0</h2>
+                    <span class="stat-note">Lessons completed</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple-icon">◷</div>
+                    <p class="stat-label">Overall Progress</p>
+                    <h2 id="overallProgress">0%</h2>
+                    <div class="mini-progress">
+                        <div id="overallProgressBar"></div>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Create Track -->
+            <section class="panel create-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">GET STARTED</p>
+                        <h2>Create a training track</h2>
+                        <p class="section-description">
+                            Organize your plumbing knowledge into a learning path.
+                        </p>
+                    </div>
+
+                    <span class="step-badge">STEP 01</span>
+                </div>
+
+                <form id="trackForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="trackTitle">Track name *</label>
+
+                            <input
+                                id="trackTitle"
+                                type="text"
+                                maxlength="100"
+                                placeholder="Example: New Tech — Week 1"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="trackDescription">Description</label>
+
+                            <input
+                                id="trackDescription"
+                                type="text"
+                                maxlength="250"
+                                placeholder="Example: Basic plumbing skills"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-group lesson-picker-group">
+                        <label>Select Knowledge Library lessons *</label>
+
+                        <p class="field-help">
+                            Choose the knowledge cards that belong in this track.
+                        </p>
+
+                        <div id="knowledgePicker" class="knowledge-picker">
+                            <div class="empty-state">
+                                Loading knowledge cards...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <span id="selectedCount" class="selected-count">
+                            0 lessons selected
+                        </span>
+
+                        <button id="createTrackBtn" class="primary-btn" type="submit">
+                            + Create Training Track
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Existing Tracks -->
+            <section class="panel">
+
+                <div class="section-heading tracks-heading">
+                    <div>
+                        <p class="eyebrow">YOUR TRAINING LIBRARY</p>
+                        <h2>Training Tracks</h2>
+                        <p class="section-description">
+                            Open a track to view its lessons and progress.
+                        </p>
+                    </div>
+
+                    <button id="refreshBtn" class="secondary-btn" type="button">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div id="tracksContainer" class="tracks-grid">
+                    <div class="empty-state">Loading training tracks...</div>
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                Pipewise · Plumbing knowledge, organized.
+            </footer>
+
+        </main>
+
+    </div>
+<script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+    initializeOnboarding().catch((error) => {
+        console.error("Onboarding initialization error:", error);
+        showMessage(
+            "Onboarding page could not initialize. Check the Supabase setup and browser console.",
+            "error"
+        );
+    });
+});
+
+let db = null;
+let currentUser = null;
+
+let knowledgeItems = [];
+let trainingTracks = [];
+let lessonRows = [];
+let progressRows = [];
+
+const BUCKETS = {
+    tracks: "onboarding_tracks",
+    lessons: "onboarding_track_lessons",
+    knowledge: "knowledge",
+    progress: "technician_lesson_progress"
+};
+
+async function initializeOnboarding() {
+    const client = window.pipewiseDB;
+
+    if (!client || typeof client.from !== "function") {
+        throw new Error(
+            "Supabase client was not found. Check the existing app.js initialization and client name."
+        );
+    }
+
+    db = client;
+
+    const { data, error } = await db.auth.getUser();
+
+    if (error) {
+        throw error;
+    }
+
+    if (!data || !data.user) {
+        showMessage(
+            "Please sign in to Pipewise before opening Onboarding.",
+            "error"
+        );
+
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1500);
+
+        return;
+    }
+
+    currentUser = data.user;
+
+    document.getElementById("userEmail").textContent =
+        currentUser.email || "Signed in";
+
+    document
+        .getElementById("trackForm")
+        .addEventListener("submit", createTrainingTrack);
+
+    document
+        .getElementById("refreshBtn")
+        .addEventListener("click", refreshPageData);
+
+    document
+        .getElementById("signOutBtn")
+        .addEventListener("click", signOut);
+
+    await refreshPageData();
+}
+
+/* -------------------------
+   Refresh all page data
+-------------------------- */
+
+async function refreshPageData() {
+    try {
+        showMessage("Loading your training data...", "info");
+
+        await loadKnowledge();
+        await loadTracks();
+        await loadProgress();
+
+        renderKnowledgePicker();
+        renderTracks();
+        renderStats();
+
+        hideMessage();
+    } catch (error) {
+        console.error("Refresh error:", error);
+
+        showMessage(
+            "Could not load data: " + readableError(error),
+            "error"
+        );
+    }
+}
+
+/* -------------------------
+   Load Knowledge Library
+-------------------------- */
+
+async function loadKnowledge() {
+    const { data, error } = await db
+        .from(BUCKETS.knowledge)
+        .select("id, title, category")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        throw error;
+    }
+
+    knowledgeItems = data || [];
+}
+
+/* -------------------------
+   Load training tracks
+-------------------------- */
+
+async function loadTracks() {
+    const { data: tracks, error: tracksError } = await db
+        .from(BUCKETS.tracks)
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+    if (tracksError) {
+        throw tracksError;
+    }
+
+    trainingTracks = tracks || [];
+
+    if (trainingTracks.length === 0) {
+        lessonRows = [];
+        return;
+    }
+
+    const trackIds = trainingTracks.map((track) => track.id);
+
+    const { data: lessons, error: lessonsError } = await db
+        .from(BUCKETS.lessons)
+        .select("*")
+        .in("track_id", trackIds)
+        .order("lesson_order", { ascending: true });
+
+    if (lessonsError) {
+        throw lessonsError;
+    }
+
+    lessonRows = lessons || [];
+}
+
+/* -------------------------
+   Load progress for current user
+-------------------------- */
+
+async function loadProgress() {
+    const { data, error } = await db
+        .from(BUCKETS.progress)
+        .select("*")
+        .eq("technician_id", currentUser.id);
+
+    if (error) {
+        throw error;
+    }
+
+    progressRows = data || [];
+}
+
+/* -------------------------
+   Knowledge card picker
+-------------------------- */
+
+function renderKnowledgePicker() {
+    const container = document.getElementById("knowledgePicker");
+
+    container.replaceChildren();
+
+    if (knowledgeItems.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent =
+            "No Knowledge Library cards found. Create a knowledge card first.";
+        container.appendChild(empty);
+
+        return;
+    }
+
+    knowledgeItems.forEach((item) => {
+        const label = document.createElement("label");
+        label.className = "knowledge-option";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = item.id;
+        checkbox.name = "knowledgeSelection";
+
+        checkbox.addEventListener("change", () => {
+            label.classList.toggle("selected", checkbox.checked);
+            updateSelectedCount();
+        });
+
+        const textBox = document.createElement("span");
+
+        const title = document.createElement("strong");
+        title.textContent = item.title || "Untitled knowledge card";
+
+        const category = document.createElement("small");
+        category.textContent = item.category || "General";
+
+        textBox.appendChild(title);
+        textBox.appendChild(category);
+
+        label.appendChild(checkbox);
+        label.appendChild(textBox);
+
+        container.appendChild(label);
+    });
+
+    updateSelectedCount();
+}
+
+function updateSelectedCount() {
+    const selected = document.querySelectorAll(
+        'input[name="knowledgeSelection"]:checked'
+    );
+
+    document.getElementById("selectedCount").textContent =
+        selected.length +
+        (selected.length === 1 ? " lesson selected" : " lessons selected");
+}
+
+/* -------------------------
+   Create track and lessons
+-------------------------- */
+
+async function createTrainingTrack(event) {
+    event.preventDefault();
+
+    const title = document
+        .getElementById("trackTitle")
+        .value
+        .trim();
+
+    const description = document
+        .getElementById("trackDescription")
+        .value
+        .trim();
+
+    const selectedKnowledgeIds = Array.from(
+        document.querySelectorAll(
+            'input[name="knowledgeSelection"]:checked'
+        )
+    ).map((checkbox) => checkbox.value);
+
+    if (!title) {
+        showMessage("Enter a training track name.", "error");
+        return;
+    }
+
+    if (selectedKnowledgeIds.length === 0) {
+        showMessage(
+            "Select at least one Knowledge Library lesson.",
+            "error"
+        );
+        return;
+    }
+
+    const button = document.getElementById("createTrackBtn");
+
+    button.disabled = true;
+    button.textContent = "Saving track...";
+
+    let newTrackId = null;
+
+    try {
+        const { data: track, error: trackError } = await db
+            .from(BUCKETS.tracks)
+            .insert({
+                user_id: currentUser.id,
+                title: title,
+                description: description
+            })
+            .select()
+            .single();
+
+        if (trackError) {
+            throw trackError;
+        }
+
+        newTrackId = track.id;
+
+        const lessonsToInsert = selectedKnowledgeIds.map(
+            (knowledgeId, index) => ({
+                track_id: newTrackId,
+                knowledge_id: knowledgeId,
+                lesson_order: index + 1
+            })
+        );
+
+        const { error: lessonsError } = await db
+            .from(BUCKETS.lessons)
+            .insert(lessonsToInsert);
+
+        if (lessonsError) {
+            /*
+             * If lesson insertion fails, try to remove the
+             * newly created track so it is not left empty.
+             */
+            const { error: cleanupError } = await db
+                .from(BUCKETS.tracks)
+                .delete()
+                .eq("id", newTrackId)
+                .eq("user_id", currentUser.id);
+
+            if (cleanupError) {
+                console.error("Track cleanup error:", cleanupError);
+            }
+
+            throw lessonsError;
+        }
+
+        document.getElementById("trackForm").reset();
+
+        showMessage(
+            "Training track created successfully!",
+            "success"
+        );
+
+        await refreshPageData();
+
+        document
+            .getElementById("tracksContainer")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+
+    } catch (error) {
+        console.error("Create track error:", error);
+
+        showMessage(
+            "Could not create the training track: " + readableError(error),
+            "error"
+        );
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "+ Create Training Track";
+        updateSelectedCount();
+    }
+}
+
+/* -------------------------
+   Render tracks and lessons
+-------------------------- */
+
+function renderTracks() {
+    const container = document.getElementById("tracksContainer");
+
+    container.replaceChildren();
+
+    if (trainingTracks.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent =
+            "No training tracks yet. Create your first track above.";
+
+        container.appendChild(empty);
+        return;
+    }
+
+    trainingTracks.forEach((track) => {
+        const card = document.createElement("article");
+        card.className = "track-card";
+
+        const top = document.createElement("div");
+        top.className = "track-top";
+
+        const icon = document.createElement("div");
+        icon.className = "track-icon";
+        icon.textContent = "▤";
+
+        const lessonCount = getLessonsForTrack(track.id).length;
+
+        const count = document.createElement("span");
+        count.className = "lesson-count";
+        count.textContent =
+            lessonCount + (lessonCount === 1 ? " lesson" : " lessons");
+
+        top.appendChild(icon);
+        top.appendChild(count);
+
+        const title = document.createElement("h3");
+        title.textContent = track.title || "Untitled track";
+
+        const description = document.createElement("p");
+        description.textContent =
+            track.description || "Training track with organized lessons.";
+
+        const progress = getTrackProgress(track.id);
+
+        const progressLabel = document.createElement("div");
+        progressLabel.className = "track-progress-label";
+
+        const progressText = document.createElement("span");
+        progressText.textContent = "Your progress";
+
+        const progressPercent = document.createElement("strong");
+        progressPercent.textContent = progress.percentage + "%";
+
+        progressLabel.appendChild(progressText);
+        progressLabel.appendChild(progressPercent);
+
+        const progressBar = document.createElement("div");
+        progressBar.className = "track-progress";
+
+        const progressFill = document.createElement("div");
+        progressFill.style.width = progress.percentage + "%";
+
+        progressBar.appendChild(progressFill);
+
+        const actions = document.createElement("div");
+        actions.className = "track-actions";
+
+        const openButton = document.createElement("button");
+        openButton.type = "button";
+        openButton.className = "track-open-btn";
+        openButton.textContent = "View lessons ↓";
+
+        const date = document.createElement("span");
+        date.className = "track-date";
+        date.textContent = formatDate(track.created_at);
+
+        actions.appendChild(openButton);
+        actions.appendChild(date);
+
+        const detail = document.createElement("div");
+        detail.className = "track-detail";
+
+        const lessons = getLessonsForTrack(track.id);
+
+        if (lessons.length === 0) {
+            const emptyLessons = document.createElement("div");
+            emptyLessons.className = "empty-state";
+            emptyLessons.textContent = "This track has no lessons.";
+            detail.appendChild(emptyLessons);
+        }
+
+        lessons.forEach((lesson) => {
+            detail.appendChild(createLessonRow(lesson));
+        });
+
+        openButton.addEventListener("click", () => {
+            card.classList.toggle("expanded");
+
+            openButton.textContent = card.classList.contains("expanded")
+                ? "Hide lessons ↑"
+                : "View lessons ↓";
+        });
+
+        card.appendChild(top);
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(progressLabel);
+        card.appendChild(progressBar);
+        card.appendChild(actions);
+        card.appendChild(detail);
+
+        container.appendChild(card);
+    });
+}
+
+function getLessonsForTrack(trackId) {
+    return lessonRows
+        .filter((lesson) => lesson.track_id === trackId)
+        .sort((a, b) => a.lesson_order - b.lesson_order);
+}
+
+function createLessonRow(lesson) {
+    const row = document.createElement("div");
+    row.className = "lesson-row";
+
+    const knowledge = knowledgeItems.find(
+        (item) => item.id === lesson.knowledge_id
+    );
+
+    const progress = progressRows.find(
+        (item) => item.track_lesson_id === lesson.id
+    );
+
+    const isCompleted = progress && progress.status === "completed";
+
+    if (isCompleted) {
+        row.classList.add("is-completed");
+    }
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "lesson-checkbox";
+    checkbox.checked = Boolean(isCompleted);
+    checkbox.setAttribute(
+        "aria-label",
+        "Mark " + (knowledge?.title || "lesson") + " completed"
+    );
+
+    checkbox.addEventListener("change", async () => {
+        checkbox.disabled = true;
+
+        try {
+            await updateLessonProgress(
+                lesson,
+                checkbox.checked
+            );
+
+            showMessage(
+                checkbox.checked
+                    ? "Lesson marked as completed."
+                    : "Lesson marked as not completed.",
+                "success"
+            );
+
+            await refreshPageData();
+
+        } catch (error) {
+            console.error("Progress update error:", error);
+
+            showMessage(
+                "Could not update lesson progress: " + readableError(error),
+                "error"
+            );
+
+            checkbox.checked = !checkbox.checked;
+
+        } finally {
+            checkbox.disabled = false;
+        }
+    });
+
+    const info = document.createElement("div");
+    info.className = "lesson-info";
+
+    const title = document.createElement("strong");
+    title.textContent = knowledge
+        ? knowledge.title
+        : "Knowledge card unavailable";
+
+    const category = document.createElement("small");
+    category.textContent = knowledge?.category || "General";
+
+    info.appendChild(title);
+    info.appendChild(category);
+
+    const status = document.createElement("span");
+    status.className = "lesson-status" + (isCompleted ? " done" : "");
+    status.textContent = isCompleted ? "Completed" : "Not completed";
+
+    row.appendChild(checkbox);
+    row.appendChild(info);
+    row.appendChild(status);
+
+    return row;
+}
+
+/* -------------------------
+   Update lesson progress
+-------------------------- */
+
+async function updateLessonProgress(lesson, isCompleted) {
+    const existing = progressRows.find(
+        (item) => item.track_lesson_id === lesson.id
+    );
+
+    const now = new Date().toISOString();
+
+    if (existing) {
+        const updateData = {
+            status: isCompleted ? "completed" : "not_started",
+            completed_at: isCompleted ? now : null,
+            updated_at: now
+        };
+
+        if (isCompleted && !existing.started_at) {
+            updateData.started_at = now;
+        }
+
+        const { error } = await db
+            .from(BUCKETS.progress)
+            .update(updateData)
+            .eq("id", existing.id)
+            .eq("technician_id", currentUser.id);
+
+        if (error) {
+            throw error;
+        }
+
+    } else {
+        const { error } = await db
+            .from(BUCKETS.progress)
+            .insert({
+                track_lesson_id: lesson.id,
+                technician_id: currentUser.id,
+                status: isCompleted ? "completed" : "not_started",
+                started_at: isCompleted ? now : null,
+                completed_at: isCompleted ? now : null,
+                updated_at: now
+            });
+
+        if (error) {
+            throw error;
+        }
+    }
+}
+
+/* -------------------------
+   Calculate track progress
+-------------------------- */
+
+function getTrackProgress(trackId) {
+    const lessons = getLessonsForTrack(trackId);
+
+    if (lessons.length === 0) {
+        return {
+            completed: 0,
+            total: 0,
+            percentage: 0
+        };
+    }
+
+    const completed = lessons.filter((lesson) => {
+        return progressRows.some((progress) => {
+            return (
+                progress.track_lesson_id === lesson.id &&
+                progress.technician_id === currentUser.id &&
+                progress.status === "completed"
+            );
+        });
+    }).length;
+
+    return {
+        completed,
+        total: lessons.length,
+        percentage: Math.round((completed / lessons.length) * 100)
+    };
+}
+
+/* -------------------------
+   Statistics
+-------------------------- */
+
+function renderStats() {
+    let totalLessons = 0;
+    let completed = 0;
+
+    trainingTracks.forEach((track) => {
+        const result = getTrackProgress(track.id);
+
+        totalLessons += result.total;
+        completed += result.completed;
+    });
+
+    const percentage = totalLessons
+        ? Math.round((completed / totalLessons) * 100)
+        : 0;
+
+    document.getElementById("totalTracks").textContent =
+        trainingTracks.length;
+
+    document.getElementById("completedLessons").textContent =
+        completed;
+
+    document.getElementById("overallProgress").textContent =
+        percentage + "%";
+
+    document.getElementById("overallProgressBar").style.width =
+        percentage + "%";
+}
+
+/* -------------------------
+   Sign out
+-------------------------- */
+
+async function signOut() {
+    const button = document.getElementById("signOutBtn");
+
+    button.disabled = true;
+    button.textContent = "Signing out...";
+
+    try {
+        const { error } = await db.auth.signOut();
+
+        if (error) {
+            throw error;
+        }
+
+        window.location.href = "index.html";
+
+    } catch (error) {
+        console.error("Sign out error:", error);
+
+        showMessage(
+            "Could not sign out: " + readableError(error),
+            "error"
+        );
+
+        button.disabled = false;
+        button.textContent = "Sign out";
+    }
+}
+
+/* -------------------------
+   UI helpers
+-------------------------- */
+
+function showMessage(message, type = "info") {
+    const box = document.getElementById("messageBox");
+
+    box.textContent = message;
+    box.className = "message-box show " + type;
+}
+
+function hideMessage() {
+    const box = document.getElementById("messageBox");
+
+    box.textContent = "";
+    box.className = "message-box";
+}
+
+function readableError(error) {
+    if (!error) {
+        return "Unknown error";
+    }
+
+    return error.message || String(error);
+}
+
+function formatDate(value) {
+    if (!value) {
+        return "";
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "";
+    }
+
+    return date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+    });
+}
+
+
+</script>
+</body>
+</html>

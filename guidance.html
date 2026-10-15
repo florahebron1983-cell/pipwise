@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Plumbing Guidance | Pipewise</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #2563eb;
+            --blue-light: #eff6ff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --background: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Inter, -apple-system,
+                         BlinkMacSystemFont, "Segoe UI",
+                         Arial, sans-serif;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* HEADER */
+
+        .topbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar-inner {
+            max-width: 1360px;
+            height: 100%;
+            margin: auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .brand-pipe {
+            color: var(--blue);
+        }
+
+        .brand-wise {
+            color: #172033;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: var(--blue);
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1360px;
+            margin: auto;
+            padding: 38px 30px 60px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .page-heading p {
+            margin: 12px 0 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* WORKSPACE */
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 360px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        /* LIBRARY */
+
+        .library-header {
+            padding: 23px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .library-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .library-title h2 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -.4px;
+        }
+
+        .count {
+            padding: 5px 10px;
+            border-radius: 30px;
+            background: var(--blue-light);
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .search {
+            width: 100%;
+            height: 45px;
+            margin-top: 19px;
+            padding: 0 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            background: #f8fafc;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .search:focus {
+            border-color: var(--blue);
+            background: white;
+            box-shadow: 0 0 0 3px #2563eb12;
+        }
+
+        .knowledge-list {
+            max-height: 650px;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .knowledge-card {
+            display: block;
+            width: 100%;
+            margin-bottom: 9px;
+            padding: 16px;
+            text-align: left;
+            background: white;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            transition: background .15s,
+                        border-color .15s;
+        }
+
+        .knowledge-card:hover {
+            background: #f8fafc;
+            border-color: var(--border);
+        }
+
+        .knowledge-card.active {
+            background: var(--blue-light);
+            border-color: #bfdbfe;
+        }
+
+        .card-category {
+            display: inline-block;
+            margin-bottom: 9px;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .card-title {
+            display: block;
+            margin-bottom: 9px;
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .card-date {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .library-footer {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .add-link {
+            display: block;
+            padding: 12px;
+            background: var(--blue);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 10px;
+        }
+
+        .add-link:hover {
+            background: #1d4ed8;
+        }
+
+        /* DETAILS */
+
+        .details-panel {
+            min-height: 540px;
+        }
+
+        .details-content {
+            padding: 34px;
+        }
+
+        .detail-top {
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-category {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 7px;
+            background: var(--blue-light);
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .detail-title {
+            margin: 17px 0 10px;
+            font-size: 27px;
+            line-height: 1.3;
+            letter-spacing: -.7px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-date {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .detail-section {
+            padding: 25px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .detail-section:last-child {
+            border-bottom: 0;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 15px;
+        }
+
+        .section-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 9px;
+            background: var(--blue-light);
+            color: var(--blue);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .section-label h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .detail-text {
+            margin: 0;
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.85;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* EMPTY STATES */
+
+        .empty-state {
+            padding: 55px 22px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 18px;
+            border-radius: 18px;
+            background: var(--blue-light);
+            color: var(--blue);
+            font-size: 27px;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 10px;
+            font-size: 17px;
+        }
+
+        .empty-state p {
+            max-width: 340px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .details-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 540px;
+        }
+
+        .error-text {
+            color: #b91c1c !important;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .knowledge-list {
+                max-height: 330px;
+            }
+
+            .details-panel {
+                min-height: 350px;
+            }
+
+            .details-placeholder {
+                min-height: 350px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                height: 64px;
+            }
+
+            .topbar-inner {
+                padding: 0 18px;
+            }
+
+            .container {
+                padding: 27px 16px 45px;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .workspace {
+                gap: 16px;
+            }
+
+            .details-content {
+                padding: 23px 19px;
+            }
+
+            .detail-title {
+                font-size: 23px;
+            }
+
+            .detail-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+        <div class="topbar-inner">
+
+            <a href="dashboard.html" class="brand">
+                <span class="brand-wise">Pipe</span><span class="brand-pipe">wise</span>
+            </a>
+
+            <a href="dashboard.html" class="back-link">
+                ← Dashboard
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+        <div class="page-heading">
+            <p class="eyebrow">Knowledge Workspace</p>
+
+            <h1>Plumbing Guidance</h1>
+
+            <p>
+                Access your saved plumbing knowledge,
+                field experience and practical solutions.
+            </p>
+        </div>
+
+
+        <div class="workspace">
+
+            <!-- LEFT: KNOWLEDGE LIBRARY -->
+
+            <aside class="panel">
+
+                <div class="library-header">
+
+                    <div class="library-title">
+                        <h2>Knowledge Library</h2>
+                        <span class="count" id="knowledgeCount">
+                            0
+                        </span>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="knowledgeSearch"
+                        class="search"
+                        placeholder="Search knowledge..."
+                        autocomplete="off"
+                        aria-label="Search knowledge"
+                    >
+
+                </div>
+
+                <div
+                    id="knowledgeList"
+                    class="knowledge-list"
+                >
+                    <div class="empty-state">
+                        <p>Loading knowledge...</p>
+                    </div>
+                </div>
+
+                <div class="library-footer">
+
+                    <a
+                        href="add-knowledge.html"
+                        class="add-link"
+                    >
+                        + Add Knowledge
+                    </a>
+
+                </div>
+
+            </aside>
+
+
+            <!-- RIGHT: KNOWLEDGE DETAILS -->
+
+            <section
+                class="panel details-panel"
+                id="detailsPanel"
+                aria-label="Knowledge details"
+            >
+
+                <div class="details-placeholder">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            ▤
+                        </div>
+
+                        <h3>Select a knowledge card</h3>
+
+                        <p>
+                            Choose an item from your library
+                            to view its complete details.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- EXISTING APP FUNCTIONS -->
+
+    <script src="pipewise.js/app.js"></script>
+
+
+    <!-- GUIDANCE PAGE LOGIC -->
+
+    <script>
+        document.addEventListener(
+            "DOMContentLoaded",
+            async function () {
+
+                const knowledgeList =
+                    document.getElementById("knowledgeList");
+
+                const knowledgeSearch =
+                    document.getElementById("knowledgeSearch");
+
+                const knowledgeCount =
+                    document.getElementById("knowledgeCount");
+
+                const detailsPanel =
+                    document.getElementById("detailsPanel");
+
+                let allKnowledge = [];
+                let selectedKnowledgeId = null;
+
+
+                // FORMAT DATE
+
+                function formatDate(value) {
+                    if (!value) return "";
+
+                    const date = new Date(value);
+
+                    if (Number.isNaN(date.getTime())) {
+                        return "";
+                    }
+
+                    return date.toLocaleDateString(
+                        "en-US",
+                        {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric"
+                        }
+                    );
+                }
+
+
+                // EMPTY STATE
+
+                function showListMessage(
+                    title,
+                    message,
+                    isError = false
+                ) {
+                    knowledgeList.innerHTML = "";
+
+                    const container =
+                        document.createElement("div");
+
+                    container.className = "empty-state";
+
+                    const heading =
+                        document.createElement("h3");
+
+                    heading.textContent = title;
+
+                    const paragraph =
+                        document.createElement("p");
+
+                    paragraph.textContent = message;
+
+                    if (isError) {
+                        paragraph.classList.add(
+                            "error-text"
+                        );
+                    }
+
+                    container.append(
+                        heading,
+                        paragraph
+                    );
+
+                    knowledgeList.appendChild(
+                        container
+                    );
+                }
+
+
+                // RENDER KNOWLEDGE CARDS
+
+                function renderKnowledgeList() {
+
+                    const searchText =
+                        knowledgeSearch.value
+                            .trim()
+                            .toLowerCase();
+
+                    const filtered =
+                        allKnowledge.filter(
+                            function (knowledge) {
+
+                                const searchableText = [
+                                    knowledge.title,
+                                    knowledge.category,
+                                    knowledge.what_noticed,
+                                    knowledge.how_solved,
+                                    knowledge.important_things
+                                ]
+                                    .filter(Boolean)
+                                    .join(" ")
+                                    .toLowerCase();
+
+                                return searchableText.includes(
+                                    searchText
+                                );
+                            }
+                        );
+
+                    knowledgeCount.textContent =
+                        filtered.length;
+
+                    knowledgeList.innerHTML = "";
+
+                    if (filtered.length === 0) {
+
+                        showListMessage(
+                            searchText
+                                ? "No matching knowledge"
+                                : "No knowledge yet",
+
+                            searchText
+                                ? "Try another search term."
+                                : "Add your first knowledge entry."
+                        );
+
+                        return;
+                    }
+
+                    filtered.forEach(
+                        function (knowledge) {
+
+                            const card =
+                                document.createElement(
+                                    "button"
+                                );
+
+                            card.type = "button";
+
+                            card.className =
+                                "knowledge-card";
+
+                            if (
+                                knowledge.id ===
+                                selectedKnowledgeId
+                            ) {
+                                card.classList.add(
+                                    "active"
+                                );
+                            }
+
+                            const category =
+                                document.createElement(
+                                    "span"
+                                );
+
+                            category.className =
+                                "card-category";
+
+                            category.textContent =
+                                knowledge.category ||
+                                "General";
+
+                            const title =
+                                document.createElement(
+                                    "span"
+                                );
+
+                            title.className =
+                                "card-title";
+
+                            title.textContent =
+                                knowledge.title ||
+                                "Untitled knowledge";
+
+                            const date =
+                                document.createElement(
+                                    "span"
+                                );
+
+                            date.className =
+                                "card-date";
+
+                            date.textContent =
+                                formatDate(
+                                    knowledge.created_at
+                                );
+
+                            card.append(
+                                category,
+                                title,
+                                date
+                            );
+
+                            // IMPORTANT: CARD CLICK
+
+                            card.addEventListener(
+                                "click",
+                                function () {
+
+                                    selectedKnowledgeId =
+                                        knowledge.id;
+
+                                    showKnowledgeDetails(
+                                        knowledge
+                                    );
+
+                                    renderKnowledgeList();
+
+                                    // On mobile, bring details
+                                    // into view after selection.
+
+                                    if (
+                                        window.innerWidth <=
+                                        850
+                                    ) {
+                                        detailsPanel
+                                            .scrollIntoView({
+                                                behavior:
+                                                    "smooth",
+                                                block:
+                                                    "start"
+                                            });
+                                    }
+                                }
+                            );
+
+                            knowledgeList.appendChild(
+                                card
+                            );
+                        }
+                    );
+                }
+
+
+                // SHOW FULL KNOWLEDGE DETAILS
+
+                function showKnowledgeDetails(
+                    knowledge
+                ) {
+
+                    detailsPanel.innerHTML = "";
+
+                    const content =
+                        document.createElement("div");
+
+                    content.className =
+                        "details-content";
+
+
+                    // HEADER
+
+                    const header =
+                        document.createElement("div");
+
+                    header.className =
+                        "detail-top";
+
+                    const category =
+                        document.createElement("span");
+
+                    category.className =
+                        "detail-category";
+
+                    category.textContent =
+                        knowledge.category ||
+                        "General";
+
+                    const title =
+                        document.createElement("h2");
+
+                    title.className =
+                        "detail-title";
+
+                    title.textContent =
+                        knowledge.title ||
+                        "Untitled knowledge";
+
+                    const date =
+                        document.createElement("div");
+
+                    date.className =
+                        "detail-date";
+
+                    date.textContent =
+                        formatDate(
+                            knowledge.created_at
+                        );
+
+                    header.append(
+                        category,
+                        title,
+                        date
+                    );
+
+                    content.appendChild(header);
+
+
+                    // CREATE DETAIL SECTION
+
+                    function addDetailSection(
+                        icon,
+                        heading,
+                        value
+                    ) {
+
+                        const section =
+                            document.createElement(
+                                "section"
+                            );
+
+                        section.className =
+                            "detail-section";
+
+                        const label =
+                            document.createElement(
+                                "div"
+                            );
+
+                        label.className =
+                            "section-label";
+
+                        const iconElement =
+                            document.createElement(
+                                "span"
+                            );
+
+                        iconElement.className =
+                            "section-icon";
+
+                        iconElement.textContent =
+                            icon;
+
+                        const headingElement =
+                            document.createElement(
+                                "h3"
+                            );
+
+                        headingElement.textContent =
+                            heading;
+
+                        label.append(
+                            iconElement,
+                            headingElement
+                        );
+
+                        const paragraph =
+                            document.createElement(
+                                "p"
+                            );
+
+                        paragraph.className =
+                            "detail-text";
+
+                        paragraph.textContent =
+                            value?.trim() ||
+                            "Not provided.";
+
+                        section.append(
+                            label,
+                            paragraph
+                        );
+
+                        content.appendChild(
+                            section
+                        );
+                    }
+
+
+                    addDetailSection(
+                        "!",
+                        "What did you notice?",
+                        knowledge.what_noticed
+                    );
+
+                    addDetailSection(
+                        "✓",
+                        "How did you solve it?",
+                        knowledge.how_solved
+                    );
+
+                    addDetailSection(
+                        "★",
+                        "Important things to remember",
+                        knowledge.important_things
+                    );
+
+
+                    detailsPanel.appendChild(
+                        content
+                    );
+                }
+
+
+                // SEARCH
+
+                knowledgeSearch.addEventListener(
+                    "input",
+                    renderKnowledgeList
+                );
+
+
+                // INITIAL LOAD
+
+                async function initializeGuidance() {
+
+                    try {
+
+                        if (
+                            typeof getCurrentUser !==
+                            "function" ||
+                            typeof getKnowledge !==
+                            "function"
+                        ) {
+                            throw new Error(
+                                "Knowledge functions are unavailable. Check js/app.js."
+                            );
+                        }
+
+                        const user =
+                            await getCurrentUser();
+
+                        if (!user) {
+
+                            window.location.href =
+                                "login.html";
+
+                            return;
+                        }
+
+                        allKnowledge =
+                            await getKnowledge();
+
+                        renderKnowledgeList();
+
+                        // Automatically display
+                        // the first knowledge item.
+
+                        if (
+                            allKnowledge.length > 0
+                        ) {
+
+                            selectedKnowledgeId =
+                                allKnowledge[0].id;
+
+                            showKnowledgeDetails(
+                                allKnowledge[0]
+                            );
+
+                            renderKnowledgeList();
+                        }
+
+                    } catch (error) {
+
+                        console.error(
+                            "Guidance loading error:",
+                            error
+                        );
+
+                        showListMessage(
+                            "Unable to load knowledge",
+                            error.message ||
+                            "Please try again.",
+                            true
+                        );
+                    }
+                }
+
+
+                await initializeGuidance();
+
+            }
+        );
+    </script>
+
+</body>
+</html>

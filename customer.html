@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>Customers | Pipewise</title>
+
+  <style>
+    :root {
+      --blue: #3185d8;
+      --dark: #1b2d46;
+      --muted: #718096;
+      --border: #e4eaf3;
+      --bg: #f7faff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+    }
+
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 20px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--dark);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--blue); }
+
+    .navlinks {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks a {
+      color: #53657d;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .navlinks a:hover,
+    .navlinks .active {
+      color: var(--blue);
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 55px 24px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin: 15px 0;
+    }
+
+    .gradient {
+      background: linear-gradient(
+        90deg, #2456a6, #49a6e9
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(
+        110deg, #2563c8, #43a1e9
+      );
+      color: white;
+      border: none;
+      border-radius: 11px;
+      padding: 15px 22px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .btn-secondary {
+      background: white;
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 8px 30px #153b6510;
+    }
+
+    .stat-icon {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .stat-card h2 {
+      font-size: 34px;
+      margin: 12px 0 0;
+    }
+
+    .directory {
+      background: white;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 8px 30px #153b650d;
+    }
+
+    .directory-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .directory-header h2 {
+      margin-bottom: 5px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 15px;
+      margin: 25px 0;
+      outline-color: var(--blue);
+    }
+
+    .customer-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .customer-card:last-child {
+      border-bottom: none;
+    }
+
+    .customer-card h3 {
+      margin: 0 0 9px;
+    }
+
+    .customer-card p {
+      color: var(--muted);
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      background: #e8f2ff;
+      color: var(--blue);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .customer-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 55px 10px;
+      color: var(--muted);
+    }
+
+    .empty-icon {
+      font-size: 45px;
+    }
+
+    .empty h3 {
+      color: var(--dark);
+    }
+
+    .status {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .status.error {
+      color: #dc2626;
+    }
+
+    @media (max-width: 650px) {
+      .navbar { padding: 18px; }
+      .container { padding: 35px 16px; }
+      .directory { padding: 20px; }
+
+      .header > .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      Pipe<span>wise</span>
+    </a>
+
+    <nav class="navlinks">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="customers.html"
+         class="active">Customers</a>
+      <a href="apprentice.html">Inspection</a>
+      <a href="add-knowledge.html">Knowledge</a>
+      <a href="guidance.html">Guidance</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="container">
+<main>
+    <div id="customersLoading" class="pw-loading show">
+        <div class="pw-spinner"></div>
+        <span>Loading customers...</span>
+    </div>
+
+    <!-- Existing Customers content -->
+</main>
+    <section class="header">
+      <div>
+        <div class="eyebrow">
+          ● CUSTOMER MANAGEMENT
+        </div>
+
+        <h1>
+          Your customers,<br>
+          <span class="gradient">
+            one workspace.
+          </span>
+        </h1>
+
+        <p class="subtitle">
+          Organize customer information
+          and manage your plumbing business
+          in one place.
+        </p>
+      </div>
+
+      <a href="add-customs.html"
+         class="btn"
+         id="addCustomerBtn">
+        + Add Customer
+      </a>
+    </section>
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <p>Total Customers</p>
+        <h2 id="totalCustomers">—</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <p>Customer Directory</p>
+        <h2>Workspace</h2>
+      </div>
+
+    </section>
+
+    <!-- DIRECTORY -->
+
+    <section class="directory">
+
+      <div class="directory-header">
+        <div>
+          <h2>Customer Directory</h2>
+          <p class="subtitle">
+            View and search your customers.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          id="refreshBtn">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <input
+        id="customerSearch"
+        class="search"
+        type="search"
+        placeholder="Search customers..."
+        aria-label="Search customers">
+
+      <p id="customerStatus"
+         class="status"
+         role="status"></p>
+
+      <div id="customersList">
+        <div class="empty">
+          Loading customers...
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- SUPABASE -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <link rel="stylesheet" href="pipwise.css/loading.css">
+  <script>
+    /*
+      PIPEWISE CUSTOMER DIRECTORY
+
+      Replace these placeholders with
+      your actual Supabase project URL
+      and publishable key.
+
+      Never use a secret or service-role key
+      in frontend code.
+    */
+
+    const CUSTOMER_SUPABASE_URL =
+      "https://cgeqmyeridxutpsimhym.supabase.co";
+
+    const CUSTOMER_SUPABASE_KEY =
+  "sb_publishable_QIU2m6XCLptlzqCERsQcBw_7iaUOBec";
+      
+
+    const list = document.getElementById(
+      "customersList"
+    );
+
+    const total = document.getElementById(
+      "totalCustomers"
+    );
+
+    const statusElement = document.getElementById(
+      "customerStatus"
+    );
+
+    const search = document.getElementById(
+      "customerSearch"
+    );
+
+    const refreshBtn = document.getElementById(
+      "refreshBtn"
+    );
+
+    let allCustomers = [];
+    let customerClient = null;
+
+    function showStatus(message, isError = false) {
+      statusElement.textContent = message;
+      statusElement.className =
+        isError ? "status error" : "status";
+    }
+
+    function showEmpty(message) {
+      list.replaceChildren();
+
+      const empty = document.createElement("div");
+      empty.className = "empty";
+
+      const icon = document.createElement("div");
+      icon.className = "empty-icon";
+      icon.textContent = "👥";
+
+      const heading = document.createElement("h3");
+      heading.textContent = message;
+
+      empty.append(icon, heading);
+      list.appendChild(empty);
+    }
+
+    function renderCustomers(customers) {
+      list.replaceChildren();
+
+      if (!customers.length) {
+        showEmpty("No customers found");
+        return;
+      }
+
+      customers.forEach(customer => {
+        const card = document.createElement("div");
+        card.className = "customer-card";
+
+        const info = document.createElement("div");
+        info.className = "customer-info";
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+
+        const nameText =
+          customer.name || "Unnamed customer";
+
+        avatar.textContent =
+          nameText.charAt(0).toUpperCase();
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("h3");
+        name.textContent = nameText;
+
+        const email = document.createElement("p");
+        email.textContent =
+          customer.email || "No email";
+
+        const phone = document.createElement("p");
+        phone.textContent =
+          customer.phone || "No phone";
+
+        details.append(name, email, phone);
+        info.append(avatar, details);
+        card.appendChild(info);
+
+        list.appendChild(card);
+      });
+    }
+
+    async function loadCustomers() {
+      if (!customerClient) return;
+
+      refreshBtn.disabled = true;
+      showStatus("Loading customers...");
+
+      try {
+        const {
+          data: authData,
+          error: authError
+        } = await customerClient.auth.getUser();
+
+        if (authError || !authData.user) {
+          total.textContent = "—";
+          showEmpty("Please log in first");
+          showStatus(
+            "Login is required to view customers.",
+            true
+          );
+          return;
+        }
+
+        const { data, error } = await customerClient
+          .from("customers")
+          .select("*")
+          .eq("user_id", authData.user.id);
+
+        if (error) throw error; 
+
+document.getElementById("customersLoading").classList.remove("show"); 
+
+        allCustomers = data || [];
+
+        total.textContent = allCustomers.length;
+
+        renderCustomers(allCustomers);
+
+        showStatus(
+          allCustomers.length +
+          " customers loaded"
+        );
+
+      } catch (error) {
+        console.error("Customer loading error:", error);
+
+        showStatus(
+          error.message || "Unable to load customers.",
+          true
+        );
+
+        showEmpty("Unable to load customers");
+
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    // SEARCH CUSTOMERS
+
+    search.addEventListener("input", () => {
+      const query =
+        search.value.trim().toLowerCase();
+
+      const filtered = allCustomers.filter(
+        customer => {
+          const searchable = [
+            customer.name,
+            customer.email,
+            customer.phone
+          ].filter(Boolean).join(" ").toLowerCase();
+
+          return searchable.includes(query);
+        }
+      );
+
+      renderCustomers(filtered);
+    });
+
+    // REFRESH
+
+    refreshBtn.addEventListener(
+      "click",
+      loadCustomers
+    );
+
+    // INITIALIZE
+
+    async function initializeCustomers() {
+      if (
+        CUSTOMER_SUPABASE_URL.startsWith("YOUR_") ||
+        CUSTOMER_SUPABASE_KEY.startsWith("YOUR_")
+      ) {
+        showStatus(
+          "Add your Supabase project URL and publishable key.",
+          true
+        );
+        showEmpty("Supabase setup required");
+        return;
+      }
+
+      if (!window.supabase) {
+        showStatus(
+          "Supabase could not load. Check your internet.",
+          true
+        );
+        showEmpty("Connection unavailable");
+        return;
+      }
+
+      customerClient = window.supabase.createClient(
+        CUSTOMER_SUPABASE_URL,
+        CUSTOMER_SUPABASE_KEY
+      );
+
+      await loadCustomers();
+    }
+
+    initializeCustomers();
+  </script>
+
+</body>
+</html>
+
+    
+
+  
+
+
+ 

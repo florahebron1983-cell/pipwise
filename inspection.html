@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Inspection | Pipewise</title>
+
+<style>
+:root {
+  --blue:#2878d8;
+  --dark:#192d49;
+  --muted:#718198;
+  --line:#e0e9f5;
+  --bg:#f6f9ff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--dark);
+  font:15px/1.5 Arial,sans-serif;
+}
+a { color:var(--blue);text-decoration:none; }
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+button:disabled { opacity:.5;cursor:not-allowed; }
+
+nav {
+  background:white;
+  padding:17px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.logo {
+  font-size:27px;
+  font-weight:800;
+  color:var(--dark);
+}
+.logo span { color:var(--blue); }
+
+main {
+  max-width:1350px;
+  margin:auto;
+  padding:35px 22px;
+}
+h1 { font-size:34px;margin:5px 0; }
+h2 { font-size:20px;margin:0 0 7px; }
+h3 { margin:0 0 12px; }
+p { color:var(--muted); }
+.eyebrow {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);
+  gap:22px;
+  margin-top:25px;
+  align-items:start;
+}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:25px;
+  box-shadow:0 6px 25px #193c6708;
+}
+.side { display:grid;gap:20px; }
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.field { min-width:0; }
+.full { grid-column:1/-1; }
+label {
+  display:block;
+  font-weight:700;
+  font-size:13px;
+  margin-bottom:8px;
+}
+input,select,textarea {
+  width:100%;
+  border:1px solid #d7e3f3;
+  border-radius:10px;
+  padding:13px;
+  background:white;
+  color:var(--dark);
+  outline-color:var(--blue);
+}
+textarea { min-height:115px;resize:vertical; }
+.small-link {
+  display:inline-block;
+  margin-top:9px;
+  font-size:13px;
+  font-weight:700;
+}
+.btn {
+  padding:13px 19px;
+  border:0;
+  border-radius:10px;
+  font-weight:700;
+  background:linear-gradient(110deg,#2563c8,#43a1e9);
+  color:white;
+}
+.btn-light {
+  background:white;
+  border:1px solid #c9dff8;
+  color:var(--blue);
+}
+.section-title {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:27px 0 13px;
+}
+.section-title h3 { margin:0; }
+.icon {
+  width:36px;height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:#eaf3ff;
+  color:var(--blue);
+  font-size:19px;
+}
+.upload {
+  border:2px dashed #bad5f8;
+  border-radius:13px;
+  background:#f9fcff;
+  padding:28px 15px;
+  text-align:center;
+  cursor:pointer;
+}
+.upload strong {
+  display:block;
+  color:var(--blue);
+}
+.upload p { margin:5px; font-size:13px; }
+.upload.dragging {
+  border-color:var(--blue);
+  background:#edf6ff;
+}
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(115px,1fr));
+  gap:12px;
+  margin-top:16px;
+}
+.photo {
+  position:relative;
+  aspect-ratio:1;
+  border-radius:11px;
+  overflow:hidden;
+  background:#eaf3ff;
+}
+.photo img {
+  width:100%;height:100%;
+  object-fit:cover;
+  cursor:pointer;
+}
+.remove {
+  position:absolute;
+  top:5px;right:5px;
+  width:27px;height:27px;
+  border:0;
+  border-radius:50%;
+  color:white;
+  background:#172b49d9;
+}
+.more {
+  min-height:115px;
+  border:2px dashed #b9d6fc;
+  border-radius:11px;
+  color:var(--blue);
+  background:#f8fbff;
+  font-weight:700;
+}
+.ai-card {
+  margin-top:27px;
+  padding:24px;
+  border-radius:17px;
+  border:1px solid #d8d2ff;
+  background:linear-gradient(125deg,#f0f6ff,#f8f3ff);
+}
+.ai-heading {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.ai-icon {
+  font-size:31px;
+  background:#e4e2ff;
+  padding:12px;
+  border-radius:14px;
+}
+.badge {
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 10px;
+  background:#e2dcff;
+  color:#6552c4;
+  font-size:12px;
+  font-weight:700;
+}
+.ai-features {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:20px 0;
+}
+.ai-feature {
+  padding:15px;
+  background:#ffffffb9;
+  border:1px solid #e5e2ff;
+  border-radius:11px;
+  font-size:13px;
+}
+.ai-feature strong { display:block;margin-bottom:5px; }
+.ai-feature p { margin:0;font-size:12px; }
+.notice {
+  margin-top:22px;
+  padding:14px;
+  background:#eef6ff;
+  border-radius:10px;
+  color:#537096;
+  font-size:13px;
+}
+.actions {
+  display:flex;
+  gap:12px;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.overview-row {
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+.overview-row small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+.overview-row strong {
+  display:block;
+  margin-top:5px;
+  overflow-wrap:anywhere;
+}
+.quick {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  text-align:left;
+  gap:12px;
+  padding:16px;
+  border:1px solid #cfe2fa;
+  background:#f6faff;
+  border-radius:11px;
+  margin-top:10px;
+  color:var(--dark);
+}
+.quick strong { display:block; }
+.quick small { color:var(--muted); }
+.quick.green {
+  background:#effcf7;
+  border-color:#bcebd6;
+}
+.quick.purple {
+  background:#f7f4ff;
+  border-color:#dfd5ff;
+}
+#message {
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+.error { color:#bd2929; }
+.success { color:#18834b; }
+
+#report {
+  display:none;
+  margin-top:25px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:30px;
+}
+.report-row {
+  padding:12px 0;
+  border-bottom:1px solid #e5eaf2;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.report-row b { display:block; }
+.report-images {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:15px;
+}
+.report-images img {
+  width:180px;
+  max-height:200px;
+  object-fit:contain;
+}
+dialog {
+  border:0;
+  border-radius:15px;
+  padding:15px;
+  max-width:95vw;
+  background:white;
+}
+dialog::backdrop { background:#091c35c9; }
+dialog img {
+  max-width:85vw;
+  max-height:75vh;
+  object-fit:contain;
+}
+@media(max-width:900px) {
+  .layout { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .form-grid,.ai-features { grid-template-columns:1fr; }
+  .card { padding:18px; }
+  main { padding:22px 13px; }
+  .actions .btn { width:100%; }
+}
+@media print {
+  @page { size:A4;margin:15mm; }
+  nav,main>h1,main>.eyebrow,main>.subtitle,
+  .layout,.no-print,dialog {
+    display:none!important;
+  }
+  body { background:white; }
+  main { padding:0; }
+  #report {
+    display:block!important;
+    margin:0;
+    padding:0;
+    border:0;
+  }
+  .report-row { break-inside:avoid; }
+  .report-images img { break-inside:avoid; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    Pipe<span>wise</span>
+  </a>
+  <a href="apprentice.html">← Workspace</a>
+</nav>
+
+<main> 
+<main>
+    <div id="inspectionLoading" class="pw-loading show">
+        <div class="pw-spinner"></div>
+        <span>Loading inspection...</span>
+    </div>
+
+    <!-- Existing Inspection content -->
+</main>
+
+  <div class="eyebrow">INSPECTION WORKSPACE</div>
+  <h1>New Inspection</h1>
+  <p class="subtitle">
+    Record plumbing inspection details and keep
+    everything connected to your customer.
+  </p>
+
+  <div class="layout">
+
+    <!-- LEFT: INSPECTION FORM -->
+
+    <section class="card">
+      <form id="inspectionForm">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="customerSearch">Customer</label>
+            <input id="customerSearch"
+                   type="search"
+                   placeholder="Search customers...">
+
+            <select id="customer" required
+                    style="margin-top:9px">
+              <option value="">Select customer</option>
+            </select>
+
+           <div class="field">
+          <label for="jobSelect">Related Job</label>
+          <select id="jobSelect">
+         <option value="">Select a customer first</option>
+          </select>
+         <p class="hint">
+        link this inspection to a plumbing job.
+        </p>
+          </div>
+            <a class="small-link"
+               href="add-customers.html">
+              + Add new customer
+            </a>
+          </div>
+
+          <div class="field">
+            <label for="type">Inspection Type</label>
+            <select id="type" required>
+              <option value="">Select type</option>
+              <option>Leak Inspection</option>
+              <option>Drain Inspection</option>
+              <option>Water Heater</option>
+              <option>Pipe Inspection</option>
+              <option>General Plumbing</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="date">Inspection Date</label>
+            <input type="date" id="date" required>
+          </div>
+
+          <div class="field">
+            <label for="location">Job Location</label>
+            <input id="location" required
+                   placeholder="Customer address">
+          </div>
+
+          <div class="field">
+            <label for="findings">
+              Inspection Findings
+            </label>
+            <textarea id="findings" required
+              maxlength="3000"
+              placeholder="Describe what you found..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="notes">
+              Technician Notes / Next Steps
+            </label>
+            <textarea id="notes"
+              maxlength="3000"
+              placeholder="Recommendations or next steps..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="status">
+              Inspection Status
+            </label>
+            <select id="status">
+              <option>Draft</option>
+              <option>Completed</option>
+              <option>Follow-up Required</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- PHOTO UPLOAD -->
+
+        <div class="section-title">
+          <div class="icon">▧</div>
+          <h3>Inspection Photos</h3>
+        </div>
+
+        <div class="upload" id="uploadZone"
+             role="button" tabindex="0"
+             aria-label="Add inspection photos">
+          <div style="font-size:32px;color:#2878d8">
+            ☁
+          </div>
+          <strong>Add Inspection Photos</strong>
+          <p>Click or drag photos here</p>
+          <p>JPG, PNG, WebP • Maximum 5 MB each</p>
+          <p>Up to 10 photos</p>
+        </div>
+
+        <input id="photos" type="file"
+               accept="image/jpeg,image/png,image/webp"
+               multiple hidden>
+
+        <div id="gallery" class="gallery"></div>
+
+        <p id="photoCount" class="subtitle">
+          No photos selected
+        </p>
+
+        <!-- AI COMING SOON -->
+
+        <section class="ai-card">
+          <div class="ai-heading">
+            <div class="ai-icon">✦</div>
+            <div>
+              <h2>AI Inspection</h2>
+              <span class="badge">COMING SOON</span>
+            </div>
+          </div>
+
+          <p>
+            AI-powered inspection assistance
+            for plumbing professionals.
+          </p>
+
+          <div class="ai-features">
+            <div class="ai-feature">
+              <strong>◈ Photo Analysis</strong>
+              <p>Planned AI-assisted image review.</p>
+            </div>
+            <div class="ai-feature">
+              <strong>◇ Possible Issues</strong>
+              <p>Planned issue suggestions.</p>
+            </div>
+            <div class="ai-feature">
+              <strong>✓ Recommendations</strong>
+              <p>Planned next-step suggestions.</p>
+            </div>
+            <div class="ai-feature">
+              <strong>▤ AI Report</strong>
+              <p>Planned AI-assisted report drafts.</p>
+            </div>
+          </div>
+
+          <button type="button"
+                  class="btn"
+                  disabled
+                  style="width:100%">
+            ✦ Analyze with AI — Coming Soon
+          </button>
+
+          <p style="font-size:12px">
+            AI is not enabled in this demo.
+            All inspection findings require
+            technician review.
+          </p>
+        </section>
+
+        <div class="notice">
+          Your inspection will be saved and linked to your customer.
+        </div>
+
+        <p id="message" role="status"
+           aria-live="polite"></p>
+
+        <div class="actions">
+          <a class="btn btn-light"
+             href="apprentice.html">
+            Cancel
+          </a>
+
+          <button id="pdfBtn" type="button"
+                  class="btn btn-light"
+                  disabled>
+            Generate PDF
+          </button>
+
+          <button id="saveBtn" type="submit"
+                  class="btn">
+            Save Inspection
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- RIGHT: LIVE OVERVIEW -->
+
+    <aside class="side">
+
+      <section class="card">
+        <h2>Inspection Overview</h2>
+        <p>Review before saving.</p>
+
+        <div class="overview-row">
+          <small>CUSTOMER</small>
+          <strong id="oCustomer">
+            Select a customer
+          </strong>
+        </div>
+
+        <div class="overview-row">
+          <small>INSPECTION TYPE</small>
+          <strong id="oType">Not selected</strong>
+        </div>
+
+        <div class="overview-row">
+          <small>INSPECTION DATE</small>
+          <strong id="oDate">Not selected</strong>
+        </div>
+
+        <div class="overview-row">
+          <small>JOB LOCATION</small>
+          <strong id="oLocation">Not entered</strong>
+        </div>
+
+        <div class="overview-row">
+          <small>PHOTOS</small>
+          <strong id="oPhotos">0 photos</strong>
+        </div>
+
+        <div class="overview-row">
+          <small>STATUS</small>
+          <strong id="oStatus">Draft</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Quick Actions</h2>
+
+        <button type="button"
+                class="quick"
+                id="viewPhotosBtn">
+          <span>
+            <strong>▧ View Photos</strong>
+            <small>See selected images</small>
+          </span>
+          →
+        </button>
+
+        <button type="button"
+                class="quick purple"
+                disabled>
+          <span>
+            <strong>✦ AI Analysis</strong>
+            <small>Coming Soon</small>
+          </span>
+          →
+        </button>
+
+        <button type="button"
+                class="quick green"
+                id="sidePdfBtn"
+                disabled>
+          <span>
+            <strong>▤ Generate PDF</strong>
+            <small>Available after saving</small>
+          </span>
+          →
+        </button>
+      </section>
+
+    </aside>
+  </div>
+
+  <!-- PRINTABLE REPORT -->
+
+  <section id="report">
+    <h2>Pipewise</h2>
+    <h3>Plumbing Inspection Report</h3>
+    <p>Technician-recorded inspection</p>
+
+    <div id="reportContent"></div>
+
+    <h3 style="margin-top:25px">
+      Inspection Photos
+    </h3>
+    <div id="reportImages"
+         class="report-images"></div>
+
+    <p>
+      Generated by Pipewise.
+      Technician review required.
+    </p>
+
+    <button id="printBtn" type="button"
+            class="btn no-print">
+      Print / Save as PDF
+    </button>
+  </section>
+
+</main>
+
+<!-- PHOTO VIEWER -->
+
+<dialog id="photoDialog">
+  <button id="closeViewer"
+          type="button"
+          class="btn btn-light">
+    Close ✕
+  </button>
+  <div style="margin-top:12px">
+    <img id="largePhoto"
+         alt="Inspection photo preview">
+  </div>
+</dialog>
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="pipewise.js/app.js"></script>
+<script src="pipewise.js/job.js"></script>  
+ <link rel="stylesheet" href="pipwise.css/loading.css">
+<script>
+"use strict";
+
+/*
+  CONFIGURE YOUR SUPABASE PROJECT
+
+  Use the same project and publishable
+  key as your Login and Customers pages.
+*/
+
+const CONFIG = {
+  url: "https://cgeqmyeridxutpsimhym.supabase.co",
+  key: "sb_publishable_QIU2m6XCLptlzqCERsQcBw_7iaUOBec",
+  bucket: "Helfola"
+};
+
+const $ = id => document.getElementById(id);
+
+let db = null;
+let user = null;
+let customers = [];
+let photoFiles = [];
+let previewURLs = [];
+let savedRecord = null;
+
+const MAX_PHOTOS = 10;
+const MAX_SIZE = 5 * 1024 * 1024;
+
+function message(text, error = false) {
+  $("message").textContent = text;
+  $("message").className =
+    error ? "error" : "success";
+}
+
+function invalidate() {
+  savedRecord = null;
+  $("pdfBtn").disabled = true;
+  $("sidePdfBtn").disabled = true;
+  $("report").style.display = "none";
+}
+
+function selectedCustomer() {
+  return customers.find(
+    c => String(c.id) === $("customer").value
+  );
+}
+
+function overview() {
+  $("oCustomer").textContent =
+    selectedCustomer()?.name || "Select a customer";
+
+  $("oType").textContent =
+    $("type").value || "Not selected";
+
+  $("oDate").textContent =
+    $("date").value || "Not selected";
+
+  $("oLocation").textContent =
+    $("location").value || "Not entered";
+
+  $("oPhotos").textContent =
+    photoFiles.length + " photos";
+
+  $("oStatus").textContent =
+    $("status").value;
+}
+
+function fillCustomers(query = "") {
+  const old = $("customer").value;
+
+  $("customer").replaceChildren(
+    new Option("Select customer", "")
+  );
+
+  customers
+    .filter(c =>
+      [c.name, c.email, c.phone]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .includes(query.toLowerCase())
+    )
+    .forEach(c => {
+      $("customer").add(
+        new Option(c.name, c.id)
+      );
+    });
+
+  if ([...$("customer").options]
+      .some(o => o.value === old)) {
+    $("customer").value = old;
+  }
+
+  overview();
+}
+
+function clearURLs() {
+  previewURLs.forEach(URL.revokeObjectURL);
+  previewURLs = [];
+}
+
+function renderGallery() {
+  clearURLs();
+  $("gallery").replaceChildren();
+
+  photoFiles.forEach((file, index) => {
+    const url = URL.createObjectURL(file);
+    previewURLs.push(url);
+
+    const card = document.createElement("div");
+    card.className = "photo";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Helfola" + (index + 1);
+
+    img.addEventListener("click", () => {
+      $("largePhoto").src = url;
+      $("photoDialog").showModal();
+    });
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove";
+    remove.textContent = "×";
+    remove.setAttribute(
+      "aria-label",
+      "Remove photo " + (index + 1)
+    );
+
+    remove.addEventListener("click", () => {
+      photoFiles.splice(index, 1);
+      renderGallery();
+      invalidate();
+    });
+
+    card.append(img, remove);
+    $("gallery").appendChild(card);
+  });
+
+  if (photoFiles.length < MAX_PHOTOS) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "more";
+    more.textContent = "+ Add More Photos";
+
+    more.addEventListener("click", () => {
+      $("photos").click();
+    });
+
+    $("gallery").appendChild(more);
+  }
+
+  $("photoCount").textContent =
+    photoFiles.length + " / " +
+    MAX_PHOTOS + " photos selected";
+
+  overview();
+}
+
+function addPhotos(files) {
+  const incoming = [...files];
+
+  if (photoFiles.length + incoming.length > MAX_PHOTOS) {
+    message("Maximum 10 photos allowed.", true);
+    return;
+  }
+
+  if (incoming.some(f =>
+    f.size > MAX_SIZE ||
+    !["image/jpeg","image/png","image/webp"]
+      .includes(f.type)
+  )) {
+    message(
+      "Use JPG, PNG or WebP, maximum 5 MB each.",
+      true
+    );
+    return;
+  }
+
+  photoFiles.push(...incoming);
+  $("photos").value = "";
+
+  renderGallery();
+  invalidate();
+  message("");
+}
+
+$("uploadZone").addEventListener(
+  "click",
+  () => $("photos").click()
+);
+
+$("uploadZone").addEventListener(
+  "keydown",
+  e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      $("photos").click();
+    }
+  }
+);
+
+$("photos").addEventListener(
+  "change",
+  e => addPhotos(e.target.files)
+);
+
+$("uploadZone").addEventListener(
+  "dragover",
+  e => {
+    e.preventDefault();
+    $("uploadZone").classList.add("dragging");
+  }
+);
+
+$("uploadZone").addEventListener(
+  "dragleave",
+  () => $("uploadZone").classList.remove("dragging")
+);
+
+$("uploadZone").addEventListener(
+  "drop",
+  e => {
+    e.preventDefault();
+    $("uploadZone").classList.remove("dragging");
+    addPhotos(e.dataTransfer.files);
+  }
+);
+
+$("viewPhotosBtn").addEventListener("click", () => {
+  if (!previewURLs.length) {
+    message("Add photos first.", true);
+    return;
+  }
+
+  $("largePhoto").src = previewURLs[0];
+  $("photoDialog").showModal();
+});
+
+$("closeViewer").addEventListener(
+  "click",
+  () => $("photoDialog").close()
+);
+
+$("customerSearch").addEventListener(
+  "input",
+  e => fillCustomers(e.target.value)
+);
+
+[
+  "customer","type","date","location",
+  "findings","notes","status"
+].forEach(id => {
+  $(id).addEventListener("input", () => {
+    overview();
+    invalidate();
+  });
+});
+
+$("date").value =
+  new Date().toLocaleDateString("en-CA");
+
+function reportRow(label, value) {
+  const row = document.createElement("div");
+  row.className = "report-row";
+
+  const heading = document.createElement("b");
+  heading.textContent = label;
+
+  const content = document.createElement("span");
+  content.textContent = value || "—";
+
+  row.append(heading, content);
+  $("reportContent").appendChild(row);
+}
+
+function createReport(record, customer, images) {
+  $("reportContent").replaceChildren();
+  $("reportImages").replaceChildren();
+
+  reportRow("Inspection ID", String(record.id));
+  reportRow("Customer", customer.name);
+  reportRow("Email", customer.email);
+  reportRow("Phone", customer.phone);
+  reportRow("Inspection Type", record.inspection_type);
+  reportRow("Date", record.inspection_date);
+  reportRow("Location", record.job_location);
+  reportRow("Findings", record.findings);
+  reportRow("Technician Notes", record.notes);
+  reportRow("Status", record.status);
+
+  images.forEach(url => {
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Inspection photo";
+    $("reportImages").appendChild(img);
+  });
+
+  $("report").style.display = "block";
+}
+
+async function initialize() {
+  if (
+    CONFIG.url.startsWith("YOUR_") ||
+    CONFIG.key.startsWith("YOUR_")
+  ) {
+    message("Configure Supabase first.", true);
+    $("saveBtn").disabled = true;
+    return;
+  }
+
+  if (!window.supabase) {
+    message("Check your internet connection.", true);
+    $("saveBtn").disabled = true;
+    return;
+  }
+
+  try {
+    db = window.supabase.createClient(
+      CONFIG.url,
+      CONFIG.key
+    );
+
+    const { data, error } =
+      await db.auth.getUser();
+
+    if (error || !data.user) {
+      message("Please log in first.", true);
+      $("saveBtn").disabled = true;
+      return;
+    }
+
+    user = data.user;
+
+    const result = await db
+      .from("customers")
+      .select("id,name,email,phone")
+      .eq("user_id", user.id)
+      .order("name");
+
+    if (result.error) throw result.error;
+document.getElementById("inspectionLoading").classList.remove("show");
+    customers = result.data || [];
+    fillCustomers();
+
+    if (!customers.length) {
+      message(
+        "No customers found. Add a customer first.",
+        true
+      );
+    }
+
+  } catch (error) {
+    message(error.message, true);
+    $("saveBtn").disabled = true;
+  }
+}
+
+$("inspectionForm").addEventListener(
+  "submit",
+  async e => {
+    e.preventDefault();
+
+    if (!db || !user) {
+      message("Please log in first.", true);
+      return;
+    }
+
+    const customer = selectedCustomer();
+
+    if (!customer) {
+      message("Select a customer.", true);
+      return;
+    }
+
+    const record = {
+      user_id: user.id,
+      customer_id: customer.id,
+      inspection_type: $("type").value,
+      inspection_date: $("date").value,
+      job_location: $("location").value.trim(),
+      findings: $("findings").value.trim(),
+      notes: $("notes").value.trim(),
+      status: $("status").value
+    };
+
+    $("saveBtn").disabled = true;
+    invalidate();
+    message("Saving inspection...");
+
+    try {
+      const result = await db
+        .from("inspections")
+        .insert(record)
+        .select()
+        .single();
+
+      if (result.error) throw result.error;
+
+      const saved = result.data;
+      const paths = [];
+      const imageURLs = [];
+      let uploadError = null;
+
+      for (const file of photoFiles) {
+        const ext =
+          file.type === "image/png" ? "png" :
+          file.type === "image/webp" ? "webp" : "jpg";
+
+        const path =
+          `${user.id}/${saved.id}/` +
+          `${crypto.randomUUID()}.${ext}`;
+
+        const upload = await db.storage
+          .from(CONFIG.bucket)
+          .upload(path, file, {
+            contentType: file.type,
+            upsert: false
+          });
+
+        if (upload.error) {
+          uploadError = upload.error;
+          break;
+        }
+
+        paths.push(path);
+
+        const signed = await db.storage
+          .from(CONFIG.bucket)
+          .createSignedUrl(path, 3600);
+
+        if (!signed.error) {
+          imageURLs.push(signed.data.signedUrl);
+        }
+      }
+
+      if (paths.length) {
+        const update = await db
+          .from("inspections")
+          .update({photo_paths:paths})
+          .eq("id", saved.id)
+          .eq("user_id", user.id);
+
+        if (update.error) {
+          uploadError = update.error;
+        }
+      }
+
+      savedRecord = saved;
+      createReport(
+        {...record,id:saved.id},
+        customer,
+        imageURLs
+      );
+
+      $("pdfBtn").disabled = false;
+      $("sidePdfBtn").disabled = false;
+
+      if (uploadError) {
+        message(
+          "Inspection saved, but photo upload " +
+          "needs attention: " + uploadError.message,
+          true
+        );
+      } else {
+        message("Inspection saved successfully!");
+      }
+
+    } catch (error) {
+      console.error(error);
+      message("Save failed: " + error.message, true);
+
+    } finally {
+      $("saveBtn").disabled = false;
+    }
+  }
+);
+
+function printReport() {
+  if (!savedRecord) return;
+  window.print();
+}
+
+$("pdfBtn").addEventListener("click", printReport);
+$("sidePdfBtn").addEventListener("click", printReport);
+$("printBtn").addEventListener("click", printReport);
+
+initialize();    
+
+async function loadCustomerJobs(customerId) {
+    const jobSelect = document.getElementById("jobSelect");
+
+    jobSelect.replaceChildren(
+        new Option("Select a job (optional)", "")
+    );
+
+    if (!customerId) return;
+
+    try {
+        const jobs = await getJobs();
+
+        const customerJobs = jobs.filter(
+            job => job.customer_id === customerId
+        );
+
+        customerJobs.forEach(job => {
+            jobSelect.add(
+                new Option(job.title, job.id)
+            );
+        });
+
+    } catch (error) {
+        console.error("Job loading failed:", error);
+    }
+}
+
+
+const customerDropdown =
+    document.getElementById("customerSelect");
+
+customerDropdown.addEventListener("change", async function () {
+
+    const customerId = customerDropdown.value;
+
+    await loadCustomerJobs(customerId);
+
+});
+
+</script>
+
+</body>
+</html>

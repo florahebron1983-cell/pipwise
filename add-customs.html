@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pipewise - Add Customer</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      color: #111827;
+    }
+
+    .header {
+      height: 64px;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #2563eb;
+    }
+
+    .back {
+      border: none;
+      background: none;
+      color: #2563eb;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      margin: 0 0 28px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #2563eb;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .required {
+      color: #dc2626;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .cancel-btn,
+    .save-btn {
+      padding: 12px 18px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cancel-btn {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #374151;
+    }
+
+    .save-btn {
+      flex: 1;
+      background: #2563eb;
+      border: none;
+      color: #ffffff;
+    }
+
+    .save-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .save-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      margin-top: 16px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .error {
+      color: #dc2626;
+    }
+
+    .success {
+      color: #16a34a;
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        padding: 0 16px;
+      }
+
+      .container {
+        margin-top: 28px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .actions {
+        flex-direction: column-reverse;
+      }
+
+      .cancel-btn,
+      .save-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+
+    <div class="logo">
+      Pipe<span>wise</span>
+    </div>
+
+    <button
+      class="back"
+      onclick="window.location.href='customer.html'"
+    >
+      ← Customers
+    </button>
+
+  </header>
+
+
+  <main class="container">
+
+    <h1>Add Customer</h1>
+
+    <p class="subtitle">
+      Add a customer to your Pipewise workspace.
+    </p>
+
+
+    <section class="card">
+
+      <form id="customerForm">
+
+        <div class="field">
+
+          <label for="name">
+            Customer name <span class="required">*</span>
+          </label>
+
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter customer name"
+            required
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="phone">
+            Phone
+          </label>
+
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter phone number"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="email">
+            Email
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter email address"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="address">
+            Address
+          </label>
+
+          <textarea
+            id="address"
+            name="address"
+            placeholder="Enter customer address"
+          ></textarea>
+
+        </div>
+
+
+        <div class="actions">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            onclick="window.location.href='customer.html'"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            id="saveBtn"
+          >
+            Save Customer
+          </button>
+
+        </div>
+
+
+        <div id="message" class="message"></div>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="pipewise.js/app.js"></script>
+
+
+  <script>
+
+    const form =
+      document.getElementById("customerForm");
+
+    const saveBtn =
+      document.getElementById("saveBtn");
+
+    const message =
+      document.getElementById("message");
+
+
+    function showMessage(text, type) {
+
+      message.textContent = text;
+
+      message.className =
+        "message " + type;
+
+      message.style.display = "block";
+    }
+
+
+    async function saveCustomer(event) {
+
+      event.preventDefault();
+
+      message.style.display = "none";
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
+
+
+      try {
+
+        const user =
+          await getCurrentUser();
+
+
+        if (!user) {
+
+          window.location.href =
+            "login.html";
+
+          return;
+        }
+
+
+        const name =
+          document.getElementById("name")
+            .value.trim();
+
+        const phone =
+          document.getElementById("phone")
+            .value.trim();
+
+        const email =
+          document.getElementById("email")
+            .value.trim();
+
+        const address =
+          document.getElementById("address")
+            .value.trim();
+
+
+        if (!name) {
+
+          showMessage(
+            "Customer name is required.",
+            "error"
+          );
+
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save Customer";
+
+          return;
+        }
+
+
+        await addCustomer({
+          name,
+          phone,
+          email,
+          address
+        });
+
+
+        showMessage(
+          "Customer added successfully.",
+          "success"
+        );
+
+
+        setTimeout(() => {
+
+          window.location.href =
+            "customer.html";
+
+        }, 700);
+
+
+      } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+          error.message ||
+          "Unable to add customer.",
+          "error"
+        );
+
+        saveBtn.disabled = false;
+        saveBtn.textContent =
+          "Save Customer";
+      }
+
+    }
+
+
+    form.addEventListener(
+      "submit",
+      saveCustomer
+    );
+
+  </script>
+
+</body>
+</html>

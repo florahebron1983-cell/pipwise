@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Job | Pipewise</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#3468c9;--black:#252b36;--muted:#727d90;--line:#e8edf5}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#f8faff;color:var(--black)}
+a{text-decoration:none}
+header{background:white;border-bottom:1px solid var(--line)}
+nav{max-width:1100px;margin:auto;padding:25px 30px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:27px;font-weight:850;letter-spacing:-1.5px;color:var(--black)}
+.logo span{color:var(--blue)}
+.back{font-size:14px;color:#68758b;font-weight:600}
+main{max-width:1000px;margin:auto;padding:65px 25px}
+.eyebrow{color:var(--blue);font-size:13px;font-weight:750}
+h1{font-size:clamp(34px,5vw,53px);letter-spacing:-2px;line-height:1.12;margin:20px 0}
+h1 span{color:var(--blue)}
+.subtitle{color:var(--muted);font-size:16px;line-height:1.8;max-width:610px;margin-bottom:38px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:35px;margin-bottom:20px}
+.card h2{font-size:20px;margin:0 0 8px}
+.card>p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:23px}
+.field{margin-bottom:24px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:750;margin-bottom:10px}
+input,select,textarea{width:100%;font:inherit;font-size:14px;padding:15px;border:1px solid #dfe5ef;border-radius:10px;background:#fff;outline:none;color:var(--black)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3468c91c}
+textarea{min-height:100px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}
+.hint a{color:var(--blue);font-weight:700}
+.actions{display:flex;justify-content:flex-end;gap:14px}
+.btn{padding:15px 23px;border-radius:10px;border:1px solid var(--line);background:white;color:#526176;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 6px 16px #3468c925}
+.btn:disabled{opacity:.6;cursor:wait}
+.message{color:#c03939;font-size:13px;line-height:1.6;min-height:18px}
+@media(max-width:650px){
+ main{padding:40px 18px}
+ nav{padding:20px}
+ .card{padding:23px}
+ .grid{grid-template-columns:1fr;gap:0}
+ .field.full{grid-column:auto}
+ .actions{flex-direction:column-reverse}
+ .btn{text-align:center;width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="dashboard.html" class="logo">Pipe<span>wise</span></a>
+<a href="jobs.html" class="back">← Back to Jobs</a>
+</nav>
+</header>
+
+<main>
+<p class="eyebrow">● JOB MANAGEMENT</p>
+<h1>Start a new<br><span>plumbing job.</span></h1>
+<p class="subtitle">
+Every successful job starts with the right details.
+Connect your customer, set the schedule and keep
+everything organized from day one.
+</p>
+
+<form id="jobForm">
+<section class="card">
+<h2>Customer & Job Details</h2>
+<p>Choose the customer and tell us what needs to be done.</p>
+
+<div class="grid">
+<div class="field full">
+<label for="customer">Select Customer *</label>
+<select id="customer" required>
+<option value="">Loading customers...</option>
+</select>
+<p class="hint">
+Can't find your customer?
+<a href="add-customs.html">Add New Customer →</a>
+</p>
+</div>
+
+<div class="field full">
+<label for="title">Job Title *</label>
+<input id="title" required maxlength="150"
+placeholder="e.g. Kitchen pipe repair">
+</div>
+
+<div class="field full">
+<label for="location">Job Location</label>
+<textarea id="location"
+placeholder="Enter the property or service address"></textarea>
+</div>
+
+<div class="field">
+<label for="date">Scheduled Date</label>
+<input id="date" type="date">
+</div>
+
+<div class="field">
+<label for="status">Initial Status</label>
+<select id="status" disabled>
+<option>Scheduled</option>
+</select>
+<p class="hint">Change status after creating the job.</p>
+</div>
+</div>
+</section>
+
+<p class="message" id="message" role="alert"></p>
+
+<div class="actions">
+<a href="jobs.html" class="btn">Cancel</a>
+<button class="btn primary" id="saveBtn" type="submit">
+Create Job →
+</button>
+</div>
+</form>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="pipewise.js/app.js"></script>
+<script src="pipewise.js/job.js"></script>
+<script>
+const customerSelect=document.getElementById("customer");
+const locationInput=document.getElementById("location");
+const message=document.getElementById("message");
+const saveBtn=document.getElementById("saveBtn");
+let customers=[];
+
+async function initialize(){
+ try{
+  const user=await getCurrentUser();
+  if(!user){
+   window.location.href="login.html";
+   return;
+  }
+
+  customers=await getCustomers();
+  customerSelect.replaceChildren();
+
+  customerSelect.add(new Option(
+   customers.length?"Choose a customer":"No customers found",""
+  ));
+
+  customers.forEach(customer=>{
+   customerSelect.add(new Option(customer.name,customer.id));
+  });
+ }catch(error){
+  message.textContent="Unable to load customers: "+error.message;
+  customerSelect.replaceChildren(
+   new Option("Unable to load customers","")
+  );
+ }
+}
+
+customerSelect.addEventListener("change",()=>{
+ const customer=customers.find(c=>c.id===customerSelect.value);
+ locationInput.value=customer?.address||"";
+});
+
+document.getElementById("jobForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ message.textContent="";
+
+ if(!customerSelect.value){
+  message.textContent="Please select a customer.";
+  return;
+ }
+
+ saveBtn.disabled=true;
+ saveBtn.textContent="Creating job...";
+
+ try{
+  const job=await createJob({
+   customerId:customerSelect.value,
+   title:document.getElementById("title").value,
+   location:locationInput.value,
+   scheduledDate:document.getElementById("date").value
+  });
+
+  window.location.href=
+   "job-details.html?id="+encodeURIComponent(job.id);
+ }catch(error){
+  message.textContent=error.message||"Unable to create job.";
+  saveBtn.disabled=false;
+  saveBtn.textContent="Create Job →";
+ }
+});
+
+initialize();
+</script>
+</body>
+</html>

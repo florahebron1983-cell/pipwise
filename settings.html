@@ -1,322 +1,1546 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Settings | Pipewise</title>
 
-  <title>Pipewise - Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+:root{
+  --ink:#101828;
+  --black:#0b0b0b;
+  --blue:#0645ff;
+  --blue-dark:#0037d6;
+  --blue-light:#eef3ff;
+  --bg:#f6f8fc;
+  --white:#fff;
+  --line:#e9edf3;
+  --muted:#667085;
+  --green:#079669;
+  --red:#dc3545;
+  --shadow:0 8px 30px rgba(16,24,40,.045);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{
+  min-height:100vh;
+  font-family:"DM Sans",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(6,69,255,.2);
+  outline-offset:2px;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f9fc;
-      color: #111827;
-    }
+/* SIDEBAR (unchanged) */
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:258px;
+  height:100vh;
+  height:100dvh;
+  background:#fff;
+  border-right:1px solid var(--line);
+  padding:24px 17px;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  z-index:100;
+  transition:transform .25s ease;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  padding:3px 9px 29px;
+}
+.brand-logo{width:174px;height:auto;display:block}
+.nav-label{
+  color:#98a2b3;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  padding:12px 12px 9px;
+  text-transform:uppercase;
+}
+.nav-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 13px;
+  border-radius:9px;
+  color:#667085;
+  font-size:13px;
+  font-weight:650;
+  margin-bottom:4px;
+  transition:.2s;
+}
+.nav-link:hover{background:#f5f7fb;color:var(--blue)}
+.nav-link.active{background:var(--blue-light);color:var(--blue);font-weight:750}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{
+  margin-top:auto;
+  padding:18px 12px 5px;
+  color:#98a2b3;
+  font-size:11px;
+  line-height:1.7;
+}
+.app-overlay{display:none}
 
-    .header {
-      height: 64px;
-      background: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 28px;
-    }
+/* APP */
+.app-shell{margin-left:258px;min-height:100vh}
+.topbar{
+  height:76px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 34px;
+}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:15px}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.breadcrumb strong{color:var(--ink)}
+.top-label{font-size:12px;color:var(--muted)}
+.avatar{
+  width:35px;height:35px;border-radius:50%;
+  background:var(--blue-light);color:var(--blue);
+  display:grid;place-items:center;font-weight:800;font-size:13px;
+}
+.menu-btn{
+  display:none;border:0;background:transparent;
+  font-size:24px;color:var(--ink);width:35px;height:35px;
+}
+main{
+  width:min(1350px,100%);
+  margin:auto;
+  padding:35px 34px 70px;
+}
+.page-heading{margin-bottom:26px}
+.eyebrow{
+  color:var(--blue);font-size:10px;font-weight:800;
+  letter-spacing:1.3px;text-transform:uppercase;margin-bottom:9px;
+}
+h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(28px,4vw,36px);
+  letter-spacing:-1.4px;line-height:1.15;
+}
+.subtitle{
+  color:var(--muted);font-size:13px;line-height:1.7;
+  margin-top:9px;max-width:600px;
+}
 
-    .logo {
-      font-size: 21px;
-      font-weight: 700;
-    }
+/* MESSAGE */
+.message{
+  display:none;padding:13px 16px;border-radius:10px;
+  font-size:12px;font-weight:600;margin-bottom:18px;
+  border:1px solid transparent;
+}
+.message.show{display:block}
+.message.success{background:#e9f8f1;color:#087a55;border-color:#c8eadb}
+.message.error{background:#fff0f0;color:#c62828;border-color:#f5cccc}
 
-    .logo span {
-      color: #2563eb;
-    }
+/* LAYOUT */
+.settings-layout{
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+}
+.settings-nav{
+  position:sticky;top:96px;
+  background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:12px;
+  box-shadow:var(--shadow);
+}
+.settings-nav .group-label{
+  color:#98a2b3;font-size:9px;font-weight:800;
+  letter-spacing:1.2px;text-transform:uppercase;
+  padding:10px 10px 6px;
+}
+.settings-nav a{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:8px;
+  color:#667085;font-size:12px;font-weight:700;
+  margin-bottom:2px;transition:.2s;
+}
+.settings-nav a:hover{background:#f5f7fb;color:var(--ink)}
+.settings-nav a.active{background:var(--blue-light);color:var(--blue)}
+.settings-nav .nav-icon{font-size:14px;width:18px}
+.settings-nav .ext{margin-left:auto;font-size:11px;color:#98a2b3}
+.settings-content{min-width:0}
 
-    .back {
-      border: none;
-      background: none;
-      color: #2563eb;
-      cursor: pointer;
-      font-size: 14px;
-    }
+.settings-section{
+  background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow);
+  padding:26px;margin-bottom:18px;
+  scroll-margin-top:95px;
+}
+.section-heading{
+  display:flex;align-items:center;gap:14px;
+  padding-bottom:18px;margin-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.section-icon{
+  width:42px;height:42px;flex-shrink:0;order:-1;
+  border-radius:11px;background:var(--blue-light);
+  color:var(--blue);display:grid;place-items:center;font-size:19px;
+}
+.section-heading h2{
+  font-family:Manrope,sans-serif;font-size:17px;font-weight:800;
+  letter-spacing:-.3px;
+}
+.section-heading p{
+  color:var(--muted);font-size:12px;line-height:1.6;margin-top:4px;
+}
 
-    .container {
-      max-width: 720px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
+/* FORMS */
+.form-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
+}
+.form-group{min-width:0}
+.form-group.full{grid-column:1/-1}
+.form-group label{
+  display:block;color:#344054;font-size:12px;
+  font-weight:750;margin-bottom:7px;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;min-width:0;
+  border:1px solid #dfe4ec;border-radius:9px;
+  padding:12px 13px;background:#fff;
+  color:var(--ink);font-size:13px;outline:none;
+  transition:border .2s,box-shadow .2s;
+}
+.form-group input:disabled{background:#f8f9fb;color:#98a2b3}
+.form-group textarea{min-height:90px;resize:vertical;line-height:1.6}
+.form-group input:focus,.form-group select:focus,
+.form-group textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(6,69,255,.08);
+}
+.form-help{font-size:11px;color:#98a2b3;margin-top:6px;line-height:1.5}
+.check-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:13px 14px;margin-top:10px;
+  border:1px solid var(--line);border-radius:10px;
+  font-size:12px;color:#475467;cursor:pointer;
+}
+.check-row:hover{background:#fafbfe}
+.check-row input{accent-color:var(--blue);margin-top:2px;width:15px;height:15px}
 
-    h1 {
-      font-size: 28px;
-      margin: 0 0 8px;
-    }
+/* LOGO + REPORT PREVIEW */
+.logo-upload{
+  border:2px dashed #c6d5f4;border-radius:12px;
+  background:#f9fbff;padding:18px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.logo-upload input[type=file]{
+  width:auto;border:0;padding:0;font-size:12px;background:transparent;
+}
+.logo-tips{
+  margin-top:10px;font-size:11px;color:var(--muted);line-height:1.7;
+}
+.logo-tips strong{color:var(--ink)}
+.report-preview{
+  margin-top:18px;border:1px solid var(--line);
+  border-radius:12px;padding:18px;background:#fff;
+}
+.rp-label{
+  font-size:10px;font-weight:800;letter-spacing:1px;
+  color:#98a2b3;text-transform:uppercase;margin-bottom:12px;
+}
+.rp-header{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:16px;flex-wrap:wrap;
+}
+.rp-logo{
+  width:220px;max-width:100%;height:85px;
+  border:1px dashed #aab4c0;border-radius:9px;
+  display:grid;place-items:center;padding:8px;
+  color:#667085;font-size:12px;font-weight:800;text-align:center;
+}
+.rp-logo.has-logo{border:0;padding:0;place-items:center start}
+.rp-logo img{max-width:190px;max-height:70px;object-fit:contain}
+.rp-title{text-align:right}
+.rp-title strong{
+  display:block;font-family:Manrope,sans-serif;
+  font-size:18px;color:#102d45;
+}
+.rp-title span{display:block;font-size:11px;color:#667085;margin-top:6px}
+.rp-rule{height:4px;background:#167c80;margin-top:16px;border-radius:2px}
 
-    .subtitle {
-      color: #6b7280;
-      margin-bottom: 28px;
-    }
+/* BUTTONS */
+.primary-btn,.secondary-btn,.danger-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;border-radius:9px;padding:12px 18px;
+  font-size:12px;font-weight:750;transition:.2s;
+}
+.primary-btn{border:0;background:var(--blue);color:#fff;box-shadow:0 5px 14px rgba(6,69,255,.16)}
+.primary-btn:hover{background:var(--blue-dark)}
+.secondary-btn{border:1px solid #e1e6ed;background:#fff;color:#475467}
+.secondary-btn:hover{border-color:var(--blue);color:var(--blue)}
+.danger-btn{border:1px solid #ffd5d5;background:#fff;color:var(--red)}
+.danger-btn:hover{background:#fff5f5}
+.section-actions{
+  display:flex;justify-content:flex-end;gap:9px;
+  margin-top:20px;padding-top:17px;border-top:1px solid #f0f2f5;
+}
+button:disabled{opacity:.6;cursor:wait}
 
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
+/* BILLING */
+.plan-hero{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:14px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#0645ff,#2f6bff);
+  color:#fff;border-radius:13px;padding:20px 22px;margin-bottom:14px;
+}
+.plan-hero small{
+  display:block;font-size:10px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;opacity:.8;
+}
+.plan-hero strong{
+  display:block;font-family:Manrope,sans-serif;
+  font-size:26px;margin-top:5px;
+}
+.plan-hero .price{text-align:right}
+.plan-hero .price span{font-size:12px;opacity:.85}
+.billing-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.billing-item{
+  border:1px solid var(--line);border-radius:11px;
+  padding:16px;min-width:0;background:#fcfdff;
+}
+.billing-label{font-size:11px;color:var(--muted);font-weight:650}
+.billing-value{
+  font-family:Manrope,sans-serif;font-size:20px;
+  font-weight:800;margin-top:7px;overflow-wrap:anywhere;
+}
+.billing-note{font-size:11px;color:#98a2b3;margin-top:4px;line-height:1.5}
+.status-pill{
+  display:inline-flex;align-items:center;
+  border-radius:30px;padding:5px 10px;
+  background:#eef3ff;color:var(--blue);
+  font-size:11px;font-weight:800;
+}
+.status-pill.paid{background:#e9f8f1;color:#087a55}
+.status-pill.pending{background:#fff6e5;color:#946200}
+.status-pill.failed{background:#fff0f0;color:#c62828}
+.setup-explainer{
+  background:#f8faff;border:1px solid #e4eaff;
+  border-radius:12px;padding:17px;margin-top:14px;
+}
+.setup-explainer h3{font-size:13px;margin-bottom:7px}
+.setup-explainer p{color:var(--muted);font-size:12px;line-height:1.7}
+.setup-options{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;margin-top:13px;
+}
+.setup-option{
+  border:1px solid var(--line);border-radius:10px;
+  padding:13px;background:#fff;
+}
+.setup-option strong{display:block;font-size:12px}
+.setup-option span{display:block;font-size:15px;color:var(--blue);font-weight:800;margin-top:5px;font-family:Manrope,sans-serif}
+.setup-option small{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
 
-    .card-title {
-      padding: 20px 22px;
-      font-size: 17px;
-      font-weight: 600;
-      border-bottom: 1px solid #f0f0f0;
-    }
+/* INFO + LEGAL */
+.info-box{
+  border:1px solid var(--line);border-radius:11px;
+  padding:16px;margin-bottom:10px;
+}
+.info-box h3{font-size:13px;margin-bottom:6px}
+.info-box p{font-size:12px;color:var(--muted);line-height:1.75}
+.legal-links{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.legal-card{
+  display:block;border:1px solid var(--line);border-radius:12px;
+  padding:18px;background:#fcfdff;transition:.2s;
+}
+.legal-card:hover{border-color:var(--blue);background:var(--blue-light);transform:translateY(-1px)}
+.legal-card .legal-icon{
+  width:36px;height:36px;border-radius:9px;
+  background:var(--blue-light);color:var(--blue);
+  display:grid;place-items:center;font-size:16px;margin-bottom:12px;
+}
+.legal-card strong{display:block;font-size:13px}
+.legal-card span{display:block;font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6}
+.loading{
+  padding:35px;text-align:center;color:var(--muted);font-size:12px;
+}
+.denied{
+  background:#fff;border:1px solid var(--line);
+  padding:22px;border-radius:12px;color:var(--red);
+  font-size:13px;line-height:1.7;margin-bottom:18px;
+}
 
-    .item {
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
+/* TOAST */
+#pipewiseToast{
+  position:fixed;top:20px;right:20px;z-index:2000;
+  padding:13px 17px;border-radius:9px;color:#fff;
+  font-size:12px;box-shadow:var(--shadow);
+  max-width:calc(100vw - 40px);display:none;
+}
+#pipewiseToast.show{display:block}
 
-    .item:hover {
-      background: #f9fafb;
-    }
-
-    .item-left {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .item-name {
-      font-size: 15px;
-      font-weight: 500;
-    }
-
-    .item-description {
-      font-size: 13px;
-      color: #6b7280;
-    }
-
-    .email {
-      font-size: 14px;
-      color: #374151;
-      word-break: break-word;
-    }
-
-    .arrow {
-      color: #9ca3af;
-      font-size: 20px;
-    }
-
-    .signout {
-      color: #dc2626;
-    }
-
-    .loading {
-      color: #9ca3af;
-    }
-
-    @media (max-width: 600px) {
-      .header {
-        padding: 0 16px;
-      }
-
-      .container {
-        margin-top: 28px;
-      }
-
-      h1 {
-        font-size: 24px;
-      }
-    }
-  </style>
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .settings-layout{grid-template-columns:190px minmax(0,1fr);gap:16px}
+  main{padding-left:23px;padding-right:23px}
+}
+@media(max-width:760px){
+  .sidebar{transform:translateX(-100%)}
+  body.menu-open .sidebar{transform:translateX(0)}
+  .app-overlay{
+    position:fixed;inset:0;background:rgba(15,23,42,.4);
+    z-index:90;
+  }
+  body.menu-open .app-overlay{display:block}
+  .app-shell{margin-left:0}
+  .topbar{height:65px;padding:0 16px}
+  .menu-btn{display:block}
+  .top-label{display:none}
+  main{padding:25px 15px 45px}
+  .settings-layout{grid-template-columns:1fr}
+  .settings-nav{
+    position:relative;top:auto;
+    display:flex;gap:5px;overflow-x:auto;
+    white-space:nowrap;padding:8px;
+    scrollbar-width:thin;
+  }
+  .settings-nav .group-label{display:none}
+  .settings-nav a{flex:0 0 auto;margin:0;padding:10px}
+  .settings-nav .nav-icon,.settings-nav .ext{display:none}
+  .settings-section{padding:18px}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:auto}
+  .billing-grid{grid-template-columns:1fr 1fr}
+  .setup-options,.legal-links{grid-template-columns:1fr}
+  .rp-title{text-align:left}
+  .plan-hero .price{text-align:left}
+}
+@media(max-width:420px){
+  .breadcrumb{font-size:11px}
+  .section-heading h2{font-size:15px}
+  .billing-grid{grid-template-columns:1fr}
+  .section-actions{flex-direction:column}
+  .section-actions .primary-btn,.section-actions .secondary-btn,
+  .section-actions .danger-btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header class="header">
+<!-- SIDEBAR (unchanged) -->
+<aside class="sidebar" id="appSidebar">
+  <a class="brand" href="dashboard.html" aria-label="Pipewise home">
+   <svg
+            class="brand-logo"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="20 70 663 162"
+            role="img"
+            aria-label="Pipewise"
+        >
+            <rect x="20" y="70" width="663" height="162" fill="#ffffff"/>
 
-    <div class="logo">
-      Pipe<span>wise</span>
-    </div>
+            <path
+                d="M49.2 190 V90.1 H101.1 A23.5 23.5 0 0 1 101.1 137.1 H86.1"
+                fill="none"
+                stroke="#0B0B0B"
+                stroke-width="18.5"
+                stroke-linejoin="miter"
+            />
 
-    <button class="back" onclick="window.location.href='dashboard.html'">
-      ← Dashboard
-    </button>
+            <path
+                d="M76 151.5 C76 151.5 68.8 161.3 68.8 169.2 A7.2 7.2 0 0 0 83.2 169.2 C83.2 161.3 76 151.5 76 151.5 Z"
+                fill="#0645FF"
+            />
 
-  </header>
+            <path
+                d="M149.555 190H168.012V112.656H149.555ZM158.784 101.157C165.083 101.157 169.843 96.616 169.843 90.610C169.843 84.677 165.083 80.136 158.784 80.136C152.485 80.136 147.724 84.677 147.724 90.610C147.724 96.616 152.485 101.157 158.784 101.157ZM183.418 220.615H201.875V178.354H202.095C206.929 187.143 215.059 191.538 225.166 191.538C245.381 191.538 258.638 175.351 258.638 151.254C258.638 127.451 245.162 111.118 225.240 111.118C215.206 111.118 206.636 115.219 201.802 123.422H201.583V112.656H183.418ZM220.845 176.083C208.760 176.083 200.850 166.342 200.850 151.254C200.850 136.240 208.760 126.425 220.845 126.425C232.271 126.425 239.961 135.288 239.961 151.254C239.961 167.294 232.271 176.083 220.845 176.083ZM304.586 191.757C322.677 191.757 337.033 181.284 339.962 166.123H322.677C320.553 172.714 314.328 177.182 305.026 177.182C292.575 177.182 285.397 168.759 284.958 156.162H340.915V151.108C340.915 127.377 326.120 110.898 303.854 110.898C282.174 110.898 266.867 127.890 266.867 151.401C266.867 174.838 281.369 191.757 304.586 191.757ZM285.104 143.417C286.349 132.358 293.454 125.546 304.147 125.546C314.840 125.546 322.018 132.358 323.190 143.417Z"
+                fill="#0B0B0B"
+            />
 
+            <path
+                d="M369.431 190H388.474L397.996 157.773C400.120 150.595 402.024 143.051 403.928 135.507C405.906 143.051 407.810 150.595 409.861 157.773L419.236 190H438.425L462.375 112.656H442.747L434.763 142.026C432.346 151.181 430.076 160.996 427.878 170.590C425.461 160.996 423.118 151.181 420.627 142.026L412.498 112.656H395.432L387.229 142.026C384.666 151.254 382.322 161.142 379.905 170.737C377.561 161.142 375.364 151.254 372.947 142.026L364.963 112.656H345.554ZM470.897 190H489.354V112.656H470.897ZM480.125 101.157C486.424 101.157 491.185 96.616 491.185 90.610C491.185 84.677 486.424 80.136 480.125 80.136C473.827 80.136 469.066 84.677 469.066 90.610C469.066 96.616 473.827 101.157 480.125 101.157ZM535.083 191.831C554.199 191.831 567.895 182.309 567.895 167.221C567.895 155.869 560.791 149.130 545.483 145.908L531.567 143.051C525.122 141.660 521.313 138.803 521.313 134.189C521.313 128.916 526.293 124.814 534.423 124.814C542.846 124.814 548.486 129.868 548.632 136.752H565.991C565.551 120.859 552.734 110.971 533.984 110.971C515.087 110.971 502.856 120.566 502.856 134.775C502.856 146.494 510.620 154.038 525.415 157.114L538.598 159.824C545.117 161.215 549.145 163.925 549.145 168.613C549.145 174.106 543.725 177.988 534.790 177.988C525.561 177.988 520.141 173.666 519.335 166.123H501.098C502.270 182.749 516.259 191.831 535.083 191.831ZM613.624 191.757C631.714 191.757 646.070 181.284 649 166.123H631.714C629.590 172.714 623.365 177.182 614.063 177.182C601.612 177.182 594.434 168.759 593.995 156.162H649.952V151.108C649.952 127.377 635.157 110.898 612.891 110.898C591.211 110.898 575.904 127.890 575.904 151.401C575.904 174.838 590.406 191.757 613.624 191.757ZM594.141 143.417C595.386 132.358 602.491 125.546 613.184 125.546C623.877 125.546 631.055 132.358 632.227 143.417Z"
+                fill="#0645FF"
+            />
+        </svg>
+  </a>
 
-  <main class="container">
+  <div class="nav-label">Workspace</div>
+  <a class="nav-link" href="dashboard.html"><span class="nav-icon">▦</span>Overview</a>
+  <a class="nav-link" href="customer.html"><span class="nav-icon">♙</span>Customers</a>
+  <a class="nav-link" href="inspection.html"><span class="nav-icon">＋</span>New inspection</a>
+  <a class="nav-link" href="inspection-history.html"><span class="nav-icon">◷</span>Inspection history</a>
+  <a class="nav-link" href="knowledge.html"><span class="nav-icon">▤</span>Knowledge library</a>
+  <a class="nav-link" href="team.html"><span class="nav-icon">♧</span>Team</a>
+  <a class="nav-link" href="team-progress.html"><span class="nav-icon">↗</span>Team progress</a>
+
+  <div class="nav-label" style="margin-top:18px">Account</div>
+  <a class="nav-link active" href="settings.html" aria-current="page"><span class="nav-icon">⚙</span>Settings</a>
+
+  <div class="sidebar-bottom">Pipewise<br>Inspection workspace</div>
+</aside>
+
+<div class="app-overlay" id="appOverlay"></div>
+
+<div class="app-shell">
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-btn" id="appMenuBtn" type="button"
+      aria-label="Open menu" aria-controls="appSidebar" aria-expanded="false">☰</button>
+    <div class="breadcrumb">Workspace / <strong>Settings</strong></div>
+  </div>
+  <div class="topbar-right">
+    <span class="top-label">Account settings</span>
+    <div class="avatar" id="userAvatar">P</div>
+  </div>
+</header>
+
 <main>
-    <div id="settingsLoading" class="pw-loading show">
-        <div class="pw-spinner"></div>
-        <span>Loading settings...</span>
-    </div>
-
-    <!-- Existing Settings content -->
-</main>
+  <section class="page-heading">
+    <div class="eyebrow">Workspace configuration</div>
     <h1>Settings</h1>
+    <p class="subtitle">Manage your company, report branding, inspection workflow, team preferences, billing and account.</p>
+  </section>
 
-    <p class="subtitle">
-      Manage your account and get help.
-    </p>
+  <div id="message" class="message" role="status" aria-live="polite"></div>
 
+  <div id="settingsLoading" class="loading">Loading your settings...</div>
 
-    <!-- ACCOUNT -->
+  <div id="ownerDenied" class="denied" hidden>
+    Company settings are available to the company owner only.
+    You can still update your personal profile and password.
+  </div>
 
-    <section class="card">
+  <div class="settings-layout" id="settingsLayout" hidden>
 
-      <div class="card-title">
-        Account
-      </div>
+    <!-- SETTINGS NAVIGATION -->
+    <nav class="settings-nav" aria-label="Settings sections">
+      <div class="group-label">Company</div>
+      <a href="#company" class="active"><span class="nav-icon">⌂</span>Company</a>
+      <a href="#branding"><span class="nav-icon">◈</span>Branding</a>
+      <a href="#inspection"><span class="nav-icon">＋</span>Inspection</a>
+      <a href="#team"><span class="nav-icon">♧</span>Team</a>
 
-      <div class="item">
+      <div class="group-label">Personal</div>
+      <a href="#profile"><span class="nav-icon">♙</span>Profile</a>
+      <a href="#notifications"><span class="nav-icon">✉</span>Notifications</a>
 
-        <div class="item-left">
+      <div class="group-label">Plan</div>
+      <a href="#billing"><span class="nav-icon">$</span>Billing</a>
+      <a href="#help"><span class="nav-icon">?</span>Help</a>
 
-          <div class="item-name">
-            Signed in as
+      <div class="group-label">Legal</div>
+      <a href="terms.html"><span class="nav-icon">▤</span>Terms<span class="ext">↗</span></a>
+      <a href="privacy.html"><span class="nav-icon">◉</span>Privacy<span class="ext">↗</span></a>
+      <a href="refund.html"><span class="nav-icon">↶</span>Refund<span class="ext">↗</span></a>
+
+      <div class="group-label">Account</div>
+      <a href="#account"><span class="nav-icon">⚙</span>Sign out</a>
+    </nav>
+
+    <div class="settings-content">
+
+      <!-- COMPANY -->
+      <section class="settings-section" id="company">
+        <div class="section-heading">
+          <div>
+            <h2>Company profile</h2>
+            <p>Business information used across your workspace and reports.</p>
           </div>
-
-          <div id="userEmail" class="email loading">
-            Loading...
-          </div>
-
+          <div class="section-icon">⌂</div>
         </div>
 
-      </div>
-
-    </section>
-
-
-    <!-- HELP -->
-
-    <section class="card">
-
-      <div class="card-title">
-        Help
-      </div>
-
-      <div class="item" onclick="window.location.href='help.html'">
-
-        <div class="item-left">
-
-          <div class="item-name">
-            Help & Support
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="companyName">Company name</label>
+            <input id="companyName" type="text" maxlength="120" placeholder="Your company name">
           </div>
-
-          <div class="item-description">
-            Get help using Pipewise
+          <div class="form-group">
+            <label for="companyPhone">Business phone</label>
+            <input id="companyPhone" type="tel" maxlength="40" placeholder="+1 ...">
           </div>
-
+          <div class="form-group">
+            <label for="licenseNumber">License number</label>
+            <input id="licenseNumber" type="text" maxlength="80" placeholder="License number">
+            <div class="form-help">Shown as “Licence No.” on inspection reports.</div>
+          </div>
+          <div class="form-group">
+            <label for="country">Country</label>
+            <input id="country" type="text" maxlength="80" placeholder="United States">
+          </div>
+          <div class="form-group full">
+            <label for="companyAddress">Business address</label>
+            <textarea id="companyAddress" maxlength="500" placeholder="Business address"></textarea>
+          </div>
+          <div class="form-group full">
+            <label for="timezone">Timezone</label>
+            <select id="timezone">
+              <option value="">Select timezone</option>
+              <option value="America/New_York">Eastern Time</option>
+              <option value="America/Chicago">Central Time</option>
+              <option value="America/Denver">Mountain Time</option>
+              <option value="America/Los_Angeles">Pacific Time</option>
+              <option value="America/Phoenix">Arizona Time</option>
+              <option value="America/Anchorage">Alaska Time</option>
+              <option value="Pacific/Honolulu">Hawaii Time</option>
+              <option value="Europe/London">UK Time</option>
+              <option value="UTC">UTC</option>
+            </select>
+            <div class="form-help">Choose the timezone used for company records and scheduling.</div>
+          </div>
         </div>
 
-        <div class="arrow">
-          ›
+        <div class="section-actions">
+          <button class="primary-btn" id="saveCompany" type="button">Save company profile</button>
         </div>
+      </section>
 
-      </div>
-
-    </section>
-
-
-    <!-- SIGN OUT -->
-
-    <section class="card">
-
-      <div
-        class="item"
-        onclick="handleSignOut()"
-      >
-
-        <div class="item-left">
-
-          <div class="item-name signout">
-            Sign out
+      <!-- BRANDING -->
+      <section class="settings-section" id="branding">
+        <div class="section-heading">
+          <div>
+            <h2>Report branding</h2>
+            <p>Your logo and footer are printed on every PDF inspection report.</p>
           </div>
+          <div class="section-icon">◈</div>
+        </div>
 
-          <div class="item-description">
-            Sign out of your Pipewise account
+        <div class="form-group">
+          <label for="companyLogo">Company logo</label>
+          <div class="logo-upload">
+            <input id="companyLogo" type="file" accept="image/png,image/jpeg,image/webp">
           </div>
-
+          <div class="logo-tips">
+            <strong>Best results:</strong> PNG with transparent background, landscape shape (about 600 × 240 px), under 5 MB.
+            On the PDF the logo is shown at most 190 × 70 px, so a tall or tiny logo will look small.
+          </div>
         </div>
 
-        <div class="arrow">
-          ›
+        <div class="report-preview" aria-label="Report header preview">
+          <div class="rp-label">PDF report header preview</div>
+          <div class="rp-header">
+            <div class="rp-logo" id="rpLogoBox">
+              <img id="companyLogoPreview" alt="Company logo preview" hidden>
+              <span id="rpPlaceholder">No logo uploaded</span>
+            </div>
+            <div class="rp-title">
+              <strong>PLUMBING INSPECTION REPORT</strong>
+              <span>Report No. — &nbsp;|&nbsp; Date —</span>
+            </div>
+          </div>
+          <div class="rp-rule"></div>
         </div>
 
-      </div>
+        <div class="form-group" style="margin-top:18px">
+          <label for="footerText">Report footer text</label>
+          <textarea id="footerText" maxlength="500" placeholder="Thank you for choosing our plumbing services."></textarea>
+        </div>
 
-    </section>
+        <label class="check-row">
+          <input type="checkbox" id="signatureEnabled">
+          <span>Enable technician signature on inspection reports</span>
+        </label>
 
-  </main>
+        <div class="section-actions">
+          <button class="primary-btn" id="saveBranding" type="button">Save branding</button>
+        </div>
+      </section>
 
+      <!-- INSPECTION -->
+      <section class="settings-section" id="inspection">
+        <div class="section-heading">
+          <div>
+            <h2>Inspection defaults</h2>
+            <p>Set default options for new inspections created by your team.</p>
+          </div>
+          <div class="section-icon">＋</div>
+        </div>
 
-  <!-- Supabase -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="checklistTemplate">Default checklist</label>
+            <select id="checklistTemplate">
+              <option value="standard">Standard inspection</option>
+              <option value="residential">Residential plumbing</option>
+              <option value="commercial">Commercial plumbing</option>
+              <option value="maintenance">Maintenance inspection</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inspectionPrefix">Inspection ID prefix</label>
+            <input id="inspectionPrefix" type="text" maxlength="12" placeholder="PW">
+          </div>
+          <div class="form-group">
+            <label for="photoQuality">Photo quality</label>
+            <select id="photoQuality">
+              <option value="standard">Standard</option>
+              <option value="high">High quality</option>
+            </select>
+          </div>
+        </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <div class="section-actions">
+          <button class="primary-btn" id="saveInspectionDefaults" type="button">Save inspection defaults</button>
+        </div>
+      </section>
 
-  <!-- Pipewise app.js -->
+      <!-- TEAM -->
+      <section class="settings-section" id="team">
+        <div class="section-heading">
+          <div>
+            <h2>Team management</h2>
+            <p>Manage team members, invitations and learning progress.</p>
+          </div>
+          <div class="section-icon">♧</div>
+        </div>
 
-  <script src="pipewise.js/app.js"></script>
-<link rel="stylesheet" href="pipwise.css/loading.css">
+        <div class="info-box">
+          <h3>Team members and permissions</h3>
+          <p>Manage employee access and assigned workspace roles. Available permissions depend on the role configured for your company.</p>
+        </div>
 
-  <script>
+        <div class="section-actions">
+          <a class="secondary-btn" href="team.html">Open team management</a>
+          <a class="primary-btn" href="team-progress.html">View team progress</a>
+        </div>
+      </section>
 
-    async function loadAccount() {
+      <!-- PROFILE -->
+      <section class="settings-section" id="profile">
+        <div class="section-heading">
+          <div>
+            <h2>My profile</h2>
+            <p>Update your personal account information.</p>
+          </div>
+          <div class="section-icon">♙</div>
+        </div>
 
-      const emailElement =
-        document.getElementById("userEmail");
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="profileName">Full name</label>
+            <input id="profileName" type="text" maxlength="120" placeholder="Your name">
+            <div class="form-help">Shown as the inspector name on reports you create.</div>
+          </div>
+          <div class="form-group">
+            <label for="profileEmail">Email address</label>
+            <input id="profileEmail" type="email" disabled>
+            <div class="form-help">Email changes are managed through account verification.</div>
+          </div>
+          <div class="form-group">
+            <label for="newPassword">New password</label>
+            <input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Leave blank to keep current password">
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm new password</label>
+            <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter new password">
+          </div>
+        </div>
 
-      const user =
-        await getCurrentUser();
+        <div class="section-actions">
+          <button class="primary-btn" id="saveProfile" type="button">Save profile</button>
+        </div>
+      </section>
 
-      if (!user) {
+      <!-- NOTIFICATIONS -->
+      <section class="settings-section" id="notifications">
+        <div class="section-heading">
+          <div>
+            <h2>Notifications</h2>
+            <p>Choose which company email notifications you want to receive.</p>
+          </div>
+          <div class="section-icon">✉</div>
+        </div>
 
-        window.location.href =
-          "login.html";
+        <label class="check-row">
+          <input type="checkbox" id="newInspectionEmail">
+          <span>Notify me when a new inspection is created</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="weeklySummary">
+          <span>Receive a weekly company activity summary</span>
+        </label>
 
-        return;
+        <div class="section-actions">
+          <button class="primary-btn" id="saveNotifications" type="button">Save notifications</button>
+        </div>
+      </section>
+
+      <!-- BILLING AND SETUP FEE -->
+      <section class="settings-section" id="billing">
+        <div class="section-heading">
+          <div>
+            <h2>Plan &amp; billing</h2>
+            <p>View your subscription plan and one-time setup fee information.</p>
+          </div>
+          <div class="section-icon">$</div>
+        </div>
+
+        <div class="plan-hero">
+          <div>
+            <small>Current plan</small>
+            <strong id="currentPlan">—</strong>
+          </div>
+          <div class="price">
+            <strong id="planPrice">—</strong>
+            <span>USD per month</span>
+          </div>
+        </div>
+
+        <div class="billing-grid">
+          <div class="billing-item">
+            <div class="billing-label">Setup fee amount</div>
+            <div class="billing-value" id="setupAmount">—</div>
+            <div class="billing-note">One-time onboarding/setup fee</div>
+          </div>
+          <div class="billing-item">
+            <div class="billing-label">Setup fee status</div>
+            <div style="margin-top:8px">
+              <span class="status-pill" id="setupStatusBadge">Not available</span>
+            </div>
+            <div class="billing-note" id="setupStatusText">Setup fee payment information</div>
+          </div>
+          <div class="billing-item">
+            <div class="billing-label">Team size tier</div>
+            <div class="billing-value" id="teamTier">—</div>
+            <div class="billing-note">Company team tier</div>
+          </div>
+          <div class="billing-item">
+            <div class="billing-label">Next billing date</div>
+            <div class="billing-value" id="nextBilling">—</div>
+            <div class="billing-note">Based on available subscription data</div>
+          </div>
+        </div>
+
+        <div class="setup-explainer">
+          <h3>Pipewise setup options</h3>
+          <p>The setup fee is a one-time charge, not a recurring monthly subscription. Your actual company setup amount and payment status are displayed above when available.</p>
+
+          <div class="setup-options">
+            <div class="setup-option">
+              <strong>Self setup</strong>
+              <span>$0</span>
+              <small>Configure your workspace yourself</small>
+            </div>
+            <div class="setup-option">
+              <strong>Guided setup</strong>
+              <span>$499</span>
+              <small>Guided onboarding and configuration</small>
+            </div>
+            <div class="setup-option">
+              <strong>Full setup</strong>
+              <span>$999</span>
+              <small>Assisted setup and team onboarding</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box" style="margin-top:14px">
+          <h3>Subscription pricing</h3>
+          <p>Basic: $99/month · Essential: $199/month · Pro: $299/month. Your current subscription and payment management should be handled through the authorized billing portal.</p>
+        </div>
+
+        <div class="info-box">
+          <h3>Billing support</h3>
+          <p>For subscription, invoice, setup fee or payment questions, contact Pipewise support using the support contact provided by your company or on the official Pipewise website.</p>
+        </div>
+      </section>
+
+      <!-- HELP -->
+      <section class="settings-section" id="help">
+        <div class="section-heading">
+          <div>
+            <h2>Help &amp; support</h2>
+            <p>Find help with your Pipewise workspace.</p>
+          </div>
+          <div class="section-icon">?</div>
+        </div>
+
+        <div class="info-box">
+          <h3>Getting started</h3>
+          <p>Set up your company profile, invite your team, create an inspection and save useful plumbing knowledge in your Knowledge Library.</p>
+        </div>
+        <div class="info-box">
+          <h3>Team access</h3>
+          <p>Use Team Management to invite employees and manage their assigned roles and permissions.</p>
+        </div>
+        <div class="info-box">
+          <h3>Inspection reports</h3>
+          <p>Company branding, logo and inspection defaults can be configured from this Settings page.</p>
+        </div>
+        <div class="info-box">
+          <h3>Billing and setup fee</h3>
+          <p>Setup fees are one-time onboarding charges. Subscription fees are recurring charges based on your selected plan.</p>
+        </div>
+        <div class="info-box">
+          <h3>Contact support</h3>
+          <p>For assistance, use the official Pipewise support contact supplied with your account or on the Pipewise website. Do not send passwords or payment card details by email.</p>
+        </div>
+      </section>
+
+      <!-- LEGAL (routes to separate pages) -->
+      <section class="settings-section" id="legal">
+        <div class="section-heading">
+          <div>
+            <h2>Legal &amp; policies</h2>
+            <p>Read the terms and policies that apply to your Pipewise account.</p>
+          </div>
+          <div class="section-icon">▤</div>
+        </div>
+
+        <div class="legal-links">
+          <a class="legal-card" href="terms.html">
+            <div class="legal-icon">▤</div>
+            <strong>Terms &amp; conditions</strong>
+            <span>Rules for using the Pipewise service.</span>
+          </a>
+          <a class="legal-card" href="privacy.html">
+            <div class="legal-icon">◉</div>
+            <strong>Privacy policy</strong>
+            <span>How your company and customer data is handled.</span>
+          </a>
+          <a class="legal-card" href="refund.html">
+            <div class="legal-icon">↶</div>
+            <strong>Refund &amp; cancellation</strong>
+            <span>Subscription cancellation and setup fee refunds.</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section class="settings-section" id="account">
+        <div class="section-heading">
+          <div>
+            <h2>Account actions</h2>
+            <p>Sign out of your Pipewise account on this device.</p>
+          </div>
+          <div class="section-icon">⚙</div>
+        </div>
+
+        <div class="info-box">
+          <h3>Sign out</h3>
+          <p>You will need to sign in again to access your company workspace.</p>
+        </div>
+        <div class="section-actions">
+          <button class="danger-btn" id="logoutBtn" type="button">Sign out</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+</div>
+
+<div id="pipewiseToast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="pipewise.js/app.js"></script>
+
+<script>
+(function(){
+"use strict";
+
+/* =====================================================
+   PIPEWISE SETTINGS
+   Uses the existing window.pipewiseDB from app.js
+===================================================== */
+
+const $ = id => document.getElementById(id);
+
+const db = window.pipewiseDB;
+const LOGO_BUCKET = "company-logos";
+const MEMBER_SECTIONS = ["profile","help","legal","account"];
+
+let currentUser = null;
+let currentMembership = null;
+let company = null;
+let previewUrl = null;
+let busy = false;
+
+const companyFields = [
+  "id","name","phone","license_no","address","logo_url",
+  "footer_text","signature_enabled","inspection_prefix",
+  "default_checklist","photo_quality",
+  "notify_new_inspection","notify_weekly_summary",
+  "timezone","country","plan","team_size_tier",
+  "setup_fee_amount","setup_fee_status","setup_fee_paid_at",
+  "next_billing_date"
+];
+
+function showMessage(message,type){
+  const box = $("message");
+  box.textContent = message;
+  box.className = "message show " + (type || "success");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toast(message,type){
+  const el = $("pipewiseToast");
+  el.textContent = message;
+  el.style.background = type === "error" ? "#c62828" : "#087a55";
+  el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(()=>el.classList.remove("show"),3200);
+}
+
+function setBusy(button,state,label){
+  if(!button) return;
+  button.disabled = state;
+  if(state){
+    button.dataset.originalText = button.textContent;
+    button.textContent = "Saving...";
+  }else{
+    button.textContent = label || button.dataset.originalText || "Save";
+  }
+}
+
+function isOwner(){
+  return String(currentMembership?.role || "").toLowerCase() === "owner";
+}
+
+function companyId(){
+  return currentMembership?.companyId ||
+         currentMembership?.company_id ||
+         null;
+}
+
+function safeValue(id,value){
+  const el = $(id);
+  if(el) el.value = value ?? "";
+}
+
+function formatDate(value){
+  if(!value) return "Not scheduled";
+  const date = new Date(value);
+  if(Number.isNaN(date.getTime())) return "Not scheduled";
+  return date.toLocaleDateString(undefined,{
+    year:"numeric",month:"short",day:"numeric"
+  });
+}
+
+function money(value){
+  const amount = Number(value);
+  if(!Number.isFinite(amount)) return "Not available";
+  return "$" + amount.toLocaleString("en-US",{maximumFractionDigits:2});
+}
+
+function normalizePlan(value){
+  const plan = String(value || "basic").trim().toLowerCase();
+  if(plan === "essentials" || plan === "essential") return "essential";
+  if(plan === "pro" || plan === "pro max") return "pro";
+  return "basic";
+}
+
+/* LOGO PREVIEW (same size/behaviour as the PDF report header) */
+function renderLogo(url){
+  const img = $("companyLogoPreview");
+  const box = $("rpLogoBox");
+  const placeholder = $("rpPlaceholder");
+
+  if(!url){
+    img.removeAttribute("src");
+    img.hidden = true;
+    placeholder.textContent = "No logo uploaded";
+    placeholder.hidden = false;
+    box.classList.remove("has-logo");
+    return;
+  }
+
+  img.onerror = ()=>{
+    img.hidden = true;
+    placeholder.textContent = "Logo could not be loaded";
+    placeholder.hidden = false;
+    box.classList.remove("has-logo");
+  };
+
+  img.src = url;
+  img.hidden = false;
+  placeholder.hidden = true;
+  box.classList.add("has-logo");
+}
+
+function testImage(url){
+  return new Promise(resolve=>{
+    const image = new Image();
+    image.onload = ()=>resolve(true);
+    image.onerror = ()=>resolve(false);
+    image.src = url;
+  });
+}
+
+function renderBilling(){
+  const plan = normalizePlan(company.plan);
+  const plans = {
+    basic:{name:"Basic",price:99},
+    essential:{name:"Essential",price:199},
+    pro:{name:"Pro",price:299}
+  };
+  const selected = plans[plan] || plans.basic;
+
+  $("currentPlan").textContent = selected.name;
+  $("planPrice").textContent = money(selected.price);
+
+  const setupAmount = company.setup_fee_amount;
+  $("setupAmount").textContent =
+    setupAmount === null || setupAmount === undefined
+      ? "Not available"
+      : money(setupAmount);
+
+  const status = String(company.setup_fee_status || "not_set").toLowerCase();
+  const badge = $("setupStatusBadge");
+  badge.className = "status-pill";
+
+  const statusLabels = {
+    paid:"Paid",
+    completed:"Paid",
+    succeeded:"Paid",
+    pending:"Pending",
+    unpaid:"Unpaid",
+    failed:"Failed",
+    waived:"Waived",
+    not_required:"Not required",
+    not_set:"Not set"
+  };
+
+  badge.textContent = statusLabels[status] || status.replaceAll("_"," ");
+
+  if(["paid","completed","succeeded","waived","not_required"].includes(status)){
+    badge.classList.add("paid");
+  }else if(status === "failed"){
+    badge.classList.add("failed");
+  }else if(status === "pending"){
+    badge.classList.add("pending");
+  }
+
+  $("setupStatusText").textContent =
+    company.setup_fee_paid_at
+      ? "Payment recorded: " + formatDate(company.setup_fee_paid_at)
+      : "One-time setup fee payment status";
+
+  $("teamTier").textContent = company.team_size_tier || "Not set";
+  $("nextBilling").textContent = formatDate(company.next_billing_date);
+}
+
+function renderCompany(){
+  safeValue("companyName",company.name);
+  safeValue("companyPhone",company.phone);
+  safeValue("licenseNumber",company.license_no);
+  safeValue("companyAddress",company.address);
+  safeValue("timezone",company.timezone);
+  safeValue("country",company.country);
+
+  safeValue("footerText",company.footer_text);
+  $("signatureEnabled").checked = !!company.signature_enabled;
+
+  safeValue("inspectionPrefix",company.inspection_prefix || "PW");
+  safeValue("checklistTemplate",company.default_checklist || "standard");
+  safeValue("photoQuality",company.photo_quality || "standard");
+
+  $("newInspectionEmail").checked = company.notify_new_inspection !== false;
+  $("weeklySummary").checked = !!company.notify_weekly_summary;
+
+  renderLogo(company.logo_url);
+  renderBilling();
+}
+
+function restrictToMemberView(){
+  $("ownerDenied").hidden = false;
+
+  document.querySelectorAll("#settingsLayout .settings-section").forEach(section=>{
+    if(!MEMBER_SECTIONS.includes(section.id)) section.hidden = true;
+  });
+
+  document.querySelectorAll(".settings-nav a").forEach(link=>{
+    const href = link.getAttribute("href") || "";
+    if(href.startsWith("#") && !MEMBER_SECTIONS.includes(href.slice(1))){
+      link.hidden = true;
+    }
+  });
+}
+
+async function loadSettings(){
+  if(!db) throw new Error("Supabase client not found. Check your app.js script path.");
+
+  if(typeof window.getCurrentUser !== "function" ||
+     typeof window.getCurrentMembership !== "function"){
+    throw new Error("Required Pipewise authentication helpers were not found in app.js.");
+  }
+
+  currentUser = await window.getCurrentUser();
+
+  if(!currentUser){
+    location.replace("owner-login.html");
+    return;
+  }
+
+  currentMembership = await window.getCurrentMembership();
+
+  const user = currentUser.user || currentUser;
+  $("profileName").value =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name || "";
+  $("profileEmail").value = user.email || "";
+
+  const initials = (user.user_metadata?.full_name || user.email || "P")
+    .trim().charAt(0).toUpperCase();
+  $("userAvatar").textContent = initials || "P";
+
+  if(!currentMembership || !companyId()){
+    $("settingsLoading").hidden = true;
+    $("settingsLayout").hidden = false;
+    restrictToMemberView();
+    return;
+  }
+
+  if(!isOwner()) restrictToMemberView();
+
+  const {data,error} = await db
+    .from("companies")
+    .select(companyFields.join(","))
+    .eq("id",companyId())
+    .single();
+
+  if(error) throw error;
+  if(!data) throw new Error("Company settings could not be loaded.");
+
+  company = data;
+  renderCompany();
+
+  $("settingsLoading").hidden = true;
+  $("settingsLayout").hidden = false;
+}
+
+/* OWNER-ONLY COMPANY UPDATE */
+async function updateCompany(updates,button,label){
+  if(!isOwner()) return showMessage("Only the company owner can change company settings.","error");
+  if(busy) return;
+
+  busy = true;
+  setBusy(button,true);
+
+  try{
+    const {data,error} = await db
+      .from("companies")
+      .update(updates)
+      .eq("id",companyId())
+      .select(companyFields.join(","))
+      .single();
+
+    if(error) throw error;
+
+    company = data;
+    renderCompany();
+    showMessage("Settings saved successfully.","success");
+  }catch(error){
+    console.error("Pipewise settings update:",error);
+    showMessage(error.message || "Could not save settings.","error");
+  }finally{
+    busy = false;
+    setBusy(button,false,label);
+  }
+}
+
+/* COMPANY PROFILE */
+$("saveCompany").addEventListener("click",async()=>{
+  const name = $("companyName").value.trim();
+  if(!name) return showMessage("Company name is required.","error");
+
+  await updateCompany({
+    name,
+    phone:$("companyPhone").value.trim(),
+    license_no:$("licenseNumber").value.trim(),
+    address:$("companyAddress").value.trim(),
+    timezone:$("timezone").value,
+    country:$("country").value.trim()
+  },$("saveCompany"),"Save company profile");
+});
+
+/* LOGO PREVIEW */
+$("companyLogo").addEventListener("change",()=>{
+  const file = $("companyLogo").files?.[0];
+  if(!file) return;
+
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
+    $("companyLogo").value = "";
+    return showMessage("Please choose a PNG, JPG or WebP image.","error");
+  }
+
+  if(file.size > 5 * 1024 * 1024){
+    $("companyLogo").value = "";
+    return showMessage("Logo must be smaller than 5 MB.","error");
+  }
+
+  if(previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = URL.createObjectURL(file);
+  renderLogo(previewUrl);
+});
+
+/* BRANDING */
+$("saveBranding").addEventListener("click",async()=>{
+  if(!isOwner()) return showMessage("Only the company owner can change branding.","error");
+  if(busy) return;
+
+  busy = true;
+  const button = $("saveBranding");
+  setBusy(button,true);
+
+  try{
+    let logoUrl = company.logo_url || null;
+    const file = $("companyLogo").files?.[0];
+
+    if(file){
+      const extension =
+        file.type === "image/png" ? "png" :
+        file.type === "image/webp" ? "webp" : "jpg";
+
+      const path = company.id + "/logo-" + Date.now() + "." + extension;
+
+      const {error:uploadError} = await db.storage
+        .from(LOGO_BUCKET)
+        .upload(path,file,{upsert:true,contentType:file.type});
+
+      if(uploadError) throw uploadError;
+
+      const {data:publicData} = db.storage
+        .from(LOGO_BUCKET)
+        .getPublicUrl(path);
+
+      logoUrl = publicData?.publicUrl || null;
+      if(!logoUrl) throw new Error("Could not get the uploaded logo URL.");
+
+      /* Reports load this URL directly, so it must be publicly readable. */
+      const reachable = await testImage(logoUrl);
+      if(!reachable){
+        throw new Error(
+          "Logo uploaded, but its URL cannot be opened. Make the '" +
+          LOGO_BUCKET + "' storage bucket Public, then save again."
+        );
       }
-
-      emailElement.textContent =
-        user.email || "No email available";
-
-      emailElement.classList.remove("loading");
     }
 
+    const updates = {
+      footer_text:$("footerText").value.trim(),
+      signature_enabled:$("signatureEnabled").checked,
+      logo_url:logoUrl
+    };
 
-    async function handleSignOut() {
+    const {data,error} = await db
+      .from("companies")
+      .update(updates)
+      .eq("id",companyId())
+      .select(companyFields.join(","))
+      .single();
 
-      try {
+    if(error) throw error;
 
-        await logoutUser();
+    company = data;
+    $("companyLogo").value = "";
+    if(previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+    renderCompany();
+    showMessage("Branding saved. New inspection reports will use this logo.","success");
+  }catch(error){
+    console.error("Pipewise branding:",error);
+    showMessage(error.message || "Could not save branding.","error");
+  }finally{
+    busy = false;
+    setBusy(button,false,"Save branding");
+  }
+});
 
-        window.location.href =
-          "login.html";
+/* INSPECTION DEFAULTS */
+$("saveInspectionDefaults").addEventListener("click",async()=>{
+  const prefix = $("inspectionPrefix").value.trim();
+  if(!prefix) return showMessage("Inspection prefix is required.","error");
 
-      } catch (error) {
+  await updateCompany({
+    inspection_prefix:prefix,
+    default_checklist:$("checklistTemplate").value,
+    photo_quality:$("photoQuality").value
+  },$("saveInspectionDefaults"),"Save inspection defaults");
+});
 
-        console.error(error);
+/* PROFILE */
+$("saveProfile").addEventListener("click",async()=>{
+  if(busy) return;
 
-        alert("Unable to sign out. Please try again.");
+  const name = $("profileName").value.trim();
+  const password = $("newPassword").value;
+  const confirm = $("confirmPassword").value;
 
+  if(!name) return showMessage("Please enter your name.","error");
+  if(password && password.length < 8){
+    return showMessage("Password must contain at least 8 characters.","error");
+  }
+  if(password !== confirm){
+    return showMessage("Passwords do not match.","error");
+  }
+
+  busy = true;
+  const button = $("saveProfile");
+  setBusy(button,true);
+
+  try{
+    const user = currentUser.user || currentUser;
+    const attributes = {
+      data:{
+        ...(user.user_metadata || {}),
+        full_name:name
       }
+    };
 
+    if(password) attributes.password = password;
+
+    const {error} = await db.auth.updateUser(attributes);
+    if(error) throw error;
+
+    $("newPassword").value = "";
+    $("confirmPassword").value = "";
+    showMessage("Profile updated successfully.","success");
+  }catch(error){
+    console.error("Pipewise profile:",error);
+    showMessage(error.message || "Could not update profile.","error");
+  }finally{
+    busy = false;
+    setBusy(button,false,"Save profile");
+  }
+});
+
+/* NOTIFICATIONS */
+$("saveNotifications").addEventListener("click",async()=>{
+  await updateCompany({
+    notify_new_inspection:$("newInspectionEmail").checked,
+    notify_weekly_summary:$("weeklySummary").checked
+  },$("saveNotifications"),"Save notifications");
+});
+
+/* LOGOUT */
+$("logoutBtn").addEventListener("click",async()=>{
+  if(busy) return;
+
+  const button = $("logoutBtn");
+  button.disabled = true;
+  button.textContent = "Signing out...";
+
+  try{
+    if(typeof window.pipewiseSignOut === "function"){
+      await window.pipewiseSignOut();
+    }else{
+      const {error} = await db.auth.signOut({scope:"global"});
+      if(error) throw error;
     }
+    location.replace("owner-login.html");
+  }catch(error){
+    console.error("Pipewise logout:",error);
+    button.disabled = false;
+    button.textContent = "Sign out";
+    showMessage("Could not sign out. Please try again.","error");
+  }
+});
 
+/* MOBILE SIDEBAR */
+(function(){
+  const menuButton = $("appMenuBtn");
+  const overlay = $("appOverlay");
+  const sidebar = $("appSidebar");
+  if(!menuButton || !overlay || !sidebar) return;
 
-    loadAccount();
+  function openMenu(){
+    document.body.classList.add("menu-open");
+    menuButton.setAttribute("aria-expanded","true");
+    menuButton.setAttribute("aria-label","Close menu");
+    menuButton.textContent = "×";
+  }
 
-  </script>
+  function closeMenu(){
+    document.body.classList.remove("menu-open");
+    menuButton.setAttribute("aria-expanded","false");
+    menuButton.setAttribute("aria-label","Open menu");
+    menuButton.textContent = "☰";
+  }
+
+  menuButton.addEventListener("click",()=>{
+    document.body.classList.contains("menu-open") ? closeMenu() : openMenu();
+  });
+
+  overlay.addEventListener("click",closeMenu);
+  sidebar.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+
+  document.addEventListener("keydown",event=>{
+    if(event.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("resize",()=>{
+    if(window.innerWidth > 760) closeMenu();
+  });
+})();
+
+/* ACTIVE SETTINGS SECTION (in-page links only) */
+(function(){
+  const links = [...document.querySelectorAll(".settings-nav a")]
+    .filter(link=>(link.getAttribute("href") || "").startsWith("#"));
+  const sections = links
+    .map(link=>document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if(!("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        links.forEach(link=>{
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + entry.target.id
+          );
+        });
+      }
+    });
+  },{rootMargin:"-100px 0px -65% 0px"});
+
+  sections.forEach(section=>observer.observe(section));
+})();
+
+/* INIT */
+loadSettings().catch(error=>{
+  console.error("Pipewise settings load:",error);
+  $("settingsLoading").hidden = true;
+  showMessage(error.message || "Unable to load settings. Please refresh and try again.","error");
+});
+
+window.addEventListener("beforeunload",()=>{
+  if(previewUrl) URL.revokeObjectURL(previewUrl);
+});
+
+})();
+</script>
 
 </body>
 </html>

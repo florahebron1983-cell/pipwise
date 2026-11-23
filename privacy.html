@@ -1,0 +1,992 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<meta name="description" content="Pipewise Privacy Policy explains how we collect, use, store and protect information when you use our platform.">
+<title>Privacy Policy | Pipewise</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --black:#0b0b0b;
+  --ink:#101828;
+  --blue:#0645ff;
+  --blue-dark:#0038dc;
+  --blue-light:#eef3ff;
+  --bg:#f6f8fc;
+  --white:#fff;
+  --muted:#667085;
+  --line:#e9edf3;
+  --radius:14px;
+  --shadow:0 5px 24px rgba(16,24,40,.045);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"DM Sans",Arial,sans-serif;
+  line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+/* HEADER */
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+}
+
+.brand-logo{
+  display:block;
+  width:174px;
+  max-width:100%;
+  height:auto;
+}
+
+.header-link{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+.header-link:hover{color:var(--blue)}
+
+/* PAGE INTRO */
+
+.page{
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+  padding:48px 25px 70px;
+}
+
+.intro{
+  padding:35px;
+  background:linear-gradient(115deg,#101828 0%,#172c58 65%,#0645ff 130%);
+  border-radius:19px;
+  color:white;
+  margin-bottom:25px;
+  overflow:hidden;
+}
+
+.eyebrow{
+  color:#9eb7ff;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  margin-bottom:10px;
+}
+
+h1{
+  font-family:"Manrope",sans-serif;
+  font-size:clamp(27px,4vw,38px);
+  font-weight:800;
+  letter-spacing:-1.3px;
+  line-height:1.2;
+}
+
+.intro p{
+  max-width:650px;
+  color:#d0d8e8;
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.8;
+}
+
+.updated{
+  display:inline-flex;
+  margin-top:19px;
+  padding:7px 11px;
+  border:1px solid #ffffff35;
+  border-radius:30px;
+  color:#e5ebff;
+  font-size:10px;
+  font-weight:700;
+}
+
+/* CONTENT LAYOUT */
+
+.policy-layout{
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+
+.toc{
+  position:sticky;
+  top:96px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:19px 14px;
+  box-shadow:var(--shadow);
+}
+
+.toc-title{
+  padding:0 9px 12px;
+  font-size:10px;
+  color:#98a2b3;
+  font-weight:800;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+}
+
+.toc a{
+  display:block;
+  padding:8px 10px;
+  border-radius:8px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:600;
+  line-height:1.45;
+  transition:.2s;
+}
+
+.toc a:hover{
+  color:var(--blue);
+  background:var(--blue-light);
+}
+
+.policy-content{
+  min-width:0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:35px;
+  box-shadow:var(--shadow);
+}
+
+.policy-section{
+  padding-bottom:25px;
+  margin-bottom:26px;
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:100px;
+}
+
+.policy-section:last-child{
+  border-bottom:0;
+  margin-bottom:0;
+  padding-bottom:0;
+}
+
+h2{
+  font-family:"Manrope",sans-serif;
+  color:var(--black);
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:-.35px;
+  margin-bottom:11px;
+}
+
+h3{
+  color:var(--ink);
+  font-size:13px;
+  font-weight:800;
+  margin:16px 0 7px;
+}
+
+p{
+  color:#475467;
+  font-size:12px;
+  line-height:1.85;
+  margin-bottom:10px;
+}
+
+ul{
+  padding-left:21px;
+  margin:8px 0 12px;
+}
+
+li{
+  color:#475467;
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:5px;
+}
+
+strong{color:var(--ink)}
+
+.policy-note{
+  background:#f5f8ff;
+  border:1px solid #e1eaff;
+  border-left:3px solid var(--blue);
+  border-radius:9px;
+  padding:13px 15px;
+  margin:13px 0;
+}
+
+.policy-note p{
+  margin:0;
+  font-size:11px;
+}
+
+.email-link{
+  color:var(--blue);
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+/* FOOTER */
+
+.footer{
+  background:#fff;
+  border-top:1px solid var(--line);
+  padding:27px 6%;
+}
+
+.footer-inner{
+  max-width:1120px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.footer-brand{
+  font-family:"Manrope",sans-serif;
+  font-size:15px;
+  font-weight:800;
+  color:var(--black);
+}
+
+.footer-brand span{color:var(--blue)}
+
+.footer-links{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+}
+
+.footer-links a{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+}
+
+.footer-links a:hover{color:var(--blue)}
+
+.copyright{
+  width:100%;
+  color:#98a2b3;
+  font-size:10px;
+  text-align:center;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  margin-top:8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+  .policy-layout{
+    grid-template-columns:1fr;
+  }
+  .toc{
+    position:static;
+  }
+  .toc-links{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:3px;
+  }
+  .policy-content{padding:27px}
+}
+
+@media(max-width:560px){
+  .header{
+    height:65px;
+    padding:0 17px;
+  }
+  .brand-logo{width:145px}
+  .page{padding:25px 13px 40px}
+  .intro{padding:24px 20px}
+  .policy-content{padding:21px 17px}
+  .toc{padding:15px 11px}
+  .toc-links{grid-template-columns:1fr}
+  .footer{padding:23px 17px}
+  .footer-inner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .footer-links{gap:13px}
+  h2{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <a class="brand" href="index.html" aria-label="Pipewise home">
+
+    <!-- Official Pipewise SVG logo -->
+    <svg
+      class="brand-logo"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="20 70 663 162"
+      role="img"
+      aria-label="Pipewise"
+    >
+      <rect x="20" y="70" width="663" height="162" fill="#ffffff"/>
+
+      <path
+        d="M49.2 190 V90.1 H101.1 A23.5 23.5 0 0 1 101.1 137.1 H86.1"
+        fill="none"
+        stroke="#0B0B0B"
+        stroke-width="18.5"
+        stroke-linejoin="miter"
+      />
+
+      <path
+        d="M76 151.5 C76 151.5 68.8 161.3 68.8 169.2 A7.2 7.2 0 0 0 83.2 169.2 C83.2 161.3 76 151.5 76 151.5 Z"
+        fill="#0645FF"
+      />
+
+      <path
+        d="M149.555 190H168.012V112.656H149.555ZM158.784 101.157C165.083 101.157 169.843 96.616 169.843 90.610C169.843 84.677 165.083 80.136 158.784 80.136C152.485 80.136 147.724 84.677 147.724 90.610C147.724 96.616 152.485 101.157 158.784 101.157ZM183.418 220.615H201.875V178.354H202.095C206.929 187.143 215.059 191.538 225.166 191.538C245.381 191.538 258.638 175.351 258.638 151.254C258.638 127.451 245.162 111.118 225.240 111.118C215.206 111.118 206.636 115.219 201.802 123.422H201.583V112.656H183.418V220.615ZM220.845 176.083C208.760 176.083 200.850 166.342 200.850 151.254C200.850 136.240 208.760 126.425 220.845 126.425C232.271 126.425 239.961 135.288 239.961 151.254C239.961 167.294 232.271 176.083 220.845 176.083ZM304.586 191.757C322.677 191.757 337.033 181.284 339.962 166.123H322.677C320.553 172.714 314.328 177.182 305.026 177.182C292.575 177.182 285.397 168.759 284.958 156.162H340.915V151.108C340.915 127.377 326.120 110.898 303.854 110.898C282.174 110.898 266.867 127.890 266.867 151.401C266.867 174.838 281.369 191.757 304.586 191.757ZM285.104 143.417C286.349 132.358 293.454 125.546 304.147 125.546C314.840 125.546 322.018 132.358 323.190 143.417Z"
+        fill="#0B0B0B"
+      />
+
+      <path
+        d="M369.431 190H388.474L397.996 157.773C400.120 150.595 402.024 143.051 403.928 135.507C405.906 143.051 407.810 150.595 409.861 157.773L419.236 190H438.425L462.375 112.656H442.747L434.763 142.026C432.346 151.181 430.076 160.996 427.878 170.590C425.461 160.996 423.118 151.181 420.627 142.026L412.498 112.656H395.432L387.229 142.026C384.666 151.254 382.322 161.142 379.905 170.737C377.561 161.142 375.364 151.254 372.947 142.026L364.963 112.656H345.554ZM470.897 190H489.354V112.656H470.897ZM480.125 101.157C486.424 101.157 491.185 96.616 491.185 90.610C491.185 84.677 486.424 80.136 480.125 80.136C473.827 80.136 469.066 84.677 469.066 90.610C469.066 96.616 473.827 101.157 480.125 101.157ZM535.083 191.831C554.199 191.831 567.895 182.309 567.895 167.221C567.895 155.869 560.791 149.130 545.483 145.908L531.567 143.051C525.122 141.660 521.313 138.803 521.313 134.189C521.313 128.916 526.293 124.814 534.423 124.814C542.846 124.814 548.486 129.868 548.632 136.752H565.991C565.551 120.859 552.734 110.971 533.984 110.971C515.087 110.971 502.856 120.566 502.856 134.775C502.856 146.494 510.620 154.038 525.415 157.114L538.598 159.824C545.117 161.215 549.145 163.925 549.145 168.613C549.145 174.106 543.725 177.988 534.790 177.988C525.561 177.988 520.141 173.666 519.335 166.123H501.098C502.270 182.749 516.259 191.831 535.083 191.831ZM613.624 191.757C631.714 191.757 646.070 181.284 649 166.123H631.714C629.590 172.714 623.365 177.182 614.063 177.182C601.612 177.182 594.434 168.759 593.995 156.162H649.952V151.108C649.952 127.377 635.157 110.898 612.891 110.898C591.211 110.898 575.904 127.890 575.904 151.401C575.904 174.838 590.406 191.757 613.624 191.757ZM594.141 143.417C595.386 132.358 602.491 125.546 613.184 125.546C623.877 125.546 631.055 132.358 632.227 143.417Z"
+        fill="#0645FF"
+      />
+    </svg>
+
+  </a>
+
+  <a class="header-link" href="index.html">Back to Home →</a>
+</header>
+
+<main class="page">
+
+  <section class="intro">
+    <div class="eyebrow">Legal · Privacy</div>
+    <h1>Privacy Policy</h1>
+    <p>
+      This Privacy Policy explains how Pipewise collects, uses, stores,
+      shares and protects information when you access or use our platform.
+    </p>
+    <span class="updated">Last updated: November 19, 2026</span>
+  </section>
+
+  <div class="policy-layout">
+
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-links">
+        <a href="#section1">1. Introduction</a>
+        <a href="#section2">2. Information We Collect</a>
+        <a href="#section3">3. How We Use Information</a>
+        <a href="#section4">4. Customer Workspace Data</a>
+        <a href="#section5">5. Photos and Media</a>
+        <a href="#section6">6. Cookies and Analytics</a>
+        <a href="#section7">7. Service Providers</a>
+        <a href="#section8">8. Data Sharing</a>
+        <a href="#section9">9. Data Security</a>
+        <a href="#section10">10. Data Retention</a>
+        <a href="#section11">11. Your Privacy Choices</a>
+        <a href="#section12">12. International Transfers</a>
+        <a href="#section13">13. Children's Privacy</a>
+        <a href="#section14">14. California Privacy Rights</a>
+        <a href="#section15">15. European and UK Privacy</a>
+        <a href="#section16">16. India Data Protection</a>
+        <a href="#section17">17. Data Breach Response</a>
+        <a href="#section18">18. Data Processing Agreement</a>
+        <a href="#section19">19. Third-Party Links</a>
+        <a href="#section20">20. Policy Changes</a>
+        <a href="#section21">21. Contact Us</a>
+        <a href="#section22">22. Additional Information</a>
+      </nav>
+    </aside>
+
+    <article class="policy-content">
+
+      <section class="policy-section" id="section1">
+        <h2>1. Introduction</h2>
+        <p>
+          Pipewise ("Pipewise", "we", "our" or "us") provides a business
+          software platform designed to help plumbing businesses manage
+          customers, inspections, documentation, team knowledge and
+          related operational workflows.
+        </p>
+        <p>
+          This Privacy Policy describes how we handle personal information
+          when you visit our website, create an account, use our services,
+          communicate with us or otherwise interact with Pipewise.
+        </p>
+        <p>
+          By using Pipewise, you acknowledge that you have read this
+          Privacy Policy. Where consent is legally required, we will
+          request it separately.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section2">
+        <h2>2. Information We Collect</h2>
+
+        <h3>Account and business information</h3>
+        <p>
+          We may collect information such as your name, business name,
+          email address, account credentials, company details and
+          subscription-related information.
+        </p>
+
+        <h3>Employee and team information</h3>
+        <p>
+          When a business uses team features, we may process employee
+          names, email addresses, roles, invitations, permissions and
+          account activity associated with that workspace.
+        </p>
+
+        <h3>Customer and inspection information</h3>
+        <p>
+          Users may submit customer details, service records, inspection
+          findings, notes, photographs, reports and other information
+          required to operate their business workflows.
+        </p>
+
+        <h3>Technical information</h3>
+        <p>
+          We may collect technical information such as browser type,
+          device information, IP address, access logs, approximate
+          location derived from technical data and platform usage events.
+        </p>
+
+        <h3>Communications</h3>
+        <p>
+          We may retain information you provide when contacting support,
+          submitting feedback or communicating with our team.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section3">
+        <h2>3. How We Use Information</h2>
+        <p>We may use information for the following purposes:</p>
+        <ul>
+          <li>Creating and managing user accounts.</li>
+          <li>Providing and maintaining Pipewise services.</li>
+          <li>Managing customer records, inspections and reports.</li>
+          <li>Supporting team invitations, roles and permissions.</li>
+          <li>Processing subscriptions and billing-related requests.</li>
+          <li>Providing customer support and responding to enquiries.</li>
+          <li>Monitoring service reliability and improving functionality.</li>
+          <li>Detecting unauthorized access, misuse and security issues.</li>
+          <li>Complying with applicable legal obligations.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="section4">
+        <h2>4. Customer Workspace Data</h2>
+        <p>
+          Pipewise allows business customers to store and manage
+          information within their workspace. This may include customer
+          records, inspection reports, employee information, operational
+          notes and business documentation.
+        </p>
+        <p>
+          The business operating the workspace is generally responsible
+          for deciding what information is submitted and for ensuring
+          that it has an appropriate legal basis to collect and use
+          that information.
+        </p>
+        <p>
+          Workspace administrators are responsible for managing
+          employee access and permissions within their company account.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section5">
+        <h2>5. Photos and Media</h2>
+        <p>
+          Users may upload photographs, videos or other media as part
+          of inspection records and knowledge-library content.
+        </p>
+        <p>
+          Uploaded media may contain personal information or details
+          about properties, customers, employees or service locations.
+          Users should only upload information they are authorized
+          to provide.
+        </p>
+        <p>
+          Media is processed and stored to provide the features
+          requested by the workspace user and in accordance with
+          applicable retention and deletion procedures.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section6">
+        <h2>6. Cookies and Analytics</h2>
+        <p>
+          Pipewise may use essential cookies or similar technologies
+          required for account authentication, session management,
+          security and core website functionality.
+        </p>
+        <p>
+          If analytics or optional tracking technologies are used,
+          they should be disclosed here together with their purpose
+          and the choices available to users.
+        </p>
+        <p>
+          You can manage cookies through your browser settings.
+          Disabling certain cookies may affect some platform features.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section7">
+        <h2>7. Service Providers and Payment Processing</h2>
+        <p>
+          Pipewise may use third-party service providers to support
+          hosting, database services, authentication, file storage,
+          communications, payment processing and other operational
+          requirements.
+        </p>
+
+        <h3>Hosting and infrastructure</h3>
+        <p>
+          Pipewise uses Supabase services for certain backend
+          infrastructure, which may include database, authentication
+          and storage functionality.
+        </p>
+
+        <h3>Payment processing</h3>
+        <p>
+          Payments are processed by Dodo Payments, if selected as
+          Pipewise's payment provider. The payment provider may act
+          as merchant of record or provide payment-processing services
+          according to the applicable checkout arrangement and its
+          own terms.
+        </p>
+        <p>
+          Payment card details are collected and processed by the
+          payment provider and are not intended to be stored directly
+          by Pipewise.
+        </p>
+        <p>
+          Payment providers may process billing details, transaction
+          information and other data necessary to complete payments,
+          prevent fraud and meet legal obligations.
+        </p>
+        <div class="policy-note">
+          <p>
+            The payment-provider name and its exact role must match
+            the provider actually used in production and the agreement
+            governing your checkout.
+          </p>
+        </div>
+      </section>
+
+      <section class="policy-section" id="section8">
+        <h2>8. When We Share Information</h2>
+        <p>
+          We do not sell personal information as a business model.
+          We may share information in limited circumstances, including:
+        </p>
+        <ul>
+          <li>With service providers that help operate Pipewise.</li>
+          <li>With payment providers to process transactions.</li>
+          <li>With workspace administrators according to account roles.</li>
+          <li>When required by law, regulation or valid legal process.</li>
+          <li>To investigate fraud, security incidents or misuse.</li>
+          <li>In connection with a business transfer, merger or acquisition, subject to applicable law.</li>
+        </ul>
+        <p>
+          Service providers are permitted to process information
+          according to their contractual responsibilities and
+          applicable legal requirements.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section9">
+        <h2>9. Data Security</h2>
+        <p>
+          We take reasonable technical and organizational steps
+          designed to protect information against unauthorized
+          access, alteration, disclosure or destruction.
+        </p>
+        <p>
+          Depending on the service and configuration, security
+          measures may include encrypted connections, access
+          controls, authentication protections and role-based
+          workspace permissions.
+        </p>
+        <p>
+          No internet-based service can guarantee absolute security.
+          Users should also protect their account credentials
+          and notify us if they suspect unauthorized account access.
+        </p>
+        <div class="policy-note">
+          <p>
+            Only describe security controls that are actually enabled
+            and maintained in your production environment.
+          </p>
+        </div>
+      </section>
+
+      <section class="policy-section" id="section10">
+        <h2>10. Data Retention and Deletion</h2>
+        <p>
+          We retain information for as long as reasonably necessary
+          to provide the service, maintain accounts, meet legal
+          obligations, resolve disputes and enforce agreements.
+        </p>
+
+        <h3>Active subscriptions</h3>
+        <p>
+          Workspace data is retained while the relevant subscription
+          and account remain active, subject to applicable law and
+          the customer's configuration.
+        </p>
+
+        <h3>After subscription termination or account closure</h3>
+        <ul>
+          <li>
+            Customers may have up to 30 days after termination or
+            account closure to request or complete an export of
+            available workspace data.
+          </li>
+          <li>
+            After the export period, we aim to delete active-system
+            workspace data within 60 days, unless retention is
+            legally required or an exception applies.
+          </li>
+          <li>
+            Backup copies may remain for up to 90 days before
+            being overwritten or deleted through normal backup
+            processes.
+          </li>
+          <li>
+            Limited billing, tax, transaction and compliance records
+            may be retained for the period required by applicable law.
+          </li>
+        </ul>
+        <p>
+          Deletion may be delayed where information must be retained
+          to comply with legal obligations, resolve disputes,
+          investigate security incidents or prevent fraud.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section11">
+        <h2>11. Your Privacy Choices and Requests</h2>
+        <p>
+          Depending on applicable law, you may be able to request
+          access to, correction of or deletion of personal information
+          associated with your account.
+        </p>
+        <p>
+          You may also contact us to ask questions about how your
+          information is processed or to raise a privacy concern.
+        </p>
+        <p>
+          Workspace users should contact their company administrator
+          for requests relating to information controlled by their
+          business workspace.
+        </p>
+        <p>
+          We may need to verify your identity and the authority
+          to make a request before responding.
+        </p>
+        <p>
+          Contact:
+          <a class="email-link" href="mailto:privacy@pipewise.app">
+            privacy@pipewise.app
+          </a>
+        </p>
+      </section>
+
+      <section class="policy-section" id="section12">
+        <h2>12. International Data Transfers</h2>
+        <p>
+          Pipewise is operated from India and may process information
+          in India and other countries where Pipewise or its service
+          providers operate.
+        </p>
+        <p>
+          Data may be stored in the Supabase project region selected
+          by Pipewise. The actual hosting region should be identified
+          according to the project's production configuration.
+        </p>
+        <p>
+          If personal information is transferred internationally,
+          we take steps intended to ensure that the transfer is
+          handled in accordance with applicable data protection
+          requirements.
+        </p>
+        <p>
+          Where required, appropriate safeguards may include
+          contractual protections such as Standard Contractual
+          Clauses or other legally recognized transfer mechanisms.
+        </p>
+        <div class="policy-note">
+          <p>
+            Production detail to complete: identify the actual
+            Supabase database region and any relevant provider
+            processing locations before publishing this policy.
+          </p>
+        </div>
+      </section>
+
+      <section class="policy-section" id="section13">
+        <h2>13. Children's Privacy</h2>
+        <p>
+          Pipewise is a business software service intended for
+          business users aged 18 or older. It is not designed
+          for children.
+        </p>
+        <p>
+          We do not knowingly collect personal information directly
+          from children through account registration. If you believe
+          a child has provided personal information to us, contact
+          us so that we can review the matter and take appropriate
+          action.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section14">
+        <h2>14. California Privacy Rights</h2>
+        <p>
+          If you are a California resident, applicable California
+          privacy laws may provide rights concerning your personal
+          information.
+        </p>
+        <p>
+          Depending on the law and circumstances, these rights may
+          include the right to know, access, correct or delete
+          certain personal information and the right not to be
+          unlawfully discriminated against for exercising privacy
+          rights.
+        </p>
+        <p>
+          Pipewise does not sell personal information as a business
+          model. If you wish to make a privacy request, contact us
+          using the details in this policy.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section15">
+        <h2>15. European Economic Area and UK Privacy Rights</h2>
+        <p>
+          If the GDPR or UK GDPR applies to our processing of your
+          personal information, you may have certain rights,
+          subject to applicable legal conditions.
+        </p>
+        <ul>
+          <li>The right to request access to personal information.</li>
+          <li>The right to request correction of inaccurate information.</li>
+          <li>The right to request erasure in applicable circumstances.</li>
+          <li>The right to request restriction of processing.</li>
+          <li>The right to object to certain processing activities.</li>
+          <li>The right to data portability where applicable.</li>
+          <li>The right to withdraw consent where processing is based on consent.</li>
+        </ul>
+        <p>
+          You may also have the right to lodge a complaint with
+          your relevant data protection supervisory authority.
+          In the United Kingdom, this may include the Information
+          Commissioner's Office (ICO).
+        </p>
+        <p>
+          These rights are subject to applicable exceptions and
+          legal requirements.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section16">
+        <h2>16. India Data Protection</h2>
+        <p>
+          Where applicable, Pipewise aims to handle digital personal
+          data in accordance with India's applicable data protection
+          laws, including the Digital Personal Data Protection Act,
+          2023, and relevant rules and commencement notifications.
+        </p>
+        <p>
+          Depending on the provisions in force and the circumstances
+          of processing, individuals may have rights relating to
+          access to information about processing, correction,
+          completion, updating, erasure, grievance redressal
+          and other rights provided by law.
+        </p>
+        <p>
+          You may contact Pipewise using the privacy contact details
+          in this policy to raise a data protection request or
+          grievance.
+        </p>
+        <p>
+          We will handle requests in accordance with the legal
+          requirements applicable at the time of the request.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section17">
+        <h2>17. Data Breach Response</h2>
+        <p>
+          If we become aware of a personal data breach affecting
+          information processed by Pipewise, we will assess the
+          incident and take reasonable steps to contain, investigate
+          and address it.
+        </p>
+        <p>
+          We will provide notifications to affected individuals
+          and relevant authorities where and when required by
+          applicable data protection law.
+        </p>
+        <p>
+          Notifications to supervisory authorities will be made
+          within the applicable legal time limits, including
+          any 72-hour reporting requirement where that requirement
+          applies.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section18">
+        <h2>18. Data Processing Agreement</h2>
+        <p>
+          Where Pipewise processes personal information on behalf
+          of a business customer and a data processing agreement
+          is legally required, the parties may enter into an
+          appropriate Data Processing Agreement (DPA).
+        </p>
+        <p>
+          A DPA may describe the subject matter, duration, purpose
+          of processing, categories of personal information,
+          security responsibilities, subprocessors and the
+          obligations of each party.
+        </p>
+        <p>
+          Business customers may contact us to request information
+          about an applicable DPA.
+        </p>
+        <p>
+          Contact:
+          <a class="email-link" href="mailto:privacy@pipewise.app">
+            privacy@pipewise.app
+          </a>
+        </p>
+      </section>
+
+      <section class="policy-section" id="section19">
+        <h2>19. Third-Party Links and Services</h2>
+        <p>
+          Pipewise may contain links to third-party websites,
+          platforms or services. Those services operate under
+          their own privacy policies and terms.
+        </p>
+        <p>
+          We are not responsible for the privacy practices or
+          content of third-party services that we do not control.
+          We encourage users to review the applicable policies
+          before using those services.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section20">
+        <h2>20. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time
+          to reflect changes in our services, technology,
+          business practices or legal obligations.
+        </p>
+        <p>
+          When changes are made, we will update the "Last updated"
+          date at the top of this page. Where required by law,
+          we will provide additional notice or obtain consent.
+        </p>
+        <p>
+          We encourage users to review this page periodically.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section21">
+        <h2>21. Contact Us</h2>
+        <p>
+          If you have questions about this Privacy Policy,
+          personal information or a privacy request, contact us:
+        </p>
+        <div class="policy-note">
+          <p><strong>Company:</strong> Pipewise</p>
+          <p><strong>Privacy contact:</strong>
+            <a class="email-link" href="mailto:privacy@pipewise.app">
+              privacy@pipewise.app
+            </a>
+          </p>
+          <p><strong>Support:</strong>
+            <a class="email-link" href="mailto:support@pipewise.app">
+              support@pipewise.app
+            </a>
+          </p>
+          <p><strong>Business address:</strong> [Insert registered business address]</p>
+          <p><strong>Legal entity:</strong> [Insert legal entity or operating name]</p>
+        </div>
+      </section>
+
+      <section class="policy-section" id="section22">
+        <h2>22. Additional Information</h2>
+        <p>
+          This Privacy Policy should be read together with
+          Pipewise's Terms and Conditions and Refund Policy.
+        </p>
+        <p>
+          If a specific privacy law grants you rights that cannot
+          be limited by this policy, those legal rights will
+          continue to apply.
+        </p>
+        <p>
+          Nothing in this policy is intended to exclude or
+          restrict any obligation that cannot legally be
+          excluded or restricted.
+        </p>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Pipe<span>wise</span></div>
+
+    <nav class="footer-links" aria-label="Legal links">
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="index.html">Home</a>
+    </nav>
+
+    <div class="copyright">
+      © 2026 Pipewise. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

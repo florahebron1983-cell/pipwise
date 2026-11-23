@@ -1,1957 +1,1305 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Pipewise - Add Knowledge</title>
-
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-
-        body {
-            font-family:
-                Inter,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                Arial,
-                sans-serif;
-
-            background: #f7f9fc;
-            color: #172033;
-            min-height: 100vh;
-        }
-
-
-        /* =========================
-           HEADER
-        ========================= */
-
-        header {
-            height: 68px;
-
-            background: #ffffff;
-
-            border-bottom:
-                1px solid #e8edf3;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            padding: 0 6%;
-        }
-
-
-        .brand {
-            font-size: 21px;
-
-            font-weight: 800;
-
-            letter-spacing: -0.7px;
-
-            color: #111827;
-        }
-
-
-        .brand span {
-            color: #2563eb;
-        }
-
-
-        .back-link {
-            text-decoration: none;
-
-            color: #667085;
-
-            font-size: 14px;
-
-            font-weight: 600;
-        }
-
-
-        .back-link:hover {
-            color: #2563eb;
-        }
-
-
-        /* =========================
-           MAIN
-        ========================= */
-
-        main {
-            width: min(900px, 92%);
-
-            margin:
-                46px auto 80px;
-        }
-
-
-        .hero {
-            margin-bottom: 30px;
-        }
-
-
-        .eyebrow {
-            display: inline-block;
-
-            color: #2563eb;
-
-            font-size: 12px;
-
-            font-weight: 800;
-
-            letter-spacing: 1.1px;
-
-            text-transform: uppercase;
-
-            margin-bottom: 11px;
-        }
-
-
-        h1 {
-            color: #111827;
-
-            font-size:
-                clamp(32px, 5vw, 46px);
-
-            line-height: 1.05;
-
-            letter-spacing: -1.8px;
-
-            margin-bottom: 13px;
-        }
-
-
-        .hero-text {
-            color: #667085;
-
-            max-width: 650px;
-
-            font-size: 15px;
-
-            line-height: 1.65;
-        }
-
-
-        /* =========================
-           FORM CARD
-        ========================= */
-
-        .form-card {
-            background: #ffffff;
-
-            border:
-                1px solid #e5eaf0;
-
-            border-radius: 22px;
-
-            padding: 30px;
-
-            box-shadow:
-                0 12px 35px
-                rgba(16, 24, 40, 0.05);
-        }
-
-
-        .step {
-            padding-bottom: 30px;
-
-            margin-bottom: 30px;
-
-            border-bottom:
-                1px solid #edf0f4;
-        }
-
-
-        .step:last-of-type {
-            border-bottom: none;
-
-            margin-bottom: 0;
-        }
-
-
-        .step-number {
-            color: #2563eb;
-
-            font-size: 12px;
-
-            font-weight: 800;
-
-            letter-spacing: .7px;
-
-            margin-bottom: 7px;
-
-            text-transform: uppercase;
-        }
-
-
-        .step-title {
-            color: #172033;
-
-            font-size: 18px;
-
-            font-weight: 750;
-
-            margin-bottom: 5px;
-        }
-
-
-        .step-description {
-            color: #7a8495;
-
-            font-size: 13px;
-
-            line-height: 1.5;
-
-            margin-bottom: 18px;
-        }
-
-
-        label {
-            display: block;
-
-            color: #344054;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
-            margin-bottom: 8px;
-        }
-
-
-        input,
-        select,
-        textarea {
-            width: 100%;
-
-            border:
-                1px solid #d9e0e8;
-
-            border-radius: 12px;
-
-            background: #ffffff;
-
-            color: #172033;
-
-            font-family: inherit;
-
-            font-size: 14px;
-
-            outline: none;
-
-            transition:
-                border-color .2s,
-                box-shadow .2s;
-        }
-
-
-        input,
-        select {
-            height: 48px;
-
-            padding: 0 14px;
-        }
-
-
-        textarea {
-            min-height: 135px;
-
-            padding: 14px;
-
-            resize: vertical;
-
-            line-height: 1.6;
-        }
-
-
-        input::placeholder,
-        textarea::placeholder {
-            color: #a0a8b6;
-        }
-
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            border-color: #2563eb;
-
-            box-shadow:
-                0 0 0 3px
-                rgba(37, 99, 235, .09);
-        }
-
-
-        /* =========================
-           IMPORTANT BOX
-        ========================= */
-
-        .important-box {
-            background: #f8fbff;
-
-            border:
-                1px solid #dceaff;
-
-            border-radius: 15px;
-
-            padding: 16px;
-        }
-
-
-        .important-box textarea {
-            border-color: #dbe7f7;
-        }
-
-
-        /* =========================
-           MEDIA UPLOAD
-        ========================= */
-
-        .media-section {
-            margin-top: 5px;
-        }
-
-
-        .media-grid {
-            display: grid;
-
-            grid-template-columns:
-                1fr 1fr;
-
-            gap: 18px;
-        }
-
-
-        .media-box {
-            border:
-                1px solid #dce3ec;
-
-            border-radius: 16px;
-
-            padding: 18px;
-
-            background: #fbfcfe;
-        }
-
-
-        .media-box:hover {
-            border-color: #bfd2f4;
-        }
-
-
-        .media-icon {
-            width: 42px;
-
-            height: 42px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            border-radius: 12px;
-
-            background: #eef4ff;
-
-            color: #2563eb;
-
-            font-size: 20px;
-
-            margin-bottom: 12px;
-        }
-
-
-        .media-title {
-            font-size: 14px;
-
-            font-weight: 750;
-
-            color: #172033;
-
-            margin-bottom: 5px;
-        }
-
-
-        .media-description {
-            color: #7a8495;
-
-            font-size: 12px;
-
-            line-height: 1.5;
-
-            margin-bottom: 14px;
-        }
-
-
-        .file-input {
-            display: none;
-        }
-
-
-        .choose-btn {
-            display: inline-flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            min-height: 42px;
-
-            padding:
-                0 15px;
-
-            border:
-                1px solid #cbd8eb;
-
-            border-radius: 10px;
-
-            background: #ffffff;
-
-            color: #2563eb;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
-            cursor: pointer;
-        }
-
-
-        .choose-btn:hover {
-            background: #f4f7ff;
-
-            border-color: #2563eb;
-        }
-
-
-        .file-limit {
-            margin-top: 9px;
-
-            color: #98a2b3;
-
-            font-size: 11px;
-        }
-
-
-        /* =========================
-           PREVIEW
-        ========================= */
-
-        .preview-area {
-            margin-top: 20px;
-
-            display: none;
-        }
-
-
-        .preview-area.show {
-            display: block;
-        }
-
-
-        .preview-header {
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            margin-bottom: 12px;
-        }
-
-
-        .preview-title {
-            font-size: 13px;
-
-            font-weight: 750;
-
-            color: #344054;
-        }
-
-
-        .preview-count {
-            font-size: 11px;
-
-            color: #667085;
-        }
-
-
-        .preview-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 12px;
-        }
-
-
-        .preview-card {
-            position: relative;
-
-            overflow: hidden;
-
-            border:
-                1px solid #e1e7ef;
-
-            border-radius: 12px;
-
-            background: #ffffff;
-
-            min-height: 120px;
-        }
-
-
-        .preview-card img,
-        .preview-card video {
-            width: 100%;
-
-            height: 120px;
-
-            display: block;
-
-            object-fit: cover;
-
-            background: #eef2f7;
-        }
-
-
-        .preview-file-name {
-            padding:
-                8px 10px;
-
-            font-size: 10px;
-
-            color: #667085;
-
-            white-space: nowrap;
-
-            overflow: hidden;
-
-            text-overflow: ellipsis;
-        }
-
-
-        .remove-file {
-            position: absolute;
-
-            top: 7px;
-
-            right: 7px;
-
-            width: 27px;
-
-            height: 27px;
-
-            border: none;
-
-            border-radius: 50%;
-
-            background: rgba(17, 24, 39, .78);
-
-            color: #ffffff;
-
-            cursor: pointer;
-
-            font-size: 14px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-        }
-
-
-        .remove-file:hover {
-            background: #dc2626;
-        }
-
-
-        /* =========================
-           FOOTER ACTION
-        ========================= */
-
-        .action-area {
-            border-top:
-                1px solid #edf0f4;
-
-            margin-top: 5px;
-
-            padding-top: 23px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 20px;
-        }
-
-
-        .save-description {
-            color: #8a94a6;
-
-            font-size: 12px;
-
-            line-height: 1.5;
-
-            max-width: 420px;
-        }
-
-
-        .save-btn {
-            border: none;
-
-            border-radius: 11px;
-
-            background: #2563eb;
-
-            color: #ffffff;
-
-            cursor: pointer;
-
-            font-family: inherit;
-
-            font-size: 14px;
-
-            font-weight: 750;
-
-            padding:
-                13px 23px;
-
-            white-space: nowrap;
-
-            transition:
-                background .2s,
-                transform .15s;
-        }
-
-
-        .save-btn:hover {
-            background: #1d4ed8;
-
-            transform:
-                translateY(-1px);
-        }
-
-
-        .save-btn:disabled {
-            opacity: .65;
-
-            cursor: not-allowed;
-
-            transform: none;
-        }
-
-
-        .message {
-            min-height: 18px;
-
-            margin-top: 14px;
-
-            font-size: 13px;
-
-            font-weight: 600;
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 700px) {
-
-            header {
-                padding: 0 5%;
-            }
-
-
-            main {
-                width: 94%;
-
-                margin-top: 32px;
-            }
-
-
-            .form-card {
-                padding: 21px;
-
-                border-radius: 17px;
-            }
-
-
-            .media-grid {
-                grid-template-columns: 1fr;
-            }
-
-
-            .preview-grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-
-            .action-area {
-                flex-direction: column;
-
-                align-items: stretch;
-            }
-
-
-            .save-btn {
-                width: 100%;
-            }
-
-        }
-
-
-        @media (max-width: 430px) {
-
-            .preview-grid {
-                grid-template-columns: 1fr;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Add Knowledge | Pipewise</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#0645ff;
+  --blue-light:#eef3ff;
+  --black:#0b0b0b;
+  --ink:#101828;
+  --muted:#667085;
+  --bg:#f6f8fc;
+  --line:#e9edf3;
+  --white:#fff;
+  --red:#dc3545;
+  --green:#079669;
+  --shadow:0 8px 30px rgba(16,24,40,.045);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+
+html,body{
+  min-height:100%;
+  width:100%;
+  overflow-x:hidden;
+}
+
+body{
+  font-family:"DM Sans",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+a{color:inherit;text-decoration:none}
+
+/* SIDEBAR */
+
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:258px;
+  height:100vh;
+  height:100dvh;
+  padding:24px 17px;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  border-right:1px solid var(--line);
+  overflow-y:auto;
+  z-index:100;
+  transition:transform .25s ease;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  padding:3px 9px 29px;
+  min-height:72px;
+}
+
+.brand-logo{
+  display:block;
+  width:100%;
+  max-width:190px;
+  height:auto;
+  object-fit:contain;
+}
+
+.nav-label{
+  color:#98a2b3;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  padding:12px;
+}
+
+.nav-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 13px;
+  margin-bottom:4px;
+  border-radius:9px;
+  color:#667085;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.nav-link:hover{
+  background:#f5f7fb;
+  color:var(--ink);
+}
+
+.nav-link.active{
+  background:var(--blue-light);
+  color:var(--blue);
+  font-weight:700;
+}
+
+.nav-icon{
+  width:20px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+  border-top:1px solid var(--line);
+  padding:17px 10px 0;
+  color:#98a2b3;
+  font-size:11px;
+  line-height:1.6;
+}
+
+/* MAIN */
+
+.main{
+  margin-left:258px;
+  min-height:100vh;
+  min-width:0;
+}
+
+.topbar{
+  height:76px;
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 34px;
+}
+
+.topbar-left,.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.breadcrumb{
+  color:#98a2b3;
+  font-size:12px;
+}
+
+.breadcrumb strong{color:var(--ink)}
+
+.avatar{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--blue);
+  background:var(--blue-light);
+  font-size:13px;
+  font-weight:800;
+}
+
+.menu-btn{
+  display:none;
+  width:40px;
+  height:40px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#fff;
+  color:var(--ink);
+  font-size:20px;
+}
+
+.content{
+  width:100%;
+  max-width:1200px;
+  padding:32px 34px 55px;
+  margin:auto;
+}
+
+/* HEADING */
+
+.eyebrow{
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+
+h1{
+  font-family:Manrope,sans-serif;
+  color:var(--black);
+  font-size:clamp(25px,3vw,32px);
+  font-weight:800;
+  letter-spacing:-1.2px;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin-top:7px;
+}
+
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:23px;
+}
+
+/* FORM */
+
+.form-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  align-items:start;
+  gap:22px;
+  margin-top:25px;
+}
+
+.form-card,.side-card{
+  min-width:0;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:var(--shadow);
+}
+
+.form-card{padding:25px}
+
+.card-heading{
+  font-family:Manrope,sans-serif;
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.card-description{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:23px;
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+
+.field label{
+  display:block;
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.required{color:var(--red)}
+
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  min-width:0;
+  border:1px solid #dce3ed;
+  border-radius:9px;
+  padding:13px;
+  outline:none;
+  background:#fff;
+  color:var(--ink);
+  font-size:13px;
+  transition:.2s;
+}
+
+.field textarea{
+  min-height:120px;
+  resize:vertical;
+  line-height:1.6;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(6,69,255,.08);
+}
+
+.field input::placeholder,
+.field textarea::placeholder{color:#a0a8b5}
+
+/* UPLOAD */
+
+.upload-box{
+  border:1.5px dashed #cbd5e1;
+  border-radius:11px;
+  padding:20px;
+  background:#fafbff;
+  text-align:center;
+  transition:.2s;
+}
+
+.upload-box:hover{
+  border-color:var(--blue);
+  background:#f5f8ff;
+}
+
+.upload-icon{
+  width:43px;
+  height:43px;
+  margin:0 auto 10px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:var(--blue-light);
+  color:var(--blue);
+  font-size:21px;
+}
+
+.upload-title{
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+}
+
+.upload-help{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin-top:5px;
+}
+
+.upload-button{
+  display:inline-block;
+  margin-top:13px;
+  padding:9px 15px;
+  border-radius:8px;
+  background:var(--blue);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.upload-button:hover{background:#0038dc}
+
+.file-input{display:none}
+
+/* PREVIEW */
+
+.preview-area{margin-top:15px}
+
+.preview-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.preview-heading strong{
+  font-size:11px;
+  color:var(--ink);
+}
+
+.preview-heading span{
+  font-size:10px;
+  color:var(--muted);
+}
+
+.preview-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+
+.preview-item{
+  position:relative;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#f8fafc;
+}
+
+.preview-item img,
+.preview-item video{
+  display:block;
+  width:100%;
+  height:110px;
+  object-fit:cover;
+}
+
+.preview-name{
+  padding:7px;
+  font-size:10px;
+  color:var(--muted);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.remove-preview{
+  position:absolute;
+  top:6px;
+  right:6px;
+  width:25px;
+  height:25px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:rgba(0,0,0,.72);
+  color:white;
+  font-size:15px;
+}
+
+/* ACTIONS */
+
+.form-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+}
+
+.cancel-btn{
+  min-height:43px;
+  padding:11px 18px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#fff;
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+}
+
+.save-btn{
+  min-height:43px;
+  padding:11px 20px;
+  border:0;
+  border-radius:9px;
+  background:var(--blue);
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  box-shadow:0 5px 14px rgba(6,69,255,.16);
+}
+
+.save-btn:hover{background:#0038dc}
+.save-btn:disabled{opacity:.65;cursor:not-allowed}
+
+/* SIDE CARDS */
+
+.side-column{
+  display:grid;
+  gap:15px;
+}
+
+.side-card{padding:20px}
+
+.side-card h3{
+  font-family:Manrope,sans-serif;
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.side-card p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.tip-list{
+  display:grid;
+  gap:13px;
+}
+
+.tip{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+
+.tip-icon{
+  width:27px;
+  height:27px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  background:var(--blue-light);
+  color:var(--blue);
+  font-size:12px;
+}
+
+.tip strong{
+  display:block;
+  font-size:11px;
+  margin-bottom:3px;
+}
+
+.tip span{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+}
+
+/* MESSAGE */
+
+#message{
+  display:none;
+  margin-top:15px;
+  padding:12px 14px;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+#message.show{display:block}
+#message.success{background:#ecfdf3;color:#027a48}
+#message.error{background:#fef3f2;color:#b42318}
+
+/* OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  display:none;
+  background:rgba(16,24,40,.45);
+}
+
+.overlay.show{display:block}
+
+/* TABLET */
+
+@media(max-width:1100px){
+  .form-layout{
+    grid-template-columns:minmax(0,1fr) 250px;
+  }
+
+  .content{padding:28px 24px 45px}
+  .topbar{padding:0 24px}
+}
+
+/* MOBILE */
+
+@media(max-width:760px){
+  .sidebar{
+    transform:translateX(-105%);
+    box-shadow:15px 0 35px rgba(16,24,40,.08);
+  }
+
+  .sidebar.open{transform:translateX(0)}
+
+  .main{
+    margin-left:0;
+    width:100%;
+  }
+
+  .topbar{
+    height:65px;
+    padding:0 16px;
+  }
+
+  .menu-btn{display:block}
+
+  .content{padding:23px 16px 40px}
+
+  .form-layout{
+    grid-template-columns:minmax(0,1fr);
+    gap:15px;
+  }
+
+  .form-card{padding:18px}
+
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .field.full{grid-column:auto}
+
+  .preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  .form-actions{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+
+  .form-actions button{width:100%}
+
+  .side-column{grid-template-columns:1fr}
+
+  .breadcrumb{font-size:11px}
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:390px){
+  .content{padding-left:12px;padding-right:12px}
+  .form-card{padding:14px}
+  .preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible{
+  outline:3px solid rgba(6,69,255,.25);
+  outline-offset:2px;
+}
+</style>
 </head>
-
 
 <body>
 
+<aside class="sidebar" id="sidebar">
 
-<header>
+  <a class="brand" href="dashboard.html" aria-label="Pipewise home">
+    <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg"
+      viewBox="20 70 663 162" role="img" aria-label="Pipewise">
+      <path d="M49.2 190 V90.1 H101.1 A23.5 23.5 0 0 1 101.1 137.1 H86.1"
+        fill="none" stroke="#0B0B0B" stroke-width="18.5" stroke-linejoin="miter"/>
+      <path d="M76 151.5 C76 151.5 68.8 161.3 68.8 169.2 A7.2 7.2 0 0 0 83.2 169.2 C83.2 161.3 76 151.5 76 151.5 Z"
+        fill="#0645FF"/>
+      <path d="M149.5556640625 190H168.0126953125V112.65625H149.5556640625ZM158.7841796875 101.1572265625C165.0830078125 101.1572265625 169.84375 96.6162109375 169.84375 90.6103515625C169.84375 84.677734375 165.0830078125 80.13671875 158.7841796875 80.13671875C152.4853515625 80.13671875 147.724609375 84.677734375 147.724609375 90.6103515625C147.724609375 96.6162109375 152.4853515625 101.1572265625 158.7841796875 101.1572265625ZM183.4189453125 220.615234375H201.8759765625V178.3544921875H202.095703125C206.9296875 187.1435546875 215.0595703125 191.5380859375 225.1669921875 191.5380859375C245.3818359375 191.5380859375 258.638671875 175.3515625 258.638671875 151.2548828125C258.638671875 127.451171875 245.162109375 111.1181640625 225.240234375 111.1181640625C215.2060546875 111.1181640625 206.63671875 115.2197265625 201.802734375 123.4228515625H201.5830078125V112.65625H183.4189453125ZM220.845703125 176.083984375C208.7607421875 176.083984375 200.8505859375 166.3427734375 200.8505859375 151.2548828125C200.8505859375 136.240234375 208.7607421875 126.42578125 220.845703125 126.42578125C232.271484375 126.42578125 239.9619140625 135.2880859375 239.9619140625 151.2548828125C239.9619140625 167.294921875 232.271484375 176.083984375 220.845703125 176.083984375ZM304.5869140625 191.7578125C322.677734375 191.7578125 337.033203125 181.2841796875 339.962890625 166.123046875H322.677734375C320.5537109375 172.71484375 314.328125 177.1826171875 305.0263671875 177.1826171875C292.5751953125 177.1826171875 285.3974609375 168.759765625 284.9580078125 156.162109375H340.9150390625V151.1083984375C340.9150390625 127.3779296875 326.1201171875 110.8984375 303.8544921875 110.8984375C282.1748046875 110.8984375 266.8671875 127.890625 266.8671875 151.4013671875C266.8671875 174.8388671875 281.369140625 191.7578125 304.5869140625 191.7578125ZM285.1044921875 143.41796875C286.349609375 132.3583984375 293.4541015625 125.546875 304.1474609375 125.546875C314.8408203125 125.546875 322.0185546875 132.3583984375 323.1904296875 143.41796875Z"
+        fill="#0B0B0B"/>
+      <path d="M369.431640625 190H388.474609375L397.99609375 157.7734375C400.1201171875 150.595703125 402.0244140625 143.0517578125 403.9287109375 135.5078125C405.90625 143.0517578125 407.810546875 150.595703125 409.861328125 157.7734375L419.236328125 190H438.42578125L462.3759765625 112.65625H442.7470703125L434.763671875 142.0263671875C432.3466796875 151.181640625 430.076171875 160.99609375 427.87890625 170.5908203125C425.4619140625 160.99609375 423.1181640625 151.181640625 420.6279296875 142.0263671875L412.498046875 112.65625H395.4326171875L387.2294921875 142.0263671875C384.666015625 151.2548828125 382.322265625 161.142578125 379.9052734375 170.7373046875C377.5615234375 161.142578125 375.3642578125 151.2548828125 372.947265625 142.0263671875L364.9638671875 112.65625H345.5546875ZM470.8974609375 190H489.3544921875V112.65625H470.8974609375ZM480.1259765625 101.1572265625C486.4248046875 101.1572265625 491.185546875 96.6162109375 491.185546875 90.6103515625C491.185546875 84.677734375 486.4248046875 80.13671875 480.1259765625 80.13671875C473.8271484375 80.13671875 469.06640625 84.677734375 469.06640625 90.6103515625C469.06640625 96.6162109375 473.8271484375 101.1572265625 480.1259765625 101.1572265625ZM535.0830078125 191.8310546875C554.19921875 191.8310546875 567.8955078125 182.3095703125 567.8955078125 167.2216796875C567.8955078125 155.869140625 560.791015625 149.130859375 545.4833984375 145.908203125L531.5673828125 143.0517578125C525.1220703125 141.66015625 521.3134765625 138.8037109375 521.3134765625 134.189453125C521.3134765625 128.916015625 526.2939453125 124.814453125 534.423828125 124.814453125C542.8466796875 124.814453125 548.486328125 129.8681640625 548.6328125 136.7529296875H565.9912109375C565.5517578125 120.859375 552.734375 110.9716796875 533.984375 110.9716796875C515.087890625 110.9716796875 502.8564453125 120.56640625 502.8564453125 134.775390625C502.8564453125 146.494140625 510.6201171875 154.0380859375 525.4150390625 157.1142578125L538.5986328125 159.82421875C545.1171875 161.2158203125 549.1455078125 163.92578125 549.1455078125 168.61328125C549.1455078125 174.1064453125 543.7255859375 177.98828125 534.7900390625 177.98828125C525.5615234375 177.98828125 520.1416015625 173.6669921875 519.3359375 166.123046875H501.0986328125C502.2705078125 182.7490234375 516.259765625 191.8310546875 535.0830078125 191.8310546875ZM613.6240234375 191.7578125C631.71484375 191.7578125 646.0703125 181.2841796875 649 166.123046875H631.71484375C629.5908203125 172.71484375 623.365234375 177.1826171875 614.0634765625 177.1826171875C601.6123046875 177.1826171875 594.4345703125 168.759765625 593.9951171875 156.162109375H649.9521484375V151.1083984375C649.9521484375 127.3779296875 635.1572265625 110.8984375 612.8916015625 110.8984375C591.2119140625 110.8984375 575.904296875 127.890625 575.904296875 151.4013671875C575.904296875 174.8388671875 590.40625 191.7578125 613.6240234375 191.7578125ZM594.1416015625 143.41796875C595.38671875 132.3583984375 602.4912109375 125.546875 613.1845703125 125.546875C623.8779296875 125.546875 631.0556640625 132.3583984375 632.2275390625 143.41796875Z"
+        fill="#0645FF"/>
+    </svg>
+  </a>
 
-    <div class="brand">
-        Pipe<span>wise</span>
-    </div>
+  <div class="nav-label">WORKSPACE</div>
+ <a class="nav-link" href="dashboard.html"><span class="nav-icon">▦</span>Overview</a>
+  <a class="nav-link" href="customer.html"><span class="nav-icon">♙</span>Customers</a>
+  <a class="nav-link" href="inspection.html"><span class="nav-icon">＋</span>New inspection</a>
+  <a class="nav-link" href="inspection-history.html"><span class="nav-icon">◷</span>Inspection history</a>
+  <a class="nav-link active" href="knowledge.html"><span class="nav-icon">▤</span>Knowledge library</a>
+  <a class="nav-link" href="team.html"><span class="nav-icon">♧</span>Team</a>
+  <a class="nav-link" href="team-progress.html"><span class="nav-icon">↗</span>Team progress</a>
+  
+  <div class="nav-label" style="margin-top:18px">Account</div>  
+  
+  <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
 
-    <a
-        href="knowledge.html"
-        class="back-link"
-    >
-        ← Knowledge Library
-    </a>
+  <div class="sidebar-bottom">
+    Pipewise Workspace<br>
+    Organize knowledge. Improve every job.
+  </div>
 
+</aside>
+
+<div class="overlay" id="sidebarOverlay"></div>
+
+<div class="main">
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-btn" id="menuBtn" type="button"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
+    <div class="breadcrumb">Workspace / <strong>Add Knowledge</strong></div>
+  </div>
+
+  <div class="topbar-right">
+    <div class="avatar">P</div>
+  </div>
 </header>
 
+<main class="content">
 
+  <a class="back-link" href="knowledge.html">← Back to Knowledge Library</a>
 
-<main>
+  <div class="eyebrow">TEAM KNOWLEDGE CENTER</div>
+  <h1>Add Knowledge</h1>
+  <p class="subtitle">Save useful plumbing experience and share it with your team.</p>
 
+  <div class="form-layout">
 
-    <section class="hero">
+    <section class="form-card">
 
-        <div class="eyebrow">
-            Knowledge Capture
+      <h2 class="card-heading">Knowledge Details</h2>
+      <p class="card-description">Enter the details below to create a knowledge reference.</p>
+
+      <form id="knowledgeForm">
+
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="title">Knowledge Title <span class="required">*</span></label>
+            <input id="title" name="title" type="text"
+              placeholder="Example: Finding a hidden water leak"
+              required maxlength="180" autocomplete="off">
+          </div>
+
+          <div class="field full">
+            <label for="category">Category <span class="required">*</span></label>
+            <select id="category" name="category" required>
+              <option value="">Select a category</option>
+              <option value="Diagnosis">Diagnosis</option>
+              <option value="Troubleshooting">Troubleshooting</option>
+              <option value="Repair">Repair</option>
+              <option value="Installation">Installation</option>
+              <option value="Inspection">Inspection</option>
+              <option value="Safety">Safety</option>
+              <option value="Code">Code</option>
+              <option value="Tools">Tools</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="whatNoticed">What Was Noticed?</label>
+            <textarea id="whatNoticed" name="whatNoticed"
+              placeholder="Describe the issue, symptoms or observations..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="howSolved">How Was It Solved?</label>
+            <textarea id="howSolved" name="howSolved"
+              placeholder="Explain the steps used to solve the issue..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="importantThings">Important Things to Remember</label>
+            <textarea id="importantThings" name="importantThings"
+              placeholder="Add useful tips, precautions or lessons..."></textarea>
+          </div>
+
+          <!-- PHOTOS -->
+
+          <div class="field full">
+            <label>Photos</label>
+
+            <div class="upload-box">
+              <div class="upload-icon">▧</div>
+              <div class="upload-title">Upload reference photos</div>
+              <div class="upload-help">JPEG, PNG or WebP · Maximum 8 MB per photo</div>
+
+              <label class="upload-button" for="photoFiles">Choose Photos</label>
+              <input class="file-input" id="photoFiles" type="file"
+                accept="image/jpeg,image/png,image/webp" multiple>
+            </div>
+
+            <div class="preview-area" id="photoPreviewArea" hidden>
+              <div class="preview-heading">
+                <strong>Selected Photos</strong>
+                <span id="photoCount">0 photos</span>
+              </div>
+              <div class="preview-grid" id="photoPreviewGrid"></div>
+            </div>
+          </div>
+
+          <!-- VIDEOS -->
+
+          <div class="field full">
+            <label>Videos</label>
+
+            <div class="upload-box">
+              <div class="upload-icon">▶</div>
+              <div class="upload-title">Upload reference videos</div>
+              <div class="upload-help">MP4, WebM or MOV · Maximum 50 MB per video</div>
+
+              <label class="upload-button" for="videoFiles">Choose Videos</label>
+              <input class="file-input" id="videoFiles" type="file"
+                accept="video/mp4,video/webm,video/quicktime" multiple>
+            </div>
+
+            <div class="preview-area" id="videoPreviewArea" hidden>
+              <div class="preview-heading">
+                <strong>Selected Videos</strong>
+                <span id="videoCount">0 videos</span>
+              </div>
+              <div class="preview-grid" id="videoPreviewGrid"></div>
+            </div>
+          </div>
+
         </div>
 
-        <h1>
-            Capture the experience.
-        </h1>
+        <div id="message" role="status" aria-live="polite"></div>
 
-        <p class="hero-text">
-            Turn a real plumbing situation into clear,
-            reusable knowledge for your team.
-        </p>
+        <div class="form-actions">
+          <button class="cancel-btn" type="button" id="cancelBtn">Cancel</button>
+          <button class="save-btn" id="saveKnowledgeBtn" type="submit">Save Knowledge</button>
+        </div>
 
+      </form>
     </section>
 
+    <aside class="side-column">
 
+      <div class="side-card">
+        <h3>Writing Guidelines</h3>
 
-    <form
-        id="knowledgeForm"
-        class="form-card"
-    >
+        <div class="tip-list">
 
-
-        <!-- =========================
-             01 SITUATION
-        ========================== -->
-
-        <section class="step">
-
-            <div class="step-number">
-                01 · Situation
+          <div class="tip">
+            <div class="tip-icon">01</div>
+            <div>
+              <strong>Clear title</strong>
+              <span>Use a short title that explains the plumbing issue.</span>
             </div>
+          </div>
 
-            <div class="step-title">
-                What happened?
+          <div class="tip">
+            <div class="tip-icon">02</div>
+            <div>
+              <strong>Explain the problem</strong>
+              <span>Describe what was noticed before starting the work.</span>
             </div>
+          </div>
 
-            <div class="step-description">
-                Give this piece of knowledge a clear name
-                that another plumber can understand quickly.
+          <div class="tip">
+            <div class="tip-icon">03</div>
+            <div>
+              <strong>Document the solution</strong>
+              <span>Write the steps and important lessons clearly.</span>
             </div>
+          </div>
 
-
-            <label for="title">
-                Knowledge title
-            </label>
-
-            <input
-                type="text"
-                id="title"
-                name="title"
-                placeholder="Example: Low water pressure in an older home"
-                required
-            >
-
-        </section>
-
-
-
-        <!-- =========================
-             02 CATEGORY
-        ========================== -->
-
-        <section class="step">
-
-            <div class="step-number">
-                02 · Classification
+          <div class="tip">
+            <div class="tip-icon">04</div>
+            <div>
+              <strong>Add reference media</strong>
+              <span>Use relevant photos and videos when they help explain the job.</span>
             </div>
-
-            <div class="step-title">
-                What type of knowledge is this?
-            </div>
-
-            <div class="step-description">
-                Choose the category that best describes the situation.
-            </div>
-
-
-            <label for="category">
-                Category
-            </label>
-
-            <select
-                id="category"
-                name="category"
-                required
-            >
-
-                <option value="">
-                    Select category
-                </option>
-
-                <option value="Diagnosis">
-                    Diagnosis
-                </option>
-
-                <option value="Troubleshooting">
-                    Troubleshooting
-                </option>
-
-                <option value="Repair">
-                    Repair
-                </option>
-
-                <option value="Installation">
-                    Installation
-                </option>
-
-                <option value="Inspection">
-                    Inspection
-                </option>
-
-                <option value="Safety">
-                    Safety
-                </option>
-
-                <option value="Code">
-                    Code / Regulations
-                </option>
-
-                <option value="Tools">
-                    Tools
-                </option>
-
-                <option value="Other">
-                    Other
-                </option>
-
-            </select>
-
-        </section>
-
-
-
-        <!-- =========================
-             03 OBSERVATION
-        ========================== -->
-
-        <section class="step">
-
-            <div class="step-number">
-                03 · Observation
-            </div>
-
-            <div class="step-title">
-                What did you notice?
-            </div>
-
-            <div class="step-description">
-                Record the clues, symptoms, patterns, or unusual details
-                that helped you understand the problem.
-            </div>
-
-
-            <label for="whatNoticed">
-                Your observations
-            </label>
-
-            <textarea
-                id="whatNoticed"
-                name="whatNoticed"
-                placeholder="What did you see, hear, measure, or notice?"
-                required
-            ></textarea>
-
-        </section>
-
-
-
-        <!-- =========================
-             04 SOLUTION
-        ========================== -->
-
-        <section class="step">
-
-            <div class="step-number">
-                04 · Solution
-            </div>
-
-            <div class="step-title">
-                How did you solve it?
-            </div>
-
-            <div class="step-description">
-                Explain the approach you took and what fixed the issue.
-            </div>
-
-
-            <label for="howSolved">
-                Your solution
-            </label>
-
-            <textarea
-                id="howSolved"
-                name="howSolved"
-                placeholder="Describe the checks, decisions, repair, or steps that solved the problem..."
-                required
-            ></textarea>
-
-        </section>
-
-
-
-        <!-- =========================
-             05 TAKEAWAY
-        ========================== -->
-
-        <section class="step">
-
-            <div class="step-number">
-                05 · Takeaway
-            </div>
-
-            <div class="step-title">
-                Important things to remember
-            </div>
-
-            <div class="step-description">
-                Capture the final lesson that another plumber should
-                remember when they face a similar situation.
-            </div>
-
-
-            <div class="important-box">
-
-                <textarea
-                    id="importantThings"
-                    name="importantThings"
-                    placeholder="What is the most important thing another plumber should remember?"
-                    required
-                ></textarea>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =========================
-             06 MEDIA
-        ========================== -->
-
-        <section class="step media-section">
-
-            <div class="step-number">
-                06 · Media
-            </div>
-
-            <div class="step-title">
-                Add photos or videos
-            </div>
-
-            <div class="step-description">
-                Show the real plumbing situation so your team can
-                understand the problem faster.
-            </div>
-
-
-            <div class="media-grid">
-
-
-                <!-- PHOTO -->
-
-                <div class="media-box">
-
-                    <div class="media-icon">
-                        📷
-                    </div>
-
-                    <div class="media-title">
-                        Photos
-                    </div>
-
-                    <div class="media-description">
-                        Add multiple photos of the issue,
-                        parts, tools, or completed repair.
-                    </div>
-
-
-                    <label
-                        for="photoFiles"
-                        class="choose-btn"
-                    >
-                        + Add Photos
-                    </label>
-
-                    <input
-                        type="file"
-                        id="photoFiles"
-                        class="file-input"
-                        accept="image/jpeg,image/png,image/webp"
-                        multiple
-                    >
-
-
-                    <div class="file-limit">
-                        JPG, PNG, WebP · Max 8 MB each
-                    </div>
-
-                </div>
-
-
-
-                <!-- VIDEO -->
-
-                <div class="media-box">
-
-                    <div class="media-icon">
-                        🎥
-                    </div>
-
-                    <div class="media-title">
-                        Videos
-                    </div>
-
-                    <div class="media-description">
-                        Add multiple short videos showing
-                        the issue, diagnosis, or repair.
-                    </div>
-
-
-                    <label
-                        for="videoFiles"
-                        class="choose-btn"
-                    >
-                        + Add Videos
-                    </label>
-
-                    <input
-                        type="file"
-                        id="videoFiles"
-                        class="file-input"
-                        accept="video/mp4,video/webm,video/quicktime"
-                        multiple
-                    >
-
-
-                    <div class="file-limit">
-                        MP4, WebM, MOV · Max 50 MB each
-                    </div>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- MEDIA PREVIEW -->
-
-            <div
-                id="photoPreviewArea"
-                class="preview-area"
-            >
-
-                <div class="preview-header">
-
-                    <div class="preview-title">
-                        Selected Photos
-                    </div>
-
-                    <div
-                        id="photoCount"
-                        class="preview-count"
-                    >
-                        0 photos
-                    </div>
-
-                </div>
-
-
-                <div
-                    id="photoPreviewGrid"
-                    class="preview-grid"
-                ></div>
-
-            </div>
-
-
-
-            <div
-                id="videoPreviewArea"
-                class="preview-area"
-            >
-
-                <div class="preview-header">
-
-                    <div class="preview-title">
-                        Selected Videos
-                    </div>
-
-                    <div
-                        id="videoCount"
-                        class="preview-count"
-                    >
-                        0 videos
-                    </div>
-
-                </div>
-
-
-                <div
-                    id="videoPreviewGrid"
-                    class="preview-grid"
-                ></div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =========================
-             SAVE
-        ========================== -->
-
-        <div class="action-area">
-
-            <div class="save-description">
-                Your knowledge and media will become part of
-                your private Pipewise workspace.
-            </div>
-
-
-            <button
-                type="submit"
-                class="save-btn"
-                id="saveKnowledgeBtn"
-            >
-                Save Knowledge
-            </button>
+          </div>
 
         </div>
+      </div>
 
+      <div class="side-card">
+        <h3>Why Save Knowledge?</h3>
+        <p>Organized field experience helps team members refer to previous work and learn consistent troubleshooting practices.</p>
+      </div>
 
-        <div
-            id="message"
-            class="message"
-            aria-live="polite"
-        ></div>
+    </aside>
 
-
-    </form>
+  </div>
 
 </main>
-
-
-
-<!-- SUPABASE -->
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-
-<!-- PIPEWISE APP -->
-
 <script src="pipewise.js/app.js"></script>
 
-
-
 <script>
+(() => {
+  "use strict";
 
-    /* =====================================================
-       MEDIA STATE
-    ===================================================== */
+  const $ = (id) => document.getElementById(id);
 
-    let selectedPhotos = [];
+  const sidebar = $("sidebar");
+  const overlay = $("sidebarOverlay");
+  const menuBtn = $("menuBtn");
 
-    let selectedVideos = [];
+  const form = $("knowledgeForm");
+  const saveButton = $("saveKnowledgeBtn");
+  const cancelButton = $("cancelBtn");
 
+  const photoInput = $("photoFiles");
+  const videoInput = $("videoFiles");
 
+  const photoGrid = $("photoPreviewGrid");
+  const videoGrid = $("videoPreviewGrid");
 
-    /* =====================================================
-       DOM
-    ===================================================== */
+  const photoArea = $("photoPreviewArea");
+  const videoArea = $("videoPreviewArea");
 
-    const form =
-        document.getElementById(
-            "knowledgeForm"
-        );
+  const photoCount = $("photoCount");
+  const videoCount = $("videoCount");
 
+  const messageBox = $("message");
 
-    const message =
-        document.getElementById(
-            "message"
-        );
+  if (
+    !form || !saveButton ||
+    !photoInput || !videoInput ||
+    !photoGrid || !videoGrid || !messageBox
+  ) {
+    console.error("Add Knowledge: Required HTML elements are missing.");
+    return;
+  }
 
+  const MAX_PHOTO_SIZE = 8 * 1024 * 1024;
+  const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
 
-    const saveButton =
-        document.getElementById(
-            "saveKnowledgeBtn"
-        );
+  const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+  const VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
 
+  const PHOTO_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
+  const VIDEO_EXTENSIONS = ["mp4", "webm", "mov"];
 
-    const photoInput =
-        document.getElementById(
-            "photoFiles"
-        );
+  let selectedPhotos = [];
+  let selectedVideos = [];
 
+  let isSaving = false;
+  let isSaved = false;
 
-    const videoInput =
-        document.getElementById(
-            "videoFiles"
-        );
+  const previewUrls = new Map();
 
+  // Sidebar
+  function closeSidebar() {
+    sidebar?.classList.remove("open");
+    overlay?.classList.remove("show");
+    menuBtn?.setAttribute("aria-expanded", "false");
+  }
 
-    const photoPreviewArea =
-        document.getElementById(
-            "photoPreviewArea"
-        );
+  menuBtn?.addEventListener("click", () => {
+    const open = sidebar?.classList.toggle("open");
 
+    overlay?.classList.toggle("show", Boolean(open));
+    menuBtn.setAttribute("aria-expanded", String(Boolean(open)));
+  });
 
-    const videoPreviewArea =
-        document.getElementById(
-            "videoPreviewArea"
-        );
+  overlay?.addEventListener("click", closeSidebar);
 
+  document.querySelectorAll(".sidebar .nav-link").forEach((link) => {
+    link.addEventListener("click", closeSidebar);
+  });
 
-    const photoPreviewGrid =
-        document.getElementById(
-            "photoPreviewGrid"
-        );
+  cancelButton?.addEventListener("click", () => {
+    if (isSaving) return;
+    window.location.href = "knowledge.html";
+  });
 
-
-    const videoPreviewGrid =
-        document.getElementById(
-            "videoPreviewGrid"
-        );
-
-
-    const photoCount =
-        document.getElementById(
-            "photoCount"
-        );
-
-
-    const videoCount =
-        document.getElementById(
-            "videoCount"
-        );
-
-
-
-    /* =====================================================
-       ADD PHOTOS
-    ===================================================== */
-
-    photoInput.addEventListener(
-        "change",
-        function () {
-
-            const files =
-                Array.from(
-                    photoInput.files
-                );
-
-
-            for (
-                const file of files
-            ) {
-
-                if (
-                    file.size >
-                    8 * 1024 * 1024
-                ) {
-
-                    alert(
-                        `${file.name} is larger than 8 MB.`
-                    );
-
-                    continue;
-                }
-
-
-                const validTypes = [
-                    "image/jpeg",
-                    "image/png",
-                    "image/webp"
-                ];
-
-
-                if (
-                    !validTypes.includes(
-                        file.type
-                    )
-                ) {
-
-                    alert(
-                        `${file.name}: use JPG, PNG or WebP.`
-                    );
-
-                    continue;
-                }
-
-
-                const alreadyAdded =
-                    selectedPhotos.some(
-                        function(existing) {
-
-                            return (
-                                existing.name ===
-                                    file.name &&
-                                existing.size ===
-                                    file.size
-                            );
-                        }
-                    );
-
-
-                if (
-                    !alreadyAdded
-                ) {
-
-                    selectedPhotos.push(
-                        file
-                    );
-                }
-            }
-
-
-            renderPhotoPreviews();
-
-
-            /*
-                Reset input so the same
-                file can be selected again
-            */
-
-            photoInput.value = "";
-
-        }
+  // Messages
+  function showMessage(message, type = "error") {
+    messageBox.textContent = message;
+    messageBox.className = "show " + type;
+    messageBox.setAttribute(
+      "role",
+      type === "error" ? "alert" : "status"
     );
-
-
-
-    /* =====================================================
-       ADD VIDEOS
-    ===================================================== */
-
-    videoInput.addEventListener(
-        "change",
-        function () {
-
-            const files =
-                Array.from(
-                    videoInput.files
-                );
-
-
-            for (
-                const file of files
-            ) {
-
-                if (
-                    file.size >
-                    50 * 1024 * 1024
-                ) {
-
-                    alert(
-                        `${file.name} is larger than 50 MB.`
-                    );
-
-                    continue;
-                }
-
-
-                const validTypes = [
-                    "video/mp4",
-                    "video/webm",
-                    "video/quicktime"
-                ];
-
-
-                if (
-                    !validTypes.includes(
-                        file.type
-                    )
-                ) {
-
-                    alert(
-                        `${file.name}: use MP4, WebM or MOV.`
-                    );
-
-                    continue;
-                }
-
-
-                const alreadyAdded =
-                    selectedVideos.some(
-                        function(existing) {
-
-                            return (
-                                existing.name ===
-                                    file.name &&
-                                existing.size ===
-                                    file.size
-                            );
-                        }
-                    );
-
-
-                if (
-                    !alreadyAdded
-                ) {
-
-                    selectedVideos.push(
-                        file
-                    );
-                }
-            }
-
-
-            renderVideoPreviews();
-
-
-            videoInput.value = "";
-
-        }
-    );
-
-
-
-    /* =====================================================
-       RENDER PHOTO PREVIEWS
-    ===================================================== */
-
-    function renderPhotoPreviews() {
-
-        photoPreviewGrid.innerHTML = "";
-
-
-        if (
-            selectedPhotos.length === 0
-        ) {
-
-            photoPreviewArea.classList.remove(
-                "show"
-            );
-
-            photoCount.textContent =
-                "0 photos";
-
-            return;
-        }
-
-
-        photoPreviewArea.classList.add(
-            "show"
-        );
-
-
-        photoCount.textContent =
-            `${selectedPhotos.length} ${
-                selectedPhotos.length === 1
-                    ? "photo"
-                    : "photos"
-            }`;
-
-
-        selectedPhotos.forEach(
-            function(file, index) {
-
-                const card =
-                    document.createElement(
-                        "div"
-                    );
-
-                card.className =
-                    "preview-card";
-
-
-                const image =
-                    document.createElement(
-                        "img"
-                    );
-
-                image.alt =
-                    file.name;
-
-
-                const objectUrl =
-                    URL.createObjectURL(
-                        file
-                    );
-
-                image.src =
-                    objectUrl;
-
-
-                const removeButton =
-                    document.createElement(
-                        "button"
-                    );
-
-                removeButton.type =
-                    "button";
-
-                removeButton.className =
-                    "remove-file";
-
-                removeButton.innerHTML =
-                    "×";
-
-                removeButton.title =
-                    "Remove photo";
-
-
-                removeButton.addEventListener(
-                    "click",
-                    function() {
-
-                        selectedPhotos.splice(
-                            index,
-                            1
-                        );
-
-                        URL.revokeObjectURL(
-                            objectUrl
-                        );
-
-                        renderPhotoPreviews();
-                    }
-                );
-
-
-                const fileName =
-                    document.createElement(
-                        "div"
-                    );
-
-                fileName.className =
-                    "preview-file-name";
-
-                fileName.textContent =
-                    file.name;
-
-
-                card.appendChild(
-                    image
-                );
-
-                card.appendChild(
-                    removeButton
-                );
-
-                card.appendChild(
-                    fileName
-                );
-
-
-                photoPreviewGrid.appendChild(
-                    card
-                );
-            }
-        );
+  }
+
+  function clearMessage() {
+    messageBox.textContent = "";
+    messageBox.className = "";
+    messageBox.setAttribute("role", "status");
+  }
+
+  // File helpers
+  function getExtension(fileName) {
+    return fileName.split(".").pop().toLowerCase();
+  }
+
+  function isAllowedFile(file, allowedTypes, allowedExtensions) {
+    const extension = getExtension(file.name);
+
+    if (file.type) {
+      return allowedTypes.includes(file.type);
     }
 
+    return allowedExtensions.includes(extension);
+  }
 
+  function fileExists(list, file) {
+    return list.some((item) =>
+      item.name === file.name &&
+      item.size === file.size &&
+      item.lastModified === file.lastModified
+    );
+  }
 
-    /* =====================================================
-       RENDER VIDEO PREVIEWS
-    ===================================================== */
-
-    function renderVideoPreviews() {
-
-        videoPreviewGrid.innerHTML = "";
-
-
-        if (
-            selectedVideos.length === 0
-        ) {
-
-            videoPreviewArea.classList.remove(
-                "show"
-            );
-
-            videoCount.textContent =
-                "0 videos";
-
-            return;
-        }
-
-
-        videoPreviewArea.classList.add(
-            "show"
-        );
-
-
-        videoCount.textContent =
-            `${selectedVideos.length} ${
-                selectedVideos.length === 1
-                    ? "video"
-                    : "videos"
-            }`;
-
-
-        selectedVideos.forEach(
-            function(file, index) {
-
-                const card =
-                    document.createElement(
-                        "div"
-                    );
-
-                card.className =
-                    "preview-card";
-
-
-                const video =
-                    document.createElement(
-                        "video"
-                    );
-
-                video.controls =
-                    true;
-
-                video.preload =
-                    "metadata";
-
-
-                const objectUrl =
-                    URL.createObjectURL(
-                        file
-                    );
-
-                video.src =
-                    objectUrl;
-
-
-                const removeButton =
-                    document.createElement(
-                        "button"
-                    );
-
-                removeButton.type =
-                    "button";
-
-                removeButton.className =
-                    "remove-file";
-
-                removeButton.innerHTML =
-                    "×";
-
-                removeButton.title =
-                    "Remove video";
-
-
-                removeButton.addEventListener(
-                    "click",
-                    function() {
-
-                        selectedVideos.splice(
-                            index,
-                            1
-                        );
-
-                        URL.revokeObjectURL(
-                            objectUrl
-                        );
-
-                        renderVideoPreviews();
-                    }
-                );
-
-
-                const fileName =
-                    document.createElement(
-                        "div"
-                    );
-
-                fileName.className =
-                    "preview-file-name";
-
-                fileName.textContent =
-                    file.name;
-
-
-                card.appendChild(
-                    video
-                );
-
-                card.appendChild(
-                    removeButton
-                );
-
-                card.appendChild(
-                    fileName
-                );
-
-
-                videoPreviewGrid.appendChild(
-                    card
-                );
-            }
-        );
+  // Preview URL management
+  function getPreviewUrl(file) {
+    if (!previewUrls.has(file)) {
+      previewUrls.set(file, URL.createObjectURL(file));
     }
 
-
-
-    /* =====================================================
-       FORM SUBMIT
-    ===================================================== */
-
-    form.addEventListener(
-        "submit",
-        async function (event) {
-
-            event.preventDefault();
-
-
-            message.textContent =
-                "";
-
-            message.style.color =
-                "";
-
-
-            saveButton.disabled =
-                true;
-
-            saveButton.textContent =
-                "Saving...";
-
-
-            try {
-
-                /* ---------- USER ---------- */
-
-                const user =
-                    await getCurrentUser();
-
-
-                if (!user) {
-
-                    window.location.href =
-                        "login.html";
-
-                    return;
-                }
-
-
-
-                /* ---------- TEXT ---------- */
-
-                const title =
-                    document
-                        .getElementById(
-                            "title"
-                        )
-                        .value
-                        .trim();
-
-
-                const category =
-                    document
-                        .getElementById(
-                            "category"
-                        )
-                        .value;
-
-
-                const whatNoticed =
-                    document
-                        .getElementById(
-                            "whatNoticed"
-                        )
-                        .value
-                        .trim();
-
-
-                const howSolved =
-                    document
-                        .getElementById(
-                            "howSolved"
-                        )
-                        .value
-                        .trim();
-
-
-                const importantThings =
-                    document
-                        .getElementById(
-                            "importantThings"
-                        )
-                        .value
-                        .trim();
-
-
-
-                /* ---------- VALIDATION ---------- */
-
-                if (
-                    !title ||
-                    !category ||
-                    !whatNoticed ||
-                    !howSolved ||
-                    !importantThings
-                ) {
-
-                    throw new Error(
-                        "Please complete all required fields."
-                    );
-                }
-
-
-
-                /* =================================================
-                   SAVE CARD + MEDIA
-                ================================================= */
-
-                await addKnowledge({
-
-                    title:
-                        title,
-
-                    category:
-                        category,
-
-                    whatNoticed:
-                        whatNoticed,
-
-                    howSolved:
-                        howSolved,
-
-                    importantThings:
-                        importantThings,
-
-                    photoFiles:
-                        selectedPhotos,
-
-                    videoFiles:
-                        selectedVideos
-
-                });
-
-
-
-                /* ---------- SUCCESS ---------- */
-
-                message.textContent =
-                    "Knowledge saved successfully.";
-
-                message.style.color =
-                    "#16a34a";
-
-
-                saveButton.textContent =
-                    "Saved ✓";
-
-
-                setTimeout(
-                    function () {
-
-                        window.location.href =
-                            "knowledge.html";
-
-                    },
-                    900
-                );
-
-
-            } catch (error) {
-
-                console.error(
-                    "Knowledge save error:",
-                    error
-                );
-
-
-                message.textContent =
-                    error.message ||
-                    "Unable to save knowledge.";
-
-
-                message.style.color =
-                    "#dc2626";
-
-
-                saveButton.disabled =
-                    false;
-
-                saveButton.textContent =
-                    "Save Knowledge";
-            }
-
-        }
+    return previewUrls.get(file);
+  }
+
+  function releasePreviewUrl(file) {
+    const url = previewUrls.get(file);
+
+    if (url) {
+      URL.revokeObjectURL(url);
+      previewUrls.delete(file);
+    }
+  }
+
+  function releaseAllPreviewUrls() {
+    previewUrls.forEach((url) => URL.revokeObjectURL(url));
+    previewUrls.clear();
+  }
+
+  // Create preview
+  function createPreview(file, type, index) {
+    const item = document.createElement("div");
+    item.className = "preview-item";
+
+    const media = document.createElement(
+      type === "photo" ? "img" : "video"
     );
 
+    media.src = getPreviewUrl(file);
+
+    if (type === "photo") {
+      media.alt = file.name;
+      media.loading = "lazy";
+    } else {
+      media.controls = true;
+      media.preload = "metadata";
+      media.playsInline = true;
+    }
+
+    const name = document.createElement("div");
+    name.className = "preview-name";
+    name.textContent = file.name;
+    name.title = file.name;
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "remove-preview";
+    removeButton.textContent = "×";
+    removeButton.setAttribute("aria-label", "Remove " + file.name);
+
+    removeButton.addEventListener("click", () => {
+      if (isSaving) return;
+
+      if (type === "photo") {
+        const removed = selectedPhotos.splice(index, 1)[0];
+        if (removed) releasePreviewUrl(removed);
+        renderPhotos();
+      } else {
+        const removed = selectedVideos.splice(index, 1)[0];
+        if (removed) releasePreviewUrl(removed);
+        renderVideos();
+      }
+
+      clearMessage();
+    });
+
+    item.append(media, name, removeButton);
+
+    return item;
+  }
+
+  function renderPhotos() {
+    photoGrid.replaceChildren();
+    photoArea.hidden = selectedPhotos.length === 0;
+
+    selectedPhotos.forEach((file, index) => {
+      photoGrid.appendChild(createPreview(file, "photo", index));
+    });
+
+    photoCount.textContent =
+      selectedPhotos.length +
+      (selectedPhotos.length === 1 ? " photo" : " photos");
+  }
+
+  function renderVideos() {
+    videoGrid.replaceChildren();
+    videoArea.hidden = selectedVideos.length === 0;
+
+    selectedVideos.forEach((file, index) => {
+      videoGrid.appendChild(createPreview(file, "video", index));
+    });
+
+    videoCount.textContent =
+      selectedVideos.length +
+      (selectedVideos.length === 1 ? " video" : " videos");
+  }
+
+  // Add selected files
+  function addFiles(files, type) {
+    if (isSaving || isSaved) return;
+
+    clearMessage();
+
+    const selectedList =
+      type === "photo" ? selectedPhotos : selectedVideos;
+
+    const allowedTypes =
+      type === "photo" ? PHOTO_TYPES : VIDEO_TYPES;
+
+    const allowedExtensions =
+      type === "photo" ? PHOTO_EXTENSIONS : VIDEO_EXTENSIONS;
+
+    const maxSize =
+      type === "photo" ? MAX_PHOTO_SIZE : MAX_VIDEO_SIZE;
+
+    const errors = [];
+
+    for (const file of files) {
+      if (!isAllowedFile(file, allowedTypes, allowedExtensions)) {
+        errors.push(file.name + ": Unsupported file type.");
+        continue;
+      }
+
+      if (file.size === 0) {
+        errors.push(file.name + ": This file is empty.");
+        continue;
+      }
+
+      if (file.size > maxSize) {
+        errors.push(
+          file.name + ": File exceeds the " +
+          (type === "photo" ? "8 MB" : "50 MB") +
+          " limit."
+        );
+        continue;
+      }
+
+      if (!fileExists(selectedList, file)) {
+        selectedList.push(file);
+      }
+    }
+
+    if (type === "photo") {
+      renderPhotos();
+    } else {
+      renderVideos();
+    }
+
+    if (errors.length) {
+      showMessage(
+        errors.slice(0, 4).join(" ") +
+        (errors.length > 4
+          ? " And " + (errors.length - 4) + " more file(s) were rejected."
+          : ""),
+        "error"
+      );
+    }
+  }
+
+  photoInput.addEventListener("change", () => {
+    addFiles(Array.from(photoInput.files || []), "photo");
+    photoInput.value = "";
+  });
+
+  videoInput.addEventListener("change", () => {
+    addFiles(Array.from(videoInput.files || []), "video");
+    videoInput.value = "";
+  });
+
+  // Login routing
+  function getLoginPage() {
+    if (typeof getLoginPageForCurrentPage === "function") {
+      return getLoginPageForCurrentPage();
+    }
+
+    return "owner-login.html";
+  }
+
+  // Friendly error messages
+  function getFriendlyError(error) {
+    const message = String(error?.message || "").toLowerCase();
+
+    if (
+      message.includes("row-level security") ||
+      message.includes("permission denied") ||
+      message.includes("not authorized")
+    ) {
+      return "You don't have permission to save this knowledge. Please contact your workspace owner.";
+    }
+
+    if (
+      message.includes("network") ||
+      message.includes("failed to fetch")
+    ) {
+      return "Connection problem. Please check your internet and try again.";
+    }
+
+    if (
+      message.includes("duplicate") ||
+      message.includes("unique constraint")
+    ) {
+      return "This knowledge entry may already exist. Please check your Knowledge Library.";
+    }
+
+    return "Unable to save knowledge right now. Please try again.";
+  }
+
+  // Save
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (isSaving || isSaved) return;
+
+    clearMessage();
+
+    const title = $("title").value.trim();
+    const category = $("category").value;
+
+    if (!title || !category) {
+      showMessage("Please enter the title and select a category.");
+      return;
+    }
+
+    if (title.length > 180) {
+      showMessage("Knowledge title cannot exceed 180 characters.");
+      return;
+    }
+
+    if (
+      typeof getCurrentUser !== "function" ||
+      typeof addKnowledge !== "function"
+    ) {
+      showMessage(
+        "The application could not initialize. Please refresh the page and try again."
+      );
+
+      console.error(
+        "Add Knowledge: getCurrentUser() or addKnowledge() is unavailable."
+      );
+
+      return;
+    }
+
+    isSaving = true;
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    if (cancelButton) cancelButton.disabled = true;
+
+    try {
+      const user = await getCurrentUser();
+
+      if (!user) {
+        window.location.replace(getLoginPage());
+        return;
+      }
+
+      await addKnowledge({
+        title,
+        category,
+        whatNoticed: $("whatNoticed").value.trim(),
+        howSolved: $("howSolved").value.trim(),
+        importantThings: $("importantThings").value.trim(),
+        photoFiles: [...selectedPhotos],
+        videoFiles: [...selectedVideos]
+      });
+
+      isSaved = true;
+
+      showMessage(
+        "Knowledge saved successfully. Redirecting to your Knowledge Library...",
+        "success"
+      );
+
+      releaseAllPreviewUrls();
+
+      window.setTimeout(() => {
+        window.location.replace("knowledge.html");
+      }, 900);
+
+    } catch (error) {
+      console.error("Add Knowledge error:", error);
+
+      showMessage(getFriendlyError(error));
+
+      isSaving = false;
+
+      saveButton.disabled = false;
+      saveButton.textContent = "Save Knowledge";
+
+      if (cancelButton) cancelButton.disabled = false;
+    }
+  });
+
+  // Clean up when leaving the page
+  window.addEventListener("pagehide", releaseAllPreviewUrls);
+
+  // Restore previews if browser restores this page
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && !isSaved) {
+      renderPhotos();
+      renderVideos();
+    }
+  });
+
+})();
 </script>
 
-
 </body>
-
 </html>

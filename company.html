@@ -1,0 +1,1364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>Company | Pipewise</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink:#101828;
+      --muted:#667085;
+      --blue:#0645ff;
+      --blue-light:#eef3ff;
+      --bg:#f6f8fc;
+      --white:#fff;
+      --line:#e9edf3;
+      --green:#079669;
+      --danger:#b42318;
+      --shadow:0 8px 30px rgba(16,24,40,.045);
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:"DM Sans",sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    a { color:inherit;text-decoration:none; }
+    button,input { font:inherit; }
+
+    button:focus-visible,a:focus-visible,input:focus-visible {
+      outline:3px solid rgba(6,69,255,.25);
+      outline-offset:2px;
+    }
+
+    .app-shell { min-height:100vh; }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      width:258px;
+      background:#fff;
+      border-right:1px solid var(--line);
+      padding:25px 17px;
+      display:flex;
+      flex-direction:column;
+      position:fixed;
+      inset:0 auto 0 0;
+      z-index:30;
+      overflow-y:auto;
+      transition:transform .25s;
+    }
+
+    .brand {
+      display:block;
+      width:157px;
+      margin:0 0 37px 10px;
+    }
+
+    .brand svg { width:100%;height:auto;display:block; }
+
+    .workspace-label {
+      color:#a0a8b6;
+      font-size:9px;
+      font-weight:800;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+      padding:0 12px;
+      margin-bottom:12px;
+    }
+
+    .nav-list { display:grid;gap:5px; }
+
+    .nav-link {
+      min-height:44px;
+      padding:0 12px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      border-radius:10px;
+      color:#697386;
+      font-size:12px;
+      font-weight:700;
+      transition:.2s;
+    }
+
+    .nav-link:hover {
+      color:var(--blue);
+      background:#f5f7ff;
+    }
+
+    .nav-link.active {
+      color:var(--blue);
+      background:var(--blue-light);
+    }
+
+    .nav-icon {
+      width:25px;
+      height:25px;
+      display:grid;
+      place-items:center;
+      border-radius:7px;
+      background:#f3f5f9;
+      font-size:13px;
+      flex:0 0 25px;
+    }
+
+    .nav-link.active .nav-icon { background:#dce6ff; }
+
+    .sidebar-bottom { margin-top:auto;padding-top:25px; }
+
+    .sidebar-help {
+      border:1px solid #e9edf4;
+      background:#fafbfe;
+      border-radius:13px;
+      padding:15px;
+      margin:0 2px 14px;
+    }
+
+    .sidebar-help strong {
+      display:block;
+      font-size:11px;
+      margin-bottom:5px;
+    }
+
+    .sidebar-help p {
+      color:#8791a2;
+      font-size:10px;
+      line-height:1.6;
+      margin:0;
+    }
+
+    .sidebar-footer {
+      color:#a1a8b5;
+      font-size:9px;
+      padding:0 11px;
+    }
+
+    /* MAIN */
+
+    .main-area {
+      margin-left:258px;
+      width:calc(100% - 258px);
+      min-width:0;
+    }
+
+    .topbar {
+      height:76px;
+      background:rgba(255,255,255,.92);
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 38px;
+      position:sticky;
+      top:0;
+      z-index:15;
+      backdrop-filter:blur(14px);
+    }
+
+    .topbar-left { display:flex;align-items:center;gap:11px; }
+
+    .breadcrumb {
+      color:#9aa3b2;
+      font-size:11px;
+      font-weight:600;
+    }
+
+    .breadcrumb strong { color:#344054; }
+
+    .top-right { display:flex;align-items:center;gap:13px; }
+
+    .workspace-pill {
+      border:1px solid var(--line);
+      background:white;
+      border-radius:100px;
+      padding:8px 12px;
+      color:#667085;
+      font-size:10px;
+      font-weight:700;
+      max-width:190px;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    .avatar {
+      width:34px;
+      height:34px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:#eaf0ff;
+      color:var(--blue);
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .content {
+      max-width:1450px;
+      margin:auto;
+      padding:34px 38px 55px;
+    }
+
+    .welcome-row {
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:25px;
+    }
+
+    .welcome-kicker {
+      color:var(--blue);
+      font-size:10px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      margin-bottom:10px;
+    }
+
+    h1 {
+      font:800 clamp(27px,3vw,35px)/1.2 Manrope,sans-serif;
+      letter-spacing:-1.3px;
+      margin:0 0 8px;
+    }
+
+    .welcome-copy {
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.7;
+    }
+
+    .date-chip {
+      border:1px solid var(--line);
+      background:white;
+      padding:11px 14px;
+      border-radius:10px;
+      color:#667085;
+      font-size:10px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    /* MESSAGE */
+
+    .message-banner {
+      display:none;
+      border-radius:10px;
+      padding:12px 14px;
+      font-size:11px;
+      line-height:1.6;
+      margin-bottom:16px;
+    }
+
+    .message-banner.error {
+      display:block;
+      background:#fff5f4;
+      border:1px solid #fbd6d2;
+      color:var(--danger);
+    }
+
+    .message-banner.success {
+      display:block;
+      background:#ecfdf3;
+      border:1px solid #abefc6;
+      color:#067647;
+    }
+
+    /* COMPANY HERO */
+
+    .company-hero {
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(112deg,#0b0b0b 0%,#111a31 65%,#102b78 100%);
+      color:#fff;
+      border-radius:18px;
+      padding:28px;
+      margin-bottom:20px;
+    }
+
+    .company-hero:after {
+      content:"";
+      position:absolute;
+      right:8%;
+      top:-130px;
+      width:280px;
+      height:280px;
+      border-radius:50%;
+      background:rgba(6,69,255,.38);
+      filter:blur(55px);
+    }
+
+    .hero-content {
+      position:relative;
+      z-index:1;
+      display:flex;
+      align-items:center;
+      gap:22px;
+    }
+
+    .company-logo-wrap {
+      width:94px;
+      height:94px;
+      flex:0 0 94px;
+      display:grid;
+      place-items:center;
+      background:#fff;
+      border:3px solid rgba(255,255,255,.25);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 8px 25px rgba(0,0,0,.18);
+    }
+
+    .company-logo {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      padding:7px;
+      display:none;
+    }
+
+    .company-logo-fallback {
+      width:100%;
+      height:100%;
+      display:grid;
+      place-items:center;
+      color:var(--blue);
+      background:#eef3ff;
+      font:800 38px Manrope,sans-serif;
+    }
+
+    .hero-company-info { min-width:0; }
+
+    .hero-label {
+      color:#a9c0ff;
+      font-size:9px;
+      font-weight:800;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+
+    .hero-company-name {
+      font:800 clamp(21px,3vw,29px) Manrope,sans-serif;
+      letter-spacing:-.7px;
+      overflow-wrap:anywhere;
+      margin:0 0 7px;
+    }
+
+    .hero-company-subtitle {
+      color:#bac5dc;
+      font-size:11px;
+      line-height:1.7;
+    }
+
+    .company-status {
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      margin-top:12px;
+      padding:7px 10px;
+      background:rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:30px;
+      color:#e4eaff;
+      font-size:9px;
+      font-weight:700;
+    }
+
+    .status-dot {
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:#39d99a;
+    }
+
+    .hero-actions {
+      position:relative;
+      z-index:1;
+      margin-left:auto;
+      flex:0 0 auto;
+    }
+
+    .edit-button {
+      border:0;
+      border-radius:9px;
+      padding:12px 16px;
+      background:var(--blue);
+      color:#fff;
+      font-size:10px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .edit-button:hover { background:#2d63ff;transform:translateY(-2px); }
+
+    .edit-button:disabled { opacity:.5;cursor:not-allowed; }
+
+    /* STATS */
+
+    .stats-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:13px;
+      margin-bottom:20px;
+    }
+
+    .stat-card {
+      background:white;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:19px;
+      box-shadow:var(--shadow);
+    }
+
+    .stat-label {
+      color:#7a8495;
+      font-size:10px;
+      font-weight:700;
+    }
+
+    .stat-value {
+      display:block;
+      font:800 27px Manrope,sans-serif;
+      letter-spacing:-1px;
+      margin:12px 0 4px;
+    }
+
+    .stat-foot { color:#a0a8b5;font-size:9px; }
+
+    /* PANELS */
+
+    .section-heading {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin:28px 0 14px;
+    }
+
+    .section-heading h2 {
+      font:800 15px Manrope,sans-serif;
+      margin:0;
+    }
+
+    .section-subtitle {
+      color:#98a1b0;
+      font-size:10px;
+      margin-top:5px;
+    }
+
+    .main-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .panel {
+      background:white;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:21px;
+      box-shadow:var(--shadow);
+      min-width:0;
+    }
+
+    .panel-heading {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:17px;
+    }
+
+    .panel-heading h3 {
+      margin:0;
+      font:800 13px Manrope,sans-serif;
+    }
+
+    .panel-heading span {
+      color:#a0a8b5;
+      font-size:9px;
+    }
+
+    .details-list { display:grid;gap:0; }
+
+    .detail-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:15px;
+      padding:13px 0;
+      border-top:1px solid #f0f2f6;
+    }
+
+    .detail-row:first-child { border-top:0; }
+
+    .detail-label {
+      color:#8791a2;
+      font-size:10px;
+      font-weight:600;
+      flex:0 0 105px;
+    }
+
+    .detail-value {
+      color:#344054;
+      font-size:11px;
+      font-weight:700;
+      text-align:right;
+      overflow-wrap:anywhere;
+    }
+
+    .roles-list { display:flex;flex-wrap:wrap;gap:8px; }
+
+    .role-chip {
+      display:inline-flex;
+      align-items:center;
+      border:1px solid #e5eaf3;
+      background:#fff;
+      color:#596579;
+      padding:8px 12px;
+      border-radius:30px;
+      font-size:10px;
+      font-weight:700;
+    }
+
+    .empty-state {
+      padding:22px;
+      text-align:center;
+      color:#98a1b0;
+      border:1px dashed #dfe5ef;
+      border-radius:11px;
+      font-size:10px;
+      line-height:1.7;
+    }
+
+    /* TEAM */
+
+    .team-list { display:grid;gap:9px; }
+
+    .team-member {
+      display:flex;
+      align-items:center;
+      gap:11px;
+      padding:12px;
+      border:1px solid #edf0f5;
+      border-radius:11px;
+      background:#fff;
+      min-width:0;
+    }
+
+    .member-avatar {
+      width:36px;
+      height:36px;
+      flex:0 0 36px;
+      display:grid;
+      place-items:center;
+      border-radius:10px;
+      background:#eef3ff;
+      color:var(--blue);
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .member-info { min-width:0;flex:1; }
+
+    .member-name {
+      color:#344054;
+      font-size:11px;
+      font-weight:800;
+      overflow-wrap:anywhere;
+    }
+
+    .member-id {
+      color:#98a1b0;
+      font-size:9px;
+      margin-top:4px;
+    }
+
+    .member-role {
+      color:var(--blue);
+      background:var(--blue-light);
+      padding:6px 9px;
+      border-radius:30px;
+      font-size:9px;
+      font-weight:800;
+      white-space:nowrap;
+    }
+
+    .panel-link {
+      display:inline-flex;
+      margin-top:15px;
+      color:var(--blue);
+      font-size:10px;
+      font-weight:800;
+    }
+
+    /* DIALOG */
+
+    .company-dialog {
+      width:min(430px,calc(100% - 30px));
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:24px;
+      box-shadow:0 20px 70px rgba(16,24,40,.2);
+    }
+
+    .company-dialog::backdrop {
+      background:rgba(16,24,40,.48);
+      backdrop-filter:blur(3px);
+    }
+
+    .company-dialog h3 {
+      font:800 18px Manrope,sans-serif;
+      margin:0 0 7px;
+    }
+
+    .company-dialog p {
+      color:#7c8798;
+      font-size:11px;
+      line-height:1.6;
+      margin:0 0 18px;
+    }
+
+    .company-dialog label {
+      display:block;
+      font-size:10px;
+      font-weight:700;
+      margin-bottom:7px;
+    }
+
+    .company-dialog input {
+      width:100%;
+      border:1px solid #dfe5ef;
+      border-radius:9px;
+      padding:12px;
+      font-size:12px;
+    }
+
+    .dialog-actions {
+      display:flex;
+      justify-content:flex-end;
+      gap:9px;
+      margin-top:19px;
+    }
+
+    .dialog-actions button {
+      border:0;
+      border-radius:8px;
+      padding:11px 15px;
+      font-size:10px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .cancel-btn { background:#eef1f6;color:#475467; }
+    .save-btn { background:var(--blue);color:white; }
+    .save-btn:disabled { opacity:.6;cursor:not-allowed; }
+
+    .mobile-menu {
+      display:none;
+      border:1px solid var(--line);
+      background:white;
+      border-radius:9px;
+      width:36px;
+      height:36px;
+      cursor:pointer;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1100px) {
+      .sidebar { width:225px; }
+      .main-area { margin-left:225px;width:calc(100% - 225px); }
+      .content { padding-left:25px;padding-right:25px; }
+      .topbar { padding:0 25px; }
+    }
+
+    @media(max-width:760px) {
+      .sidebar {
+        width:258px;
+        transform:translateX(-100%);
+        box-shadow:15px 0 45px rgba(16,24,40,.08);
+      }
+
+      .sidebar.open { transform:translateX(0); }
+      .main-area { margin-left:0;width:100%; }
+      .topbar { height:65px;padding:0 17px; }
+      .mobile-menu { display:grid;place-items:center; }
+      .content { padding:25px 17px 40px; }
+      .welcome-row { flex-direction:column; }
+      .date-chip { display:none; }
+      .main-grid { grid-template-columns:1fr; }
+      .hero-content { align-items:flex-start;flex-wrap:wrap; }
+      .hero-actions { margin-left:0; }
+      .workspace-pill { max-width:125px; }
+    }
+
+    @media(max-width:480px) {
+      .stats-grid { grid-template-columns:1fr 1fr;gap:9px; }
+      .stat-card { padding:13px; }
+      .stat-value { font-size:23px; }
+      .panel { padding:16px; }
+      .company-hero { padding:20px; }
+      .company-logo-wrap { width:72px;height:72px;flex-basis:72px; }
+      .hero-content { gap:14px; }
+      .detail-label { flex-basis:85px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html" aria-label="Pipewise dashboard">
+      <!-- Official Pipewise logo -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="34.5 214.8 1352.2 411.9" role="img" aria-label="Pipewise">
+        <path d="M100.00 500 V281.74 H223.32 A68.75 68.75 0 0 1 223.32 419.24 H181.21 V386.76 H223.32 A31.84 36.27 0 0 0 223.32 314.22 H136.91 V500 Z" fill="#0B0B0B"/>
+        <path d="M195.24 431.06 C199.91 451.85 216.46 461.76 216.46 480.57 A21.23 21.23 0 0 1 174.01 480.57 C174.01 461.76 190.57 451.85 195.24 431.06 Z" fill="#0645FF"/>
+        <path d="M308.4765625 500.0H345.390625V345.3125H308.4765625ZM326.93359375 322.314453125C339.53125 322.314453125 349.052734375 313.232421875 349.052734375 301.220703125C349.052734375 289.35546875 339.53125 280.2734375 326.93359375 280.2734375C314.3359375 280.2734375 304.814453125 289.35546875 304.814453125 301.220703125C304.814453125 313.232421875 314.3359375 322.314453125 326.93359375 322.314453125ZM378.203125 561.23046875H415.1171875V476.708984375H415.556640625C425.224609375 494.287109375 441.484375 503.076171875 461.69921875 503.076171875C502.12890625 503.076171875 528.642578125 470.703125 528.642578125 422.509765625C528.642578125 374.90234375 501.689453125 342.236328125 461.845703125 342.236328125C441.77734375 342.236328125 424.638671875 350.439453125 414.970703125 366.845703125H414.53125V345.3125H378.203125ZM453.056640625 472.16796875C428.88671875 472.16796875 413.06640625 452.685546875 413.06640625 422.509765625C413.06640625 392.48046875 428.88671875 372.8515625 453.056640625 372.8515625C475.908203125 372.8515625 491.2890625 390.576171875 491.2890625 422.509765625C491.2890625 454.58984375 475.908203125 472.16796875 453.056640625 472.16796875ZM622.5390625 503.515625C658.720703125 503.515625 687.431640625 482.568359375 693.291015625 452.24609375H658.720703125C654.47265625 465.4296875 642.021484375 474.365234375 623.41796875 474.365234375C598.515625 474.365234375 584.16015625 457.51953125 583.28125 432.32421875H695.1953125V422.216796875C695.1953125 374.755859375 665.60546875 341.796875 621.07421875 341.796875C577.71484375 341.796875 547.099609375 375.78125 547.099609375 422.802734375C547.099609375 469.677734375 576.103515625 503.515625 622.5390625 503.515625ZM583.57421875 406.8359375C586.064453125 384.716796875 600.2734375 371.09375 621.66015625 371.09375C643.046875 371.09375 657.40234375 384.716796875 659.74609375 406.8359375Z" fill="#0B0B0B"/>
+        <path d="M754.228515625 500.0H792.314453125L811.357421875 435.546875C815.60546875 421.19140625 819.4140625 406.103515625 823.22265625 391.015625C827.177734375 406.103515625 830.986328125 421.19140625 835.087890625 435.546875L853.837890625 500.0H892.216796875L940.1171875 345.3125H900.859375L884.892578125 404.052734375C880.05859375 422.36328125 875.517578125 441.9921875 871.123046875 461.181640625C866.2890625 441.9921875 861.6015625 422.36328125 856.62109375 404.052734375L840.361328125 345.3125H806.23046875L789.82421875 404.052734375C784.697265625 422.509765625 780.009765625 442.28515625 775.17578125 461.474609375C770.48828125 442.28515625 766.09375 422.509765625 761.259765625 404.052734375L745.29296875 345.3125H706.474609375ZM959.16015625 500.0H996.07421875V345.3125H959.16015625ZM977.6171875 322.314453125C990.21484375 322.314453125 999.736328125 313.232421875 999.736328125 301.220703125C999.736328125 289.35546875 990.21484375 280.2734375 977.6171875 280.2734375C965.01953125 280.2734375 955.498046875 289.35546875 955.498046875 301.220703125C955.498046875 313.232421875 965.01953125 322.314453125 977.6171875 322.314453125ZM1089.53125 503.662109375C1127.763671875 503.662109375 1155.15625 484.619140625 1155.15625 454.443359375C1155.15625 431.73828125 1140.947265625 418.26171875 1110.33203125 411.81640625L1082.5 406.103515625C1069.609375 403.3203125 1061.9921875 397.607421875 1061.9921875 388.37890625C1061.9921875 377.83203125 1071.953125 369.62890625 1088.212890625 369.62890625C1105.05859375 369.62890625 1116.337890625 379.736328125 1116.630859375 393.505859375H1151.34765625C1150.46875 361.71875 1124.833984375 341.943359375 1087.333984375 341.943359375C1049.541015625 341.943359375 1025.078125 361.1328125 1025.078125 389.55078125C1025.078125 412.98828125 1040.60546875 428.076171875 1070.1953125 434.228515625L1096.5625 439.6484375C1109.599609375 442.431640625 1117.65625 447.8515625 1117.65625 457.2265625C1117.65625 468.212890625 1106.81640625 475.9765625 1088.9453125 475.9765625C1070.48828125 475.9765625 1059.6484375 467.333984375 1058.037109375 452.24609375H1021.5625C1023.90625 485.498046875 1051.884765625 503.662109375 1089.53125 503.662109375ZM1248.61328125 503.515625C1284.794921875 503.515625 1313.505859375 482.568359375 1319.365234375 452.24609375H1284.794921875C1280.546875 465.4296875 1268.095703125 474.365234375 1249.4921875 474.365234375C1224.58984375 474.365234375 1210.234375 457.51953125 1209.35546875 432.32421875H1321.26953125V422.216796875C1321.26953125 374.755859375 1291.6796875 341.796875 1247.1484375 341.796875C1203.7890625 341.796875 1173.173828125 375.78125 1173.173828125 422.802734375C1173.173828125 469.677734375 1202.177734375 503.515625 1248.61328125 503.515625ZM1209.6484375 406.8359375C1212.138671875 384.716796875 1226.34765625 371.09375 1247.734375 371.09375C1269.12109375 371.09375 1283.4765625 384.716796875 1285.8203125 406.8359375Z" fill="#0645FF"/>
+      </svg>
+    </a>
+
+    <div class="workspace-label">Workspace</div>
+
+    <nav class="nav-list">
+      <a class="nav-link" href="dashboard.html"><span class="nav-icon">⌂</span>Overview</a>
+      <a class="nav-link" href="customers.html" data-permission="view_customers"><span class="nav-icon">♙</span>Customers</a>
+      <a class="nav-link" href="inspection.html" data-permission="create_inspections"><span class="nav-icon">▤</span>New inspection</a>
+      <a class="nav-link" href="inspection-history.html" data-permission="view_inspections"><span class="nav-icon">◷</span>Inspection history</a>
+      <a class="nav-link" href="knowledge.html" data-permission="view_knowledge"><span class="nav-icon">▱</span>Knowledge library</a>
+      <a class="nav-link" href="guidance.html" data-permission="view_knowledge"><span class="nav-icon">✧</span>Guidance</a>
+      <a class="nav-link" href="apprentice.html" data-permission="view_knowledge"><span class="nav-icon">♧</span>Apprentice</a>
+    </nav>
+
+    <div class="workspace-label" style="margin-top:29px">Management</div>
+
+    <nav class="nav-list">
+      <a class="nav-link" href="team.html" data-permission="view_team"><span class="nav-icon">♧</span>Team</a>
+      <a class="nav-link" href="team-progress.html" data-permission="view_team"><span class="nav-icon">◫</span>Team progress</a>
+      <a class="nav-link active" href="company.html"><span class="nav-icon">▣</span>Company</a>
+      <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-help">
+        <strong>Company workspace</strong>
+        <p>Manage your company profile, review team members and view available workspace roles.</p>
+      </div>
+      <div class="sidebar-footer">PIPEWISE WORKSPACE</div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">
+          Workspace <span style="padding:0 7px;color:#c0c6d0">/</span>
+          <strong>Company</strong>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="workspace-pill" id="workspaceName">Loading workspace…</div>
+        <div class="avatar" id="userAvatar">P</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="message-banner" id="companyMessage" role="status" aria-live="polite"></div>
+
+      <section class="welcome-row">
+        <div>
+          <div class="welcome-kicker">Management</div>
+          <h1>Company profile</h1>
+          <div class="welcome-copy">
+            View your company information, team members and workspace roles.
+          </div>
+        </div>
+        <div class="date-chip" id="todayDate">Loading date…</div>
+      </section>
+
+      <!-- COMPANY BRANDING -->
+      <section class="company-hero">
+        <div class="hero-content">
+          <div class="company-logo-wrap">
+            <img class="company-logo" id="companyLogo" alt="Company logo">
+            <div class="company-logo-fallback" id="companyLogoFallback">P</div>
+          </div>
+
+          <div class="hero-company-info">
+            <div class="hero-label">Company workspace</div>
+            <h2 class="hero-company-name" id="companyName">Loading company…</h2>
+            <div class="hero-company-subtitle" id="companySubtitle">
+              Your company profile and workspace information.
+            </div>
+            <div class="company-status">
+              <span class="status-dot"></span>
+              Workspace connected
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="edit-button" id="editCompanyBtn" type="button" hidden>
+              Edit company name
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-label">Team members</div>
+          <strong class="stat-value" id="memberCount">—</strong>
+          <div class="stat-foot">Members in this company</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-label">Available roles</div>
+          <strong class="stat-value" id="roleCount">—</strong>
+          <div class="stat-foot">Roles configured for this company</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-label">Your role</div>
+          <strong class="stat-value" id="myRole" style="font-size:20px">—</strong>
+          <div class="stat-foot">Your company access level</div>
+        </article>
+      </section>
+
+      <!-- COMPANY DETAILS -->
+      <div class="section-heading">
+        <div>
+          <h2>Company information</h2>
+          <div class="section-subtitle">Details saved in your company settings</div>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <h3>Company details</h3>
+            <span>Profile</span>
+          </div>
+
+          <div class="details-list">
+            <div class="detail-row">
+              <span class="detail-label">Company name</span>
+              <span class="detail-value" id="detailName">—</span>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">Phone</span>
+              <span class="detail-value" id="detailPhone">Not added</span>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">Address</span>
+              <span class="detail-value" id="detailAddress">Not added</span>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">License number</span>
+              <span class="detail-value" id="detailLicense">Not added</span>
+            </div>
+          </div>
+
+          <a class="panel-link" href="settings.html">Manage company settings →</a>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h3>Company roles</h3>
+            <span id="rolesCaption">Available access roles</span>
+          </div>
+
+          <div class="roles-list" id="companyRoles">
+            <div class="loading-line">Loading company roles…</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TEAM MEMBERS -->
+      <div class="section-heading">
+        <div>
+          <h2>Team members</h2>
+          <div class="section-subtitle">People connected to this company workspace</div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h3>Company team</h3>
+          <span id="teamCaption">Loading members…</span>
+        </div>
+
+        <div class="team-list" id="teamList">
+          <div class="empty-state">Loading team members…</div>
+        </div>
+
+        <a class="panel-link" href="team.html" data-permission="view_team">
+          Open team management →
+        </a>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- EDIT COMPANY DIALOG -->
+<dialog class="company-dialog" id="companyEditDialog">
+  <form id="companyEditForm">
+    <h3>Change company name</h3>
+    <p>Update the displayed name of your company workspace.</p>
+
+    <label for="newCompanyName">Company name</label>
+    <input
+      id="newCompanyName"
+      type="text"
+      minlength="2"
+      maxlength="100"
+      required
+      autocomplete="organization"
+      placeholder="Enter company name"
+    >
+
+    <div class="dialog-actions">
+      <button class="cancel-btn" type="button" id="cancelCompanyEdit">Cancel</button>
+      <button class="save-btn" type="submit" id="saveCompanyName">Save name</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="pipewise.js/app.js"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  let currentCompany = null;
+  let currentUser = null;
+  let currentMembership = null;
+  let dashboardStarted = false;
+
+  function safeText(value, fallback = "Not added") {
+    if (typeof value !== "string" || !value.trim()) return fallback;
+    return value.trim();
+  }
+
+  function formatRole(role) {
+    if (!role) return "Team member";
+
+    return String(role)
+      .replace(/[_-]/g, " ")
+      .replace(/\b\w/g, char => char.toUpperCase());
+  }
+
+  function showMessage(message, type = "error") {
+    const box = $("companyMessage");
+    box.textContent = message;
+    box.className = "message-banner " + type;
+    box.style.display = "block";
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+
+  function clearMessage() {
+    const box = $("companyMessage");
+    box.textContent = "";
+    box.className = "message-banner";
+    box.style.display = "none";
+  }
+
+  function applyPermissionVisibility() {
+    document.querySelectorAll("[data-permission]").forEach(element => {
+      const permission = element.dataset.permission;
+
+      const allowed =
+        typeof window.hasPermission === "function" &&
+        window.hasPermission(permission);
+
+      element.style.display = allowed ? "" : "none";
+    });
+  }
+
+  function setCompanyLogo(logoUrl, companyName) {
+    const image = $("companyLogo");
+    const fallback = $("companyLogoFallback");
+
+    fallback.textContent =
+      safeText(companyName, "P").charAt(0).toUpperCase();
+
+    image.onerror = () => {
+      image.style.display = "none";
+      fallback.style.display = "grid";
+      image.removeAttribute("src");
+    };
+
+    if (logoUrl) {
+      image.src = logoUrl;
+      image.style.display = "block";
+      fallback.style.display = "none";
+    } else {
+      image.removeAttribute("src");
+      image.style.display = "none";
+      fallback.style.display = "grid";
+    }
+  }
+
+  function renderCompanyDetails(company) {
+    const name = safeText(company.name, "Unnamed company");
+
+    $("companyName").textContent = name;
+    $("workspaceName").textContent = name;
+    $("detailName").textContent = name;
+
+    $("detailPhone").textContent = safeText(company.phone);
+    $("detailAddress").textContent = safeText(company.address);
+    $("detailLicense").textContent = safeText(company.license_no);
+
+    $("companySubtitle").textContent =
+      company.address
+        ? safeText(company.address)
+        : "Your company profile and workspace information.";
+
+    setCompanyLogo(company.logo_url, name);
+  }
+
+  function renderRoles(memberRows, customRoleRows) {
+    const container = $("companyRoles");
+    const roles = new Set();
+
+    (memberRows || []).forEach(row => {
+      if (row.role) roles.add(formatRole(row.role));
+    });
+
+    (customRoleRows || []).forEach(row => {
+      if (row.role_name) roles.add(formatRole(row.role_name));
+    });
+
+    container.replaceChildren();
+
+    const sortedRoles = [...roles].sort();
+
+    if (!sortedRoles.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No company roles found.";
+      container.appendChild(empty);
+      $("roleCount").textContent = "0";
+      return;
+    }
+
+    sortedRoles.forEach(role => {
+      const chip = document.createElement("span");
+      chip.className = "role-chip";
+      chip.textContent = role;
+      container.appendChild(chip);
+    });
+
+    $("roleCount").textContent = sortedRoles.length;
+  }
+
+  function renderTeamMembers(rows) {
+    const container = $("teamList");
+    container.replaceChildren();
+
+    $("teamCaption").textContent =
+      `${rows.length} member${rows.length === 1 ? "" : "s"}`;
+
+    if (!rows.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No team members were found in this company.";
+      container.appendChild(empty);
+      return;
+    }
+
+    rows.forEach((member, index) => {
+      const item = document.createElement("div");
+      item.className = "team-member";
+
+      const avatar = document.createElement("div");
+      avatar.className = "member-avatar";
+      avatar.textContent = String(index + 1).padStart(2, "0");
+
+      const info = document.createElement("div");
+      info.className = "member-info";
+
+      const name = document.createElement("div");
+      name.className = "member-name";
+      name.textContent = member.user_id === currentUser?.id
+        ? "You"
+        : `Team member ${index + 1}`;
+
+      const id = document.createElement("div");
+      id.className = "member-id";
+      id.textContent = member.user_id
+        ? `ID: ${member.user_id.slice(0, 8)}…`
+        : "Company member";
+
+      const role = document.createElement("span");
+      role.className = "member-role";
+      role.textContent = formatRole(member.role);
+
+      info.append(name, id);
+      item.append(avatar, info, role);
+      container.appendChild(item);
+    });
+  }
+
+  async function loadCompanyTeam(client, companyId) {
+    const [membersResult, rolesResult] = await Promise.all([
+      client
+        .from("company_members")
+        .select("user_id,role,created_at")
+        .eq("company_id", companyId),
+
+      client
+        .from("company_roles")
+        .select("role_name")
+        .eq("company_id", companyId)
+    ]);
+
+    if (membersResult.error) {
+      console.error("Company members error:", membersResult.error);
+      $("memberCount").textContent = "—";
+      $("teamCaption").textContent = "Members unavailable";
+      $("teamList").innerHTML =
+        '<div class="empty-state">Team members could not be loaded. Check company_members access policies.</div>';
+    } else {
+      const members = membersResult.data || [];
+      $("memberCount").textContent = members.length;
+      renderTeamMembers(members);
+    }
+
+    if (rolesResult.error) {
+      console.warn("Company roles error:", rolesResult.error);
+    }
+
+    renderRoles(
+      membersResult.data || [],
+      rolesResult.data || []
+    );
+  }
+
+  function openEditDialog() {
+    if (!currentCompany || !currentUser) return;
+
+    if (currentCompany.owner_id !== currentUser.id) {
+      showMessage("Only the company owner can change the company name.");
+      return;
+    }
+
+    $("newCompanyName").value = currentCompany.name || "";
+    $("companyEditDialog").showModal();
+    $("newCompanyName").focus();
+  }
+
+  async function saveCompanyName(event) {
+    event.preventDefault();
+    clearMessage();
+
+    if (!currentCompany || !currentUser) return;
+
+    if (currentCompany.owner_id !== currentUser.id) {
+      showMessage("Only the company owner can change the company name.");
+      return;
+    }
+
+    const input = $("newCompanyName");
+    const newName = input.value.trim();
+
+    if (newName.length < 2 || newName.length > 100) {
+      showMessage("Company name must be between 2 and 100 characters.");
+      input.focus();
+      return;
+    }
+
+    if (newName === currentCompany.name) {
+      $("companyEditDialog").close();
+      return;
+    }
+
+    const button = $("saveCompanyName");
+    button.disabled = true;
+    button.textContent = "Saving…";
+
+    try {
+      const { data, error } = await window.pipewiseDB
+        .from("companies")
+        .update({ name:newName })
+        .eq("id", currentCompany.id)
+        .eq("owner_id", currentUser.id)
+        .select("id,name,owner_id,phone,license_no,address,logo_url")
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!data) {
+        throw new Error("Company name was not updated. Check the database update policy.");
+      }
+
+      currentCompany = data;
+      renderCompanyDetails(data);
+
+      $("companyEditDialog").close();
+      showMessage("Company name updated successfully.", "success");
+
+    } catch (error) {
+      console.error("Company update error:", error);
+      showMessage(error.message || "Could not update company name.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Save name";
+    }
+  }
+
+  async function loadCompanyPage() {
+    if (dashboardStarted) return;
+    dashboardStarted = true;
+
+    try {
+      clearMessage();
+
+      if (!window.pipewiseDB) {
+        throw new Error("Database client not initialized. Check js/app.js.");
+      }
+
+      if (
+        typeof window.getCurrentUser !== "function" ||
+        typeof window.getCurrentMembership !== "function"
+      ) {
+        throw new Error("Authentication functions could not be loaded. Check js/app.js.");
+      }
+
+      currentUser = await window.getCurrentUser();
+
+      if (!currentUser) {
+        window.location.replace("owner-login.html");
+        return;
+      }
+
+      currentMembership = await window.getCurrentMembership();
+
+      if (!currentMembership || !currentMembership.companyId) {
+        showMessage("No company membership was found for this account.");
+        return;
+      }
+
+      const role = currentMembership.role || "member";
+
+      $("myRole").textContent = formatRole(role);
+      $("userAvatar").textContent = safeText(
+        currentUser.user_metadata?.full_name ||
+        currentUser.user_metadata?.name ||
+        currentUser.email,
+        "P"
+      ).charAt(0).toUpperCase();
+
+      $("todayDate").textContent =
+        new Intl.DateTimeFormat(undefined, {
+          weekday:"short",
+          month:"short",
+          day:"numeric",
+          year:"numeric"
+        }).format(new Date());
+
+      const { data:company, error } = await window.pipewiseDB
+        .from("companies")
+        .select("id,name,owner_id,phone,license_no,address,logo_url")
+        .eq("id", currentMembership.companyId)
+        .maybeSingle();
+
+      if (error) throw error;
+      if (!company) throw new Error("Company information could not be found.");
+
+      currentCompany = company;
+      renderCompanyDetails(company);
+
+      const isOwner = company.owner_id === currentUser.id;
+      $("editCompanyBtn").hidden = !isOwner;
+
+      if (typeof window.getCurrentRolePermissions === "function") {
+        try {
+          await window.getCurrentRolePermissions();
+        } catch (permissionError) {
+          console.warn("Permission loading error:", permissionError);
+        }
+      }
+
+      applyPermissionVisibility();
+
+      await loadCompanyTeam(window.pipewiseDB, company.id);
+
+    } catch (error) {
+      console.error("Company page loading error:", error);
+      showMessage(
+        error.message || "Could not load company information. Please refresh."
+      );
+    }
+  }
+
+  /* EVENTS */
+
+  $("mobileMenu").addEventListener("click", () => {
+    $("sidebar").classList.toggle("open");
+  });
+
+  document.addEventListener("click", event => {
+    const sidebar = $("sidebar");
+    const menu = $("mobileMenu");
+
+    if (
+      window.innerWidth <= 760 &&
+      sidebar.classList.contains("open") &&
+      !sidebar.contains(event.target) &&
+      !menu.contains(event.target)
+    ) {
+      sidebar.classList.remove("open");
+    }
+  });
+
+  $("editCompanyBtn").addEventListener("click", openEditDialog);
+
+  $("cancelCompanyEdit").addEventListener("click", () => {
+    $("companyEditDialog").close();
+  });
+
+  $("companyEditForm").addEventListener("submit", saveCompanyName);
+
+  $("companyEditDialog").addEventListener("click", event => {
+    if (event.target === $("companyEditDialog")) {
+      $("companyEditDialog").close();
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadCompanyPage, { once:true });
+  } else {
+    loadCompanyPage();
+  }
+})();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<meta name="description" content="Read the Pipewise Refund Policy for subscription payments, cancellations, setup fees and refund requests.">
+<title>Refund Policy | Pipewise</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --black:#0b0b0b;
+  --ink:#101828;
+  --blue:#0645ff;
+  --bg:#f6f8fc;
+  --white:#fff;
+  --muted:#667085;
+  --line:#e9edf3;
+  --radius:14px;
+  --shadow:0 5px 24px rgba(16,24,40,.045);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"DM Sans",Arial,sans-serif;
+  line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+
+.brand{display:flex;align-items:center}
+.brand-logo{
+  display:block;
+  width:174px;
+  max-width:100%;
+  height:auto;
+}
+.header-link{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+}
+.header-link:hover{color:var(--blue)}
+
+/* MAIN */
+
+.page{
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+  padding:48px 25px 70px;
+}
+
+.intro{
+  padding:35px;
+  background:linear-gradient(115deg,#101828 0%,#172c58 65%,#0645ff 130%);
+  border-radius:19px;
+  color:white;
+  margin-bottom:25px;
+}
+
+.eyebrow{
+  color:#9eb7ff;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  margin-bottom:10px;
+}
+
+h1{
+  font-family:"Manrope",sans-serif;
+  font-size:clamp(27px,4vw,38px);
+  font-weight:800;
+  letter-spacing:-1.3px;
+  line-height:1.2;
+}
+
+.intro p{
+  max-width:650px;
+  color:#d0d8e8;
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.8;
+}
+
+.updated{
+  display:inline-flex;
+  margin-top:19px;
+  padding:7px 11px;
+  border:1px solid #ffffff35;
+  border-radius:30px;
+  color:#e5ebff;
+  font-size:10px;
+  font-weight:700;
+}
+
+/* CONTENT */
+
+.policy-layout{
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+
+.toc{
+  position:sticky;
+  top:96px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:19px 14px;
+  box-shadow:var(--shadow);
+}
+
+.toc-title{
+  padding:0 9px 12px;
+  font-size:10px;
+  color:#98a2b3;
+  font-weight:800;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+}
+
+.toc a{
+  display:block;
+  padding:8px 10px;
+  border-radius:8px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:600;
+  line-height:1.45;
+  transition:.2s;
+}
+.toc a:hover{
+  color:var(--blue);
+  background:#eef3ff;
+}
+
+.policy-content{
+  min-width:0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:35px;
+  box-shadow:var(--shadow);
+}
+
+.policy-section{
+  padding-bottom:25px;
+  margin-bottom:26px;
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:100px;
+}
+.policy-section:last-child{
+  border-bottom:0;
+  margin-bottom:0;
+  padding-bottom:0;
+}
+
+h2{
+  font-family:"Manrope",sans-serif;
+  color:var(--black);
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:-.35px;
+  margin-bottom:11px;
+}
+h3{
+  color:var(--ink);
+  font-size:13px;
+  font-weight:800;
+  margin:16px 0 7px;
+}
+p{
+  color:#475467;
+  font-size:12px;
+  line-height:1.85;
+  margin-bottom:10px;
+}
+ul{
+  padding-left:21px;
+  margin:8px 0 12px;
+}
+li{
+  color:#475467;
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:5px;
+}
+strong{color:var(--ink)}
+
+.note{
+  background:#f5f8ff;
+  border:1px solid #e1eaff;
+  border-left:3px solid var(--blue);
+  border-radius:9px;
+  padding:13px 15px;
+  margin:13px 0;
+}
+.note p{margin:0;font-size:11px}
+
+.email-link{
+  color:var(--blue);
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+/* FOOTER */
+
+.footer{
+  background:#fff;
+  border-top:1px solid var(--line);
+  padding:27px 6%;
+}
+.footer-inner{
+  max-width:1120px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.footer-brand{
+  font-family:"Manrope",sans-serif;
+  font-size:15px;
+  font-weight:800;
+  color:var(--black);
+}
+.footer-brand span{color:var(--blue)}
+.footer-links{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+}
+.footer-links a{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+}
+.footer-links a:hover{color:var(--blue)}
+.copyright{
+  width:100%;
+  color:#98a2b3;
+  font-size:10px;
+  text-align:center;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  margin-top:8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+  .policy-layout{grid-template-columns:1fr}
+  .toc{position:static}
+  .toc-links{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:3px;
+  }
+  .policy-content{padding:27px}
+}
+
+@media(max-width:560px){
+  .header{height:65px;padding:0 17px}
+  .brand-logo{width:145px}
+  .page{padding:25px 13px 40px}
+  .intro{padding:24px 20px}
+  .policy-content{padding:21px 17px}
+  .toc{padding:15px 11px}
+  .toc-links{grid-template-columns:1fr}
+  .footer{padding:23px 17px}
+  .footer-inner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .footer-links{gap:13px}
+  h2{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <a class="brand" href="index.html" aria-label="Pipewise home">
+
+    <!-- Official Pipewise SVG logo -->
+    <svg
+      class="brand-logo"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="20 70 663 162"
+      role="img"
+      aria-label="Pipewise"
+    >
+      <rect x="20" y="70" width="663" height="162" fill="#ffffff"/>
+
+      <path
+        d="M49.2 190 V90.1 H101.1 A23.5 23.5 0 0 1 101.1 137.1 H86.1"
+        fill="none"
+        stroke="#0B0B0B"
+        stroke-width="18.5"
+        stroke-linejoin="miter"
+      />
+
+      <path
+        d="M76 151.5 C76 151.5 68.8 161.3 68.8 169.2 A7.2 7.2 0 0 0 83.2 169.2 C83.2 161.3 76 151.5 76 151.5 Z"
+        fill="#0645FF"
+      />
+
+      <path
+        d="M149.555 190H168.012V112.656H149.555ZM158.784 101.157C165.083 101.157 169.843 96.616 169.843 90.610C169.843 84.677 165.083 80.136 158.784 80.136C152.485 80.136 147.724 84.677 147.724 90.610C147.724 96.616 152.485 101.157 158.784 101.157ZM183.418 220.615H201.875V178.354H202.095C206.929 187.143 215.059 191.538 225.166 191.538C245.381 191.538 258.638 175.351 258.638 151.254C258.638 127.451 245.162 111.118 225.240 111.118C215.206 111.118 206.636 115.219 201.802 123.422H201.583V112.656H183.418V220.615ZM220.845 176.083C208.760 176.083 200.850 166.342 200.850 151.254C200.850 136.240 208.760 126.425 220.845 126.425C232.271 126.425 239.961 135.288 239.961 151.254C239.961 167.294 232.271 176.083 220.845 176.083ZM304.586 191.757C322.677 191.757 337.033 181.284 339.962 166.123H322.677C320.553 172.714 314.328 177.182 305.026 177.182C292.575 177.182 285.397 168.759 284.958 156.162H340.915V151.108C340.915 127.377 326.120 110.898 303.854 110.898C282.174 110.898 266.867 127.890 266.867 151.401C266.867 174.838 281.369 191.757 304.586 191.757ZM285.104 143.417C286.349 132.358 293.454 125.546 304.147 125.546C314.840 125.546 322.018 132.358 323.190 143.417Z"
+        fill="#0B0B0B"
+      />
+
+      <path
+        d="M369.431 190H388.474L397.996 157.773C400.120 150.595 402.024 143.051 403.928 135.507C405.906 143.051 407.810 150.595 409.861 157.773L419.236 190H438.425L462.375 112.656H442.747L434.763 142.026C432.346 151.181 430.076 160.996 427.878 170.590C425.461 160.996 423.118 151.181 420.627 142.026L412.498 112.656H395.432L387.229 142.026C384.666 151.254 382.322 161.142 379.905 170.737C377.561 161.142 375.364 151.254 372.947 142.026L364.963 112.656H345.554ZM470.897 190H489.354V112.656H470.897ZM480.125 101.157C486.424 101.157 491.185 96.616 491.185 90.610C491.185 84.677 486.424 80.136 480.125 80.136C473.827 80.136 469.066 84.677 469.066 90.610C469.066 96.616 473.827 101.157 480.125 101.157ZM535.083 191.831C554.199 191.831 567.895 182.309 567.895 167.221C567.895 155.869 560.791 149.130 545.483 145.908L531.567 143.051C525.122 141.660 521.313 138.803 521.313 134.189C521.313 128.916 526.293 124.814 534.423 124.814C542.846 124.814 548.486 129.868 548.632 136.752H565.991C565.551 120.859 552.734 110.971 533.984 110.971C515.087 110.971 502.856 120.566 502.856 134.775C502.856 146.494 510.620 154.038 525.415 157.114L538.598 159.824C545.117 161.215 549.145 163.925 549.145 168.613C549.145 174.106 543.725 177.988 534.790 177.988C525.561 177.988 520.141 173.666 519.335 166.123H501.098C502.270 182.749 516.259 191.831 535.083 191.831ZM613.624 191.757C631.714 191.757 646.070 181.284 649 166.123H631.714C629.590 172.714 623.365 177.182 614.063 177.182C601.612 177.182 594.434 168.759 593.995 156.162H649.952V151.108C649.952 127.377 635.157 110.898 612.891 110.898C591.211 110.898 575.904 127.890 575.904 151.401C575.904 174.838 590.406 191.757 613.624 191.757ZM594.141 143.417C595.386 132.358 602.491 125.546 613.184 125.546C623.877 125.546 631.055 132.358 632.227 143.417Z"
+        fill="#0645FF"
+      />
+    </svg>
+
+  </a>
+  <a class="header-link" href="index.html">Back to Home →</a>
+</header>
+
+<main class="page">
+
+  <section class="intro">
+    <div class="eyebrow">Legal · Billing</div>
+    <h1>Refund Policy</h1>
+    <p>
+      This Refund Policy explains how subscription payments,
+      cancellations, setup fees and refund requests are handled
+      when you purchase Pipewise services.
+    </p>
+    <span class="updated">Last updated: November 19, 2026</span>
+  </section>
+
+  <div class="policy-layout">
+
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-links">
+        <a href="#section1">1. Overview</a>
+        <a href="#section2">2. Subscription Payments</a>
+        <a href="#section3">3. Refund Eligibility</a>
+        <a href="#section4">4. Non-Refundable Payments</a>
+        <a href="#section5">5. Setup and Onboarding Fees</a>
+        <a href="#section6">6. Subscription Cancellation</a>
+        <a href="#section7">7. Billing Errors</a>
+        <a href="#section8">8. Duplicate Payments</a>
+        <a href="#section9">9. Failed Payments</a>
+        <a href="#section10">10. Refund Processing</a>
+        <a href="#section11">11. Merchant of Record</a>
+        <a href="#section12">12. Service Issues</a>
+        <a href="#section13">13. How to Request a Refund</a>
+        <a href="#section14">14. Exceptions and Legal Rights</a>
+        <a href="#section15">15. Policy Changes</a>
+        <a href="#section16">16. Contact Us</a>
+      </nav>
+    </aside>
+
+    <article class="policy-content">
+
+      <section class="policy-section" id="section1">
+        <h2>1. Overview</h2>
+        <p>
+          This Refund Policy applies to purchases of Pipewise
+          subscriptions and related paid services.
+        </p>
+        <p>
+          By purchasing a Pipewise subscription or service,
+          you agree to this Refund Policy together with our
+          Terms and Conditions.
+        </p>
+        <p>
+          Refund requests are reviewed individually according
+          to the circumstances of the purchase, the applicable
+          payment-provider rules and applicable law.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section2">
+        <h2>2. Subscription Payments</h2>
+        <p>
+          Pipewise offers paid subscription plans that may be
+          billed monthly or annually, depending on the plan
+          selected during checkout.
+        </p>
+        <p>
+          Subscription prices, billing intervals, included
+          features and any applicable taxes are displayed
+          during the purchase process.
+        </p>
+        <p>
+          Unless otherwise stated at checkout, subscriptions
+          may automatically renew at the end of each billing
+          period until cancelled.
+        </p>
+        <p>
+          Customers are responsible for reviewing the plan,
+          price, billing interval and renewal terms before
+          completing a purchase.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section3">
+        <h2>3. Refund Eligibility</h2>
+        <p>
+          Subscription payments are generally non-refundable
+          once a billing period has started, except where a
+          refund is required by applicable law or approved
+          under this policy.
+        </p>
+        <p>
+          We may review refund requests in circumstances
+          such as:
+        </p>
+        <ul>
+          <li>An incorrect or duplicate charge.</li>
+          <li>A payment processed without the account holder's authorization, subject to verification.</li>
+          <li>A billing error caused by Pipewise or its payment provider.</li>
+          <li>A material service issue that Pipewise is unable to resolve within a reasonable period.</li>
+          <li>Another circumstance where a refund is required by applicable law.</li>
+        </ul>
+        <p>
+          Approval is not automatic. We may request relevant
+          transaction details or other information needed
+          to review the request.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section4">
+        <h2>4. Non-Refundable Payments</h2>
+        <p>
+          Except where required by law or expressly approved
+          by Pipewise, the following payments are generally
+          not refundable:
+        </p>
+        <ul>
+          <li>Subscription fees for a billing period that has already started.</li>
+          <li>Unused time remaining after a customer cancels a subscription.</li>
+          <li>Fees for services that have already been delivered.</li>
+          <li>Completed setup, configuration or onboarding work.</li>
+          <li>Charges resulting from the customer's failure to cancel before a renewal date.</li>
+        </ul>
+        <p>
+          This section does not remove any refund or cancellation
+          rights that cannot legally be excluded.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section5">
+        <h2>5. Setup and Onboarding Fees</h2>
+        <p>
+          Certain Pipewise plans or business arrangements may
+          include one-time setup, configuration, onboarding,
+          training or implementation fees.
+        </p>
+        <p>
+          These fees may cover activities such as workspace
+          configuration, inspection workflow setup, employee
+          onboarding, training and business-specific preparation.
+        </p>
+        <p>
+          Once setup or onboarding work has started, the
+          corresponding fee is generally non-refundable
+          to the extent permitted by applicable law.
+        </p>
+        <p>
+          If a setup service has not started, or if Pipewise
+          is unable to provide an agreed setup service,
+          the customer may contact us for an individual review.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section6">
+        <h2>6. Subscription Cancellation</h2>
+        <p>
+          Customers may cancel their subscription using the
+          available account or billing-management options,
+          or by contacting Pipewise support.
+        </p>
+        <p>
+          Cancellation stops future subscription renewals
+          once it has been successfully processed.
+        </p>
+        <p>
+          Unless otherwise stated in the purchase terms,
+          customers may continue to access the paid service
+          until the end of their current paid billing period.
+        </p>
+        <p>
+          Cancelling a subscription does not automatically
+          generate a refund for a payment already made.
+        </p>
+        <div class="note">
+          <p>
+            Customers should cancel before the next renewal
+            date to avoid the next scheduled subscription charge.
+          </p>
+        </div>
+      </section>
+
+      <section class="policy-section" id="section7">
+        <h2>7. Billing Errors</h2>
+        <p>
+          If you believe that you have been charged an incorrect
+          amount, charged for the wrong plan or billed after
+          a cancellation was successfully completed, contact
+          us as soon as possible.
+        </p>
+        <p>
+          We will review the transaction and, where an error
+          is confirmed, arrange an appropriate correction
+          or refund through the applicable payment provider.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section8">
+        <h2>8. Duplicate Payments</h2>
+        <p>
+          If the same subscription or purchase is charged
+          more than once due to a processing error, contact
+          us with the relevant transaction information.
+        </p>
+        <p>
+          After verification, confirmed duplicate charges
+          will be reviewed for correction or refund.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section9">
+        <h2>9. Failed Payments and Account Access</h2>
+        <p>
+          If a subscription payment fails, access to certain
+          paid features may be restricted or suspended
+          according to the subscription terms.
+        </p>
+        <p>
+          A failed or declined payment does not create
+          an entitlement to a refund for a separate,
+          successfully processed payment.
+        </p>
+        <p>
+          Customers should contact their payment provider
+          or Pipewise support if they believe a payment
+          status is incorrect.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section10">
+        <h2>10. Refund Processing Time</h2>
+        <p>
+          If a refund is approved, it will generally be
+          submitted through the original payment method
+          or the payment provider's supported refund process.
+        </p>
+        <p>
+          The time required for the refund to appear in
+          your account depends on the payment provider,
+          card issuer, bank and payment method.
+        </p>
+        <p>
+          Pipewise cannot guarantee the exact date on
+          which a bank or card issuer will display
+          a processed refund.
+        </p>
+        <p>
+          Customers may contact the payment provider
+          or their bank for further information once
+          the refund has been processed.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section11">
+        <h2>11. Payment Provider and Merchant of Record</h2>
+        <p>
+          Pipewise uses Dodo Payments for payment processing
+          where it is the provider presented during checkout.
+        </p>
+        <p>
+          Depending on the checkout arrangement, Dodo Payments
+          may act as merchant of record and may be responsible
+          for handling certain payment, tax, billing and refund
+          processes.
+        </p>
+        <p>
+          Where Dodo Payments acts as merchant of record,
+          refund requests may be subject to its applicable
+          policies, procedures and review.
+        </p>
+        <p>
+          Customers may be directed to the payment provider
+          for transaction-specific assistance or refund
+          processing where appropriate.
+        </p>
+        <div class="note">
+          <p>
+            The provider's exact role and refund procedure
+            must match the live checkout arrangement and
+            the terms displayed to the customer at purchase.
+          </p>
+        </div>
+      </section>
+
+      <section class="policy-section" id="section12">
+        <h2>12. Service Issues and Support</h2>
+        <p>
+          If you experience a problem using Pipewise,
+          please contact our support team before submitting
+          a refund request where reasonably possible.
+        </p>
+        <p>
+          We may investigate the issue, provide troubleshooting
+          assistance or take reasonable steps to restore
+          the affected functionality.
+        </p>
+        <p>
+          A temporary interruption or technical issue does
+          not automatically qualify a purchase for a refund.
+          Each request will be assessed according to the
+          circumstances and applicable legal requirements.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section13">
+        <h2>13. How to Request a Refund</h2>
+        <p>
+          To request a refund review, contact Pipewise using
+          the support email address below.
+        </p>
+        <p>Please include the following information:</p>
+        <ul>
+          <li>Your account email address.</li>
+          <li>Business or workspace name, if applicable.</li>
+          <li>Payment date and amount.</li>
+          <li>Transaction ID or payment receipt.</li>
+          <li>The reason for your refund request.</li>
+        </ul>
+        <p>
+          Please do not send full payment card numbers,
+          passwords or other sensitive authentication details.
+        </p>
+        <p>
+          We may request additional information where
+          reasonably necessary to verify and assess
+          your request.
+        </p>
+        <p>
+          Email:
+          <a class="email-link" href="mailto:support@pipewise.app">
+            support@pipewise.app
+          </a>
+        </p>
+      </section>
+
+      <section class="policy-section" id="section14">
+        <h2>14. Exceptions and Legal Rights</h2>
+        <p>
+          Nothing in this Refund Policy is intended to
+          exclude, restrict or override any consumer
+          rights or other legal protections that cannot
+          lawfully be excluded or restricted.
+        </p>
+        <p>
+          If applicable law gives you a right to cancel
+          a purchase or receive a refund, those rights
+          continue to apply.
+        </p>
+        <p>
+          Where the payment provider's terms provide
+          additional rights or procedures, those terms
+          may also apply to your transaction.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section15">
+        <h2>15. Changes to This Refund Policy</h2>
+        <p>
+          We may update this Refund Policy from time
+          to time to reflect changes in our services,
+          payment arrangements or legal requirements.
+        </p>
+        <p>
+          Updated versions will be published on this
+          page with a revised "Last updated" date.
+        </p>
+        <p>
+          Changes will not remove rights that have
+          already accrued under applicable law.
+        </p>
+      </section>
+
+      <section class="policy-section" id="section16">
+        <h2>16. Contact Us</h2>
+        <p>
+          If you have questions about subscription
+          cancellation, billing or refund requests,
+          contact us:
+        </p>
+
+        <div class="note">
+          <p><strong>Company:</strong> Pipewise</p>
+          <p>
+            <strong>Support email:</strong>
+            <a class="email-link" href="mailto:support@pipewise.app">
+              support@pipewise.app
+            </a>
+          </p>
+          <p>
+            <strong>Privacy email:</strong>
+            <a class="email-link" href="mailto:privacy@pipewise.app">
+              privacy@pipewise.app
+            </a>
+          </p>
+          <p><strong>Business address:</strong> [Insert registered business address]</p>
+          <p><strong>Legal entity:</strong> [Insert legal entity or operating name]</p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Pipe<span>wise</span></div>
+
+    <nav class="footer-links" aria-label="Legal links">
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="index.html">Home</a>
+    </nav>
+
+    <div class="copyright">
+      © 2026 Pipewise. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

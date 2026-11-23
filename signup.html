@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Pipewise</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #111827;
+      --muted: #64748b;
+      --border: #dbe4f0;
+      --bg: #f4f8ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--blue);
+    }
+
+    .topbar {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .brand {
+      font-size: 32px;
+      font-weight: 850;
+      letter-spacing: -1.7px;
+    }
+
+    .pipe { color: var(--blue); }
+    .wise { color: #111827; }
+
+    .topbar p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .topbar p a {
+      margin-left: 6px;
+      font-weight: 700;
+    }
+
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto 35px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 15px 45px rgba(30, 64, 120, 0.08);
+    }
+
+    .hero {
+      padding: 48px 40px;
+      background: linear-gradient(145deg, #e8f2ff, #dceaff);
+    }
+
+    .hero .brand {
+      display: inline-block;
+      font-size: 48px;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(29px, 3.3vw, 40px);
+      line-height: 1.18;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero-description {
+      max-width: 430px;
+      color: #536b8e;
+      line-height: 1.8;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .features {
+      display: grid;
+      gap: 23px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .feature-icon {
+      width: 49px;
+      height: 49px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: white;
+      border: 1px solid #d9e7ff;
+      border-radius: 13px;
+      color: var(--blue);
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .feature h3 {
+      font-size: 15px;
+      margin: 4px 0 5px;
+    }
+
+    .feature p {
+      color: #5c7190;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .hero-note {
+      margin-top: 36px;
+      padding: 20px;
+      background: rgba(255,255,255,.65);
+      border: 1px solid white;
+      border-radius: 15px;
+      color: #405b81;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .form-panel {
+      padding: 44px clamp(24px, 4vw, 52px);
+      background: white;
+    }
+
+    .form-heading {
+      margin-bottom: 28px;
+    }
+
+    .form-heading h2 {
+      font-size: clamp(27px, 3vw, 36px);
+      letter-spacing: -1px;
+      margin-bottom: 9px;
+    }
+
+    .form-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 49px;
+      padding: 12px 14px;
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      font: inherit;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .field input::placeholder {
+      color: #94a3b8;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #2563eb18;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 68px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 22px 0;
+    }
+
+    .terms input {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      accent-color: var(--blue);
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 51px;
+      border: none;
+      border-radius: 10px;
+      background: var(--blue);
+      color: white;
+      font-size: 15px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success {
+      display: block;
+      background: #ecfdf3;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+
+    .signin-bottom {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .signin-bottom a {
+      margin-left: 5px;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 0 15px 24px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+      .topbar {
+        margin: 15px;
+      }
+
+      .layout {
+        margin: 15px;
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 32px 26px;
+      }
+
+      .hero .brand {
+        font-size: 40px;
+        margin-bottom: 22px;
+      }
+
+      .hero-note {
+        margin-top: 25px;
+      }
+
+      .form-panel {
+        padding: 32px 26px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topbar {
+        padding: 15px;
+      }
+
+      .brand {
+        font-size: 27px;
+      }
+
+      .topbar p {
+        font-size: 12px;
+        text-align: right;
+      }
+
+      .topbar p a {
+        display: inline-block;
+      }
+
+      .hero,
+      .form-panel {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="owner-login.html" class="brand" aria-label="Pipewise">
+      <span class="pipe">pipe</span><span class="wise">wise</span>
+    </a>
+
+    <p>
+      Already have an account?
+      <a href="owner-login.html">Sign in</a>
+    </p>
+  </header>
+
+  <main class="layout">
+
+    <section class="hero">
+      <div class="brand">
+        <span class="pipe">pipe</span><span class="wise">wise</span>
+      </div>
+
+      <h1>Smarter Inspections. Stronger Plumbing Businesses.</h1>
+
+      <p class="hero-description">
+        Manage customers, track jobs, complete inspections and
+        access plumbing knowledge — all in one place.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">01</div>
+          <div>
+            <h3>Customers &amp; Jobs</h3>
+            <p>Keep customer records and plumbing jobs organized.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">02</div>
+          <div>
+            <h3>Inspection Forms</h3>
+            <p>Record findings and manage inspection information.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">03</div>
+          <div>
+            <h3>Knowledge Library</h3>
+            <p>Save useful plumbing guidance and best practices.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">04</div>
+          <div>
+            <h3>Photo Documentation</h3>
+            <p>Keep job photos and inspection records organized.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-note">
+        <strong>One workspace. Better organized jobs.</strong>
+        <br>
+        Bring your plumbing team's daily work together with Pipewise.
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-heading">
+        <h2>Create your account</h2>
+        <p>Enter your details to get started with Pipewise.</p>
+      </div>
+
+      <form id="signupForm">
+
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input
+            id="fullName"
+            name="fullName"
+            type="text"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            maxlength="254"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="companyName">Company Name</label>
+          <input
+            id="companyName"
+            name="companyName"
+            type="text"
+            placeholder="Your plumbing company"
+            autocomplete="organization"
+            maxlength="150"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="businessType">Business Type</label>
+          <select id="businessType" name="businessType" required>
+            <option value="">Select business type</option>
+            <option value="plumbing">Plumbing Contractor</option>
+            <option value="residential">Residential Plumbing</option>
+            <option value="commercial">Commercial Plumbing</option>
+            <option value="service">Plumbing Service Company</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+            <button
+              class="toggle-password"
+              type="button"
+              id="togglePassword"
+            >Show</button>
+          </div>
+        </div>
+
+        <label class="terms">
+          <input id="terms" type="checkbox" required>
+          <span>
+            I agree to the
+            <a href="terms.html">Terms of Service</a>
+            and
+            <a href="privacy.html">Privacy Policy</a>.
+          </span>
+        </label>
+
+        <button type="submit" class="submit-btn" id="signupButton">
+          Create Account
+        </button>
+
+        <div id="signupMessage" class="message" role="status"
+             aria-live="polite"></div>
+      </form>
+
+      <div class="signin-bottom">
+        Already have an account?
+        <a href="login.html">Sign in</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Pipewise. All rights reserved.
+  </footer>
+
+  <script>
+    "use strict";
+
+    // Use the same Supabase project as login.html.
+    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+    let supabaseClient = null;
+
+    if (
+      window.supabase &&
+      SUPABASE_URL.startsWith("https://") &&
+      SUPABASE_KEY !== "YOUR_SUPABASE_PUBLISHABLE_KEY"
+    ) {
+      supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+    }
+
+    const form = document.getElementById("signupForm");
+    const button = document.getElementById("signupButton");
+    const message = document.getElementById("signupMessage");
+    const password = document.getElementById("password");
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    document.getElementById("togglePassword")
+      .addEventListener("click", function () {
+        const show = password.type === "password";
+        password.type = show ? "text" : "password";
+        this.textContent = show ? "Hide" : "Show";
+      });
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      if (!supabaseClient) {
+        showMessage(
+          "Supabase is not configured. Add the same Project URL and publishable key used by login.html.",
+          "error"
+        );
+        return;
+      }
+
+      const fullName =
+        document.getElementById("fullName").value.trim();
+
+      const email =
+        document.getElementById("email").value.trim().toLowerCase();
+
+      const companyName =
+        document.getElementById("companyName").value.trim();
+
+      const businessType =
+        document.getElementById("businessType").value;
+
+      if (password.value.length < 8) {
+        showMessage("Password must contain at least 8 characters.", "error");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Creating account...";
+
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password: password.value,
+          options: {
+            data: {
+              full_name: fullName,
+              company_name: companyName,
+              business_type: businessType
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          showMessage("Account created successfully!", "success");
+
+          setTimeout(function () {
+            window.location.href = "dashboard.html";
+          }, 800);
+        } else {
+          showMessage(
+            "Signup submitted. Check your email for a verification link, then sign in.",
+            "success"
+          );
+          form.reset();
+        }
+
+      } catch (error) {
+        console.error("Signup error:", error);
+        showMessage(
+          error.message || "Unable to create account. Please try again.",
+          "error"
+        );
+      } finally {
+        button.disabled = false;
+        button.textContent = "Create Account";
+      }
+    });
+  </script>
+
+</body>
+</html>

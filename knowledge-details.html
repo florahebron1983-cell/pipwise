@@ -1,1015 +1,876 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Knowledge Details | Pipewise</title>
-
-    <!-- Supabase -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="pipewise.js/app.js"></script>
-
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-light: #eff6ff;
-            --background: #f5f8ff;
-            --surface: #ffffff;
-            --text: #172033;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --green: #059669;
-            --shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font-family: Inter, -apple-system, BlinkMacSystemFont,
-                "Segoe UI", Arial, sans-serif;
-            line-height: 1.6;
-        }
-
-        button, a {
-            font: inherit;
-        }
-
-        button {
-            cursor: pointer;
-        }
-
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            padding: 17px 6%;
-            background: rgba(255,255,255,.96);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .brand {
-            font-size: 25px;
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        .brand .pipe {
-            color: var(--primary);
-        }
-
-        .brand .wise {
-            color: #111827;
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 16px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 700;
-            transition: .2s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-1px);
-        }
-
-        .btn-primary {
-            color: #fff;
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-        }
-
-        .btn-secondary {
-            color: #334155;
-            background: #fff;
-        }
-
-        .page {
-            width: min(1050px, 92%);
-            margin: 35px auto 70px;
-        }
-
-        .breadcrumb {
-            margin-bottom: 22px;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .hero {
-            position: relative;
-            overflow: hidden;
-            padding: 30px;
-            border: 1px solid #dbeafe;
-            border-radius: 22px;
-            background: linear-gradient(125deg, #ffffff 15%, #eff6ff 100%);
-            box-shadow: var(--shadow);
-        }
-
-        .hero::after {
-            content: "";
-            position: absolute;
-            right: -50px;
-            top: -90px;
-            width: 230px;
-            height: 230px;
-            border-radius: 50%;
-            background: rgba(37,99,235,.07);
-            pointer-events: none;
-        }
-
-        .hero-top {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 20px;
-        }
-
-        .category-badge {
-            display: inline-flex;
-            padding: 7px 12px;
-            border-radius: 999px;
-            background: #dbeafe;
-            color: #1d4ed8;
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        .date {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        h1 {
-            position: relative;
-            z-index: 1;
-            margin: 18px 0 8px;
-            font-size: clamp(27px, 4vw, 39px);
-            line-height: 1.2;
-            letter-spacing: -1px;
-            overflow-wrap: anywhere;
-        }
-
-        .hero-description {
-            position: relative;
-            z-index: 1;
-            max-width: 700px;
-            margin: 0;
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .content-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 22px;
-        }
-
-        .info-card {
-            min-width: 0;
-            padding: 24px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: var(--shadow);
-        }
-
-        .info-card.full-width {
-            grid-column: 1 / -1;
-        }
-
-        .section-heading {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 0 0 15px;
-            font-size: 18px;
-            font-weight: 800;
-        }
-
-        .section-icon {
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: var(--primary-light);
-            font-size: 20px;
-        }
-
-        .problem-card {
-            border-top: 4px solid #f59e0b;
-        }
-
-        .solution-card {
-            border-top: 4px solid #10b981;
-        }
-
-        .notes-card {
-            border-top: 4px solid #8b5cf6;
-        }
-
-        .section-content {
-            margin: 0;
-            color: #475569;
-            font-size: 15px;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-        }
-
-        .media-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        .media-count {
-            padding: 6px 10px;
-            border-radius: 8px;
-            background: #eff6ff;
-            color: #1d4ed8;
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        .media-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 15px;
-        }
-
-        .media-item {
-            min-width: 0;
-            overflow: hidden;
-            padding: 0;
-            text-align: left;
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            transition: .2s ease;
-        }
-
-        .media-item:hover {
-            border-color: #93c5fd;
-            box-shadow: 0 8px 22px rgba(37,99,235,.12);
-            transform: translateY(-2px);
-        }
-
-        .media-item img,
-        .media-item video {
-            display: block;
-            width: 100%;
-            height: 155px;
-            object-fit: cover;
-            background: #e2e8f0;
-        }
-
-        .media-name {
-            display: block;
-            padding: 10px 12px;
-            color: #334155;
-            font-size: 12px;
-            overflow-wrap: anywhere;
-        }
-
-        .empty-media {
-            padding: 35px 20px;
-            text-align: center;
-            color: var(--muted);
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: 13px;
-        }
-
-        .empty-icon {
-            margin-bottom: 10px;
-            font-size: 35px;
-        }
-
-        .page-status {
-            padding: 50px 20px;
-            text-align: center;
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: var(--shadow);
-        }
-
-        .page-status h2 {
-            margin: 0 0 8px;
-        }
-
-        .page-status p {
-            color: var(--muted);
-            overflow-wrap: anywhere;
-        }
-
-        .spinner {
-            width: 38px;
-            height: 38px;
-            margin: 0 auto 18px;
-            border: 4px solid #dbeafe;
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin .8s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Full-screen photo/video viewer */
-
-        .viewer {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 65px 75px;
-            background: rgba(8,15,30,.97);
-        }
-
-        .viewer.open {
-            display: flex;
-        }
-
-        .viewer-inner {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-            min-width: 0;
-            min-height: 0;
-        }
-
-        .viewer-stage {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            flex: 1;
-            min-height: 0;
-        }
-
-        .viewer-stage img,
-        .viewer-stage video {
-            display: block;
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            border-radius: 8px;
-        }
-
-        .viewer-stage video {
-            width: min(100%, 1000px);
-        }
-
-        .viewer-counter,
-        .viewer-filename {
-            padding: 10px;
-            color: #fff;
-            text-align: center;
-            overflow-wrap: anywhere;
-        }
-
-        .viewer-filename {
-            color: #cbd5e1;
-            font-size: 13px;
-        }
-
-        .viewer-close,
-        .viewer-nav {
-            position: absolute;
-            display: grid;
-            place-items: center;
-            color: #fff;
-            background: #ffffff17;
-            border: 1px solid #ffffff45;
-            cursor: pointer;
-        }
-
-        .viewer-close {
-            top: 18px;
-            right: 22px;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            font-size: 29px;
-        }
-
-        .viewer-nav {
-            top: 50%;
-            width: 48px;
-            height: 58px;
-            border-radius: 12px;
-            font-size: 32px;
-            transform: translateY(-50%);
-        }
-
-        .viewer-prev {
-            left: 16px;
-        }
-
-        .viewer-next {
-            right: 16px;
-        }
-
-        .viewer-nav:disabled {
-            opacity: .3;
-            cursor: not-allowed;
-        }
-
-        .viewer-close:hover,
-        .viewer-nav:not(:disabled):hover {
-            background: var(--primary);
-        }
-
-        [hidden] {
-            display: none !important;
-        }
-
-        @media (max-width: 700px) {
-            .navbar {
-                padding: 14px 4%;
-            }
-
-            .brand {
-                font-size: 22px;
-            }
-
-            .nav-actions {
-                gap: 6px;
-            }
-
-            .btn {
-                padding: 9px 11px;
-                font-size: 12px;
-            }
-
-            .page {
-                width: 92%;
-                margin-top: 22px;
-            }
-
-            .hero {
-                padding: 22px;
-            }
-
-            .hero-top {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .content-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .info-card.full-width {
-                grid-column: auto;
-            }
-
-            .info-card {
-                padding: 19px;
-            }
-
-            .media-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .media-item img,
-            .media-item video {
-                height: 135px;
-            }
-
-            .viewer {
-                padding: 65px 45px;
-            }
-
-            .viewer-prev {
-                left: 5px;
-            }
-
-            .viewer-next {
-                right: 5px;
-            }
-
-            .viewer-nav {
-                width: 35px;
-                height: 48px;
-            }
-        }
-
-        @media (max-width: 380px) {
-            .nav-actions .btn {
-                padding: 8px;
-            }
-
-            .media-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Knowledge Details | Pipewise</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#0645ff;
+  --blue-light:#eef3ff;
+  --black:#0b0b0b;
+  --ink:#101828;
+  --muted:#667085;
+  --bg:#f6f8fc;
+  --line:#e9edf3;
+  --green:#079669;
+  --red:#dc3545;
+  --shadow:0 8px 30px rgba(16,24,40,.045);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+
+body{
+  min-height:100vh;
+  font-family:"DM Sans",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:258px;
+  height:100vh;
+  height:100dvh;
+  background:#fff;
+  border-right:1px solid var(--line);
+  padding:24px 17px;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  z-index:100;
+  transition:transform .25s ease;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  padding:3px 9px 29px;
+}
+
+.brand-logo{
+  width:174px;
+  height:auto;
+  display:block;
+}
+
+.nav-label{
+  color:#98a2b3;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  padding:12px;
+}
+
+.nav-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 13px;
+  border-radius:9px;
+  color:#667085;
+  font-size:13px;
+  font-weight:650;
+  margin-bottom:4px;
+}
+
+.nav-link:hover{
+  background:#f5f7fb;
+  color:var(--blue);
+}
+
+.nav-link.active{
+  background:var(--blue-light);
+  color:var(--blue);
+}
+
+.nav-icon{
+  width:20px;
+  text-align:center;
+  font-size:17px;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+  padding:18px 12px 5px;
+  color:#98a2b3;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.app-shell{
+  margin-left:258px;
+  min-height:100vh;
+}
+
+.topbar{
+  height:76px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 34px;
+}
+
+.topbar-left,.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.breadcrumb{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.breadcrumb strong{color:var(--ink)}
+
+.avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--blue-light);
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:13px;
+}
+
+.menu-btn{
+  display:none;
+  border:0;
+  background:transparent;
+  font-size:23px;
+  color:var(--ink);
+}
+
+main{
+  width:min(1150px,100%);
+  margin:auto;
+  padding:35px 34px 70px;
+}
+
+.back-link{
+  display:inline-flex;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:750;
+  margin-bottom:23px;
+}
+
+.eyebrow{
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+
+h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(27px,4vw,37px);
+  letter-spacing:-1.4px;
+}
+
+.subtitle{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:9px;
+}
+
+.detail-header{margin-bottom:23px}
+
+.detail-panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+.detail-accent{
+  height:4px;
+  background:var(--blue);
+}
+
+.detail-content{padding:27px}
+
+.detail-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.category{
+  padding:6px 10px;
+  border-radius:30px;
+  background:var(--blue-light);
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+}
+
+.date{
+  font-size:11px;
+  color:#98a2b3;
+}
+
+.detail-title{
+  font-family:Manrope,sans-serif;
+  font-size:23px;
+  line-height:1.4;
+  margin-bottom:22px;
+  overflow-wrap:anywhere;
+}
+
+.section-block{
+  padding:19px 0;
+  border-top:1px solid #eef0f4;
+}
+
+.section-label{
+  color:#344054;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  margin-bottom:10px;
+}
+
+.section-text{
+  font-size:13px;
+  color:#667085;
+  line-height:1.85;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.takeaway{
+  margin-top:12px;
+  padding:18px;
+  border:1px solid #dfe8ff;
+  border-radius:11px;
+  background:#f7f9ff;
+}
+
+.takeaway .section-label{color:var(--blue)}
+
+.media-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+
+.media-item{
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  background:#fafbfd;
+}
+
+.media-item img,.media-item video{
+  display:block;
+  width:100%;
+  height:220px;
+  object-fit:contain;
+  background:#101828;
+}
+
+.media-caption{
+  padding:10px;
+  font-size:10px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.no-media{
+  grid-column:1/-1;
+  padding:25px;
+  text-align:center;
+  border:1px dashed #d8e0e9;
+  border-radius:10px;
+  color:#98a2b3;
+  font-size:12px;
+}
+
+.completion-panel{
+  margin-top:22px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.completion-title{
+  font-size:13px;
+  font-weight:800;
+}
+
+.completion-description{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.complete-btn{
+  border:0;
+  border-radius:9px;
+  background:var(--blue);
+  color:#fff;
+  padding:12px 17px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.complete-btn:hover{background:#0037d6}
+.complete-btn:disabled{opacity:.6;cursor:wait}
+
+.completed-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:10px 13px;
+  border-radius:9px;
+  color:#07875e;
+  background:#e9f8f1;
+  font-size:11px;
+  font-weight:800;
+}
+
+.loading,.error{
+  padding:45px 20px;
+  text-align:center;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:13px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.error{color:var(--red)}
+
+.spinner{
+  width:19px;
+  height:19px;
+  border:2px solid #dbe5f4;
+  border-top-color:var(--blue);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  margin:0 auto 12px;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+#pipewiseToast{
+  position:fixed;
+  top:20px;
+  right:20px;
+  z-index:2000;
+  padding:13px 17px;
+  border-radius:9px;
+  color:#fff;
+  font-size:12px;
+  box-shadow:var(--shadow);
+  max-width:calc(100% - 40px);
+}
+
+.app-overlay{display:none}
+
+@media(max-width:760px){
+  .sidebar{transform:translateX(-100%)}
+  body.menu-open .sidebar{transform:translateX(0)}
+
+  .app-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.35);
+    z-index:90;
+  }
+
+  body.menu-open .app-overlay{display:block}
+  .app-shell{margin-left:0}
+  .topbar{height:65px;padding:0 17px}
+  .menu-btn{display:block}
+  main{padding:25px 16px 50px}
+  .detail-content{padding:18px}
+  .media-grid{grid-template-columns:1fr}
+  .media-item img,.media-item video{height:210px}
+  .completion-panel{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .complete-btn{width:100%}
+}
+</style>
 </head>
 
 <body>
 
-<header class="navbar">
-    <a href="index.html" class="brand" style="text-decoration:none">
-        <span class="pipe">pipe</span><span class="wise">wise</span>
-    </a>
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="Pipewise home">
+    <svg class="brand-logo"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="20 70 663 162"
+      role="img"
+      aria-label="Pipewise">
 
-    <div class="nav-actions">
-        <a href="knowledge.html" class="btn btn-secondary">
-            ← Knowledge
-        </a>
+      <path d="M49.2 190 V90.1 H101.1 A23.5 23.5 0 0 1 101.1 137.1 H86.1"
+        fill="none" stroke="#0B0B0B" stroke-width="18.5"/>
 
-        <button id="detailsEditButton" class="btn btn-primary" type="button" disabled>
-            ✎ Edit
-        </button>
+      <path d="M76 151.5 C76 151.5 68.8 161.3 68.8 169.2 A7.2 7.2 0 0 0 83.2 169.2 C83.2 161.3 76 151.5 76 151.5 Z"
+        fill="#0645FF"/>
+
+      <path d="M149.555 190H168.012V112.656H149.555ZM158.784 101.157C165.083 101.157 169.843 96.616 169.843 90.610C169.843 84.677 165.083 80.136 158.784 80.136C152.485 80.136 147.724 84.677 147.724 90.610C147.724 96.616 152.485 101.157 158.784 101.157ZM183.418 220.615H201.875V178.354H202.095C206.929 187.143 215.059 191.538 225.166 191.538C245.381 191.538 258.638 175.351 258.638 151.254C258.638 127.451 245.162 111.118 225.240 111.118C215.206 111.118 206.636 115.219 201.802 123.422H201.583V112.656H183.418ZM220.845 176.083C208.760 176.083 200.850 166.342 200.850 151.254C200.850 136.240 208.760 126.425 220.845 126.425C232.271 126.425 239.961 135.288 239.961 151.254C239.961 167.294 232.271 176.083 220.845 176.083ZM304.586 191.757C322.677 191.757 337.033 181.284 339.962 166.123H322.677C320.553 172.714 314.328 177.182 305.026 177.182C292.575 177.182 285.397 168.759 284.958 156.162H340.915V151.108C340.915 127.377 326.120 110.898 303.854 110.898C282.174 110.898 266.867 127.890 266.867 151.401C266.867 174.838 281.369 191.757 304.586 191.757ZM285.104 143.417C286.349 132.358 293.454 125.546 304.147 125.546C314.840 125.546 322.018 132.358 323.190 143.417Z"
+        fill="#0B0B0B"/>
+
+      <path d="M369.431 190H388.474L397.996 157.773C400.120 150.595 402.024 143.051 403.928 135.507C405.906 143.051 407.810 150.595 409.861 157.773L419.236 190H438.425L462.375 112.656H442.747L434.763 142.026C432.346 151.181 430.076 160.996 427.878 170.590C425.461 160.996 423.118 151.181 420.627 142.026L412.498 112.656H395.432L387.229 142.026C384.666 151.254 382.322 161.142 379.905 170.737C377.561 161.142 375.364 151.254 372.947 142.026L364.963 112.656H345.554ZM470.897 190H489.354V112.656H470.897ZM480.125 101.157C486.424 101.157 491.185 96.616 491.185 90.610C491.185 84.677 486.424 80.136 480.125 80.136C473.827 80.136 469.066 84.677 469.066 90.610C469.066 96.616 473.827 101.157 480.125 101.157ZM535.083 191.831C554.199 191.831 567.895 182.309 567.895 167.221C567.895 155.869 560.791 149.130 545.483 145.908L531.567 143.051C525.122 141.660 521.313 138.803 521.313 134.189C521.313 128.916 526.293 124.814 534.423 124.814C542.846 124.814 548.486 129.868 548.632 136.752H565.991C565.551 120.859 552.734 110.971 533.984 110.971C515.087 110.971 502.856 120.566 502.856 134.775C502.856 146.494 510.620 154.038 525.415 157.114L538.598 159.824C545.117 161.215 549.145 163.925 549.145 168.613C549.145 174.106 543.725 177.988 534.790 177.988C525.561 177.988 520.141 173.666 519.335 166.123H501.098C502.270 182.749 516.259 191.831 535.083 191.831ZM613.624 191.757C631.714 191.757 646.070 181.284 649 166.123H631.714C629.590 172.714 623.365 177.182 614.063 177.182C601.612 177.182 594.434 168.759 593.995 156.162H649.952V151.108C649.952 127.377 635.157 110.898 612.891 110.898C591.211 110.898 575.904 127.890 575.904 151.401C575.904 174.838 590.406 191.757 613.624 191.757ZM594.141 143.417C595.386 132.358 602.491 125.546 613.184 125.546C623.877 125.546 631.055 132.358 632.227 143.417Z"
+        fill="#0645FF"/>
+    </svg>
+  </a>
+
+  <div class="nav-label">Workspace</div>
+  <a class="nav-link" href="dashboard.html"><span class="nav-icon">▦</span>Overview</a>
+  <a class="nav-link" href="customer.html"><span class="nav-icon">♙</span>Customers</a>
+  <a class="nav-link" href="inspection.html"><span class="nav-icon">＋</span>New inspection</a>
+  <a class="nav-link" href="inspection-history.html"><span class="nav-icon">◷</span>Inspection history</a>
+  <a class="nav-link active" href="knowledge.html"><span class="nav-icon">▤</span>Knowledge library</a>
+  <a class="nav-link" href="team.html"><span class="nav-icon">♧</span>Team</a>
+  <a class="nav-link" href="team-progress.html"><span class="nav-icon">↗</span>Team progress</a>
+
+  <div class="nav-label" style="margin-top:18px">Account</div>
+  <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+
+  <div class="sidebar-bottom">
+    Pipewise<br>
+    Inspection workspace
+  </div>
+</aside>
+
+<div class="app-overlay" id="appOverlay"></div>
+
+<div class="app-shell">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="appMenuBtn" type="button"
+        aria-label="Open menu" aria-expanded="false">☰</button>
+
+      <div class="breadcrumb">
+        Workspace / <a href="knowledge.html">Knowledge library</a> / <strong>Details</strong>
+      </div>
     </div>
-</header>
 
-<main class="page">
-
-    <div class="breadcrumb">
-        <a href="knowledge.html">Knowledge Library</a>
-        <span> / </span>
-        <span>Knowledge Details</span>
+    <div class="topbar-right">
+      <div class="avatar">P</div>
     </div>
+  </header>
 
-    <!-- Loading -->
-    <section id="detailsLoading" class="page-status">
-        <div class="spinner"></div>
-        <h2>Loading knowledge...</h2>
-        <p>Getting your knowledge card and attachments.</p>
+  <main>
+
+    <a class="back-link" href="knowledge.html">← Back to Knowledge Library</a>
+
+    <section class="detail-header">
+      <div class="eyebrow">Team Knowledge</div>
+      <h1>Knowledge details.</h1>
+      <p class="subtitle">
+        Review the full experience, photos, videos and important learning points.
+      </p>
     </section>
 
-    <!-- Error -->
-    <section id="detailsError" class="page-status" hidden>
-        <h2>Unable to load this card</h2>
-        <p id="detailsErrorMessage">Please try again.</p>
-        <a href="knowledge.html" class="btn btn-primary">
-            Back to Knowledge Library
-        </a>
+    <div id="detailsLoading" class="loading">
+      <div class="spinner"></div>
+      Loading knowledge details...
+    </div>
+
+    <div id="detailsError" class="error" hidden></div>
+
+    <article id="detailsContent" class="detail-panel" hidden>
+      <div class="detail-accent"></div>
+
+      <div class="detail-content">
+
+        <div class="detail-top">
+          <span class="category" id="detailCategory">Category</span>
+          <span class="date" id="detailDate"></span>
+        </div>
+
+        <h2 class="detail-title" id="detailTitle"></h2>
+
+        <section class="section-block">
+          <div class="section-label">What was noticed</div>
+          <p class="section-text" id="detailNoticed"></p>
+        </section>
+
+        <section class="section-block">
+          <div class="section-label">How it was solved</div>
+          <p class="section-text" id="detailSolved"></p>
+        </section>
+
+        <section class="takeaway">
+          <div class="section-label">Important things to remember</div>
+          <p class="section-text" id="detailImportant"></p>
+        </section>
+
+        <section class="section-block">
+          <div class="section-label">Photos and videos</div>
+          <div id="detailMedia" class="media-grid"></div>
+        </section>
+
+      </div>
+    </article>
+
+    <section id="completionPanel" class="completion-panel" hidden>
+      <div>
+        <div class="completion-title">Your learning progress</div>
+        <div class="completion-description" id="completionDescription">
+          Review this knowledge and mark it complete when finished.
+        </div>
+      </div>
+
+      <button class="complete-btn" id="detailCompleteBtn" type="button">
+        ✓ Mark as Complete
+      </button>
+
+      <span id="completedBadge" class="completed-badge" hidden>
+        ✓ Completed
+      </span>
     </section>
 
-    <!-- Knowledge content -->
-    <div id="detailsContent" hidden>
-
-        <section class="hero">
-            <div class="hero-top">
-                <span id="detailsCategory" class="category-badge">
-                    Other
-                </span>
-
-                <span id="detailsDate" class="date">
-                    Date unavailable
-                </span>
-            </div>
-
-            <h1 id="detailsTitle">Knowledge Details</h1>
-
-            <p class="hero-description">
-                Plumbing knowledge, practical solutions, and important
-                field notes in one place.
-            </p>
-        </section>
-
-        <section class="content-grid">
-
-            <article class="info-card problem-card">
-                <h2 class="section-heading">
-                    <span class="section-icon">🔎</span>
-                    Problem / What Was Noticed
-                </h2>
-
-                <p id="detailsProblem" class="section-content"></p>
-            </article>
-
-            <article class="info-card solution-card">
-                <h2 class="section-heading">
-                    <span class="section-icon">✓</span>
-                    How It Was Solved
-                </h2>
-
-                <p id="detailsSolution" class="section-content"></p>
-            </article>
-
-            <article class="info-card notes-card full-width">
-                <h2 class="section-heading">
-                    <span class="section-icon">💡</span>
-                    Important Things to Remember
-                </h2>
-
-                <p id="detailsNotes" class="section-content"></p>
-            </article>
-
-            <article class="info-card full-width">
-                <div class="media-header">
-                    <h2 class="section-heading" style="margin:0">
-                        <span class="section-icon">📸</span>
-                        Photos &amp; Videos
-                    </h2>
-
-                    <span id="mediaCount" class="media-count">
-                        0 files
-                    </span>
-                </div>
-
-                <div id="detailsMediaGrid" class="media-grid"></div>
-
-                <div id="detailsMediaEmpty" class="empty-media" hidden>
-                    <div class="empty-icon">🖼️</div>
-                    <strong>No photos or videos yet</strong>
-                    <p>This knowledge card does not have viewable media.</p>
-                </div>
-            </article>
-
-        </section>
-
-    </div>
-</main>
-
-<!-- Photo/video viewer -->
-<div id="mediaViewer" class="viewer" aria-hidden="true">
-    <button id="viewerClose" class="viewer-close"
-            type="button" aria-label="Close viewer">×</button>
-
-    <button id="viewerPrev" class="viewer-nav viewer-prev"
-            type="button" aria-label="Previous media">‹</button>
-
-    <div class="viewer-inner">
-        <div id="viewerCounter" class="viewer-counter"></div>
-        <div id="viewerStage" class="viewer-stage"></div>
-        <div id="viewerFileName" class="viewer-filename"></div>
-    </div>
-
-    <button id="viewerNext" class="viewer-nav viewer-next"
-            type="button" aria-label="Next media">›</button>
+  </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="pipewise.js/app.js"></script>
+
 <script>
-document.addEventListener("DOMContentLoaded", async function () {
+"use strict";
 
-    const loading = document.getElementById("detailsLoading");
-    const errorBox = document.getElementById("detailsError");
-    const errorMessage = document.getElementById("detailsErrorMessage");
-    const content = document.getElementById("detailsContent");
-    const editButton = document.getElementById("detailsEditButton");
+(() => {
+  const menu = document.getElementById("appMenuBtn");
+  const overlay = document.getElementById("appOverlay");
 
-    const mediaGrid = document.getElementById("detailsMediaGrid");
-    const mediaEmpty = document.getElementById("detailsMediaEmpty");
-    const mediaCount = document.getElementById("mediaCount");
+  menu?.addEventListener("click", () => {
+    const isOpen = document.body.classList.toggle("menu-open");
+    menu.setAttribute("aria-expanded", String(isOpen));
+  });
 
-    const viewer = document.getElementById("mediaViewer");
-    const viewerStage = document.getElementById("viewerStage");
-    const viewerCounter = document.getElementById("viewerCounter");
-    const viewerFileName = document.getElementById("viewerFileName");
+  overlay?.addEventListener("click", () => {
+    document.body.classList.remove("menu-open");
+    menu?.setAttribute("aria-expanded", "false");
+  });
+})();
 
-    let galleryFiles = [];
-    let activeMediaIndex = 0;
+function showToast(message, type = "success") {
+  let toast = document.getElementById("pipewiseToast");
 
-    function showError(message) {
-        loading.hidden = true;
-        content.hidden = true;
-        errorBox.hidden = false;
-        errorMessage.textContent = message;
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "pipewiseToast";
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.style.background = type === "error" ? "#dc3545" : "#07875e";
+
+  clearTimeout(window.pipewiseToastTimer);
+  window.pipewiseToastTimer = setTimeout(() => toast.remove(), 3500);
+}
+
+function formatKnowledgeDate(value) {
+  if (!value) return "Recently added";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Recently added";
+  }
+
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  });
+}
+
+function showDetailError(message) {
+  const errorBox = document.getElementById("detailsError");
+  errorBox.textContent = message;
+  errorBox.hidden = false;
+}
+
+async function renderKnowledgeMedia(media) {
+  const mediaBox = document.getElementById("detailMedia");
+  mediaBox.replaceChildren();
+
+  if (!Array.isArray(media) || media.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "no-media";
+    empty.textContent = "No photos or videos attached to this knowledge card.";
+    mediaBox.appendChild(empty);
+    return;
+  }
+
+  if (typeof window.getKnowledgeMediaUrl !== "function") {
+    throw new Error("Knowledge media service is unavailable in app.js.");
+  }
+
+  for (const file of media) {
+    if (!file.storage_path) continue;
+
+    const url = await window.getKnowledgeMediaUrl(file.storage_path);
+    if (!url) continue;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "media-item";
+
+    const isVideo =
+      file.media_type === "video" ||
+      /\.(mp4|webm|mov)$/i.test(file.file_name || "");
+
+    const preview = document.createElement(isVideo ? "video" : "img");
+
+    preview.src = url;
+
+    if (isVideo) {
+      preview.controls = true;
+      preview.preload = "metadata";
+      preview.playsInline = true;
+    } else {
+      preview.alt = file.file_name || "Knowledge photo";
+      preview.loading = "lazy";
     }
 
-    function setText(id, value, fallback) {
-        const element = document.getElementById(id);
+    const caption = document.createElement("div");
+    caption.className = "media-caption";
+    caption.textContent = file.file_name || "Knowledge attachment";
 
-        if (element) {
-            const text = value == null ? "" : String(value);
-            element.textContent = text.trim() || fallback;
-        }
+    wrapper.append(preview, caption);
+    mediaBox.appendChild(wrapper);
+  }
+
+  if (!mediaBox.children.length) {
+    const empty = document.createElement("div");
+    empty.className = "no-media";
+    empty.textContent = "No viewable photos or videos found.";
+    mediaBox.appendChild(empty);
+  }
+}
+
+async function saveKnowledgeCompletion(client, user, membership, cardId) {
+  const button = document.getElementById("detailCompleteBtn");
+  const badge = document.getElementById("completedBadge");
+  const description = document.getElementById("completionDescription");
+
+  if (button.disabled) return;
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const now = new Date().toISOString();
+
+    const { error } = await client
+      .from("knowledge_progress")
+      .upsert({
+        company_id: membership.company_id,
+        user_id: user.id,
+        card_id: cardId,
+        status: "completed",
+        completed_at: now,
+        updated_at: now
+      }, {
+        onConflict: "user_id,card_id"
+      });
+
+    if (error) throw error;
+
+    button.hidden = true;
+    badge.hidden = false;
+
+    description.textContent =
+      "You have completed this knowledge lesson.";
+
+    showToast("Knowledge marked as completed.");
+
+  } catch (error) {
+    console.error("Knowledge completion error:", error);
+
+    button.disabled = false;
+    button.textContent = "✓ Mark as Complete";
+
+    showToast(
+      "Could not save your progress. Please try again.",
+      "error"
+    );
+  }
+}
+
+async function loadKnowledgeDetails() {
+  const loading = document.getElementById("detailsLoading");
+  const content = document.getElementById("detailsContent");
+  const completionPanel = document.getElementById("completionPanel");
+
+  try {
+    if (typeof window.getCurrentUser !== "function") {
+      throw new Error("User service is unavailable. Check app.js.");
     }
 
-    function formatDate(value) {
-        if (!value) return "Date unavailable";
+    const user = await window.getCurrentUser();
 
-        const date = new Date(value);
+    if (!user) {
+      const loginPage =
+        typeof window.getLoginPageForCurrentPage === "function"
+          ? window.getLoginPageForCurrentPage()
+          : "owner-login.html";
 
-        if (Number.isNaN(date.getTime())) {
-            return "Date unavailable";
-        }
-
-        return date.toLocaleDateString("en-US", {
-            month: "long",
-            day: "numeric",
-            year: "numeric"
-        });
+      window.location.replace(loginPage);
+      return;
     }
 
-    function closeViewer() {
-        viewerStage.replaceChildren();
-        viewer.classList.remove("open");
-        viewer.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
+    const cardId = new URLSearchParams(window.location.search).get("id");
+
+    if (!cardId) {
+      throw new Error("Knowledge card ID is missing from the URL.");
     }
 
-    function renderViewerMedia() {
-        const file = galleryFiles[activeMediaIndex];
-
-        if (!file) return;
-
-        viewerStage.replaceChildren();
-
-        let element;
-
-        if (file.type === "video") {
-            element = document.createElement("video");
-            element.controls = true;
-            element.autoplay = true;
-            element.playsInline = true;
-        } else {
-            element = document.createElement("img");
-            element.alt = file.name;
-        }
-
-        element.src = file.url;
-        viewerStage.appendChild(element);
-
-        viewerCounter.textContent =
-            (activeMediaIndex + 1) + " of " + galleryFiles.length;
-
-        viewerFileName.textContent = file.name;
-
-        document.getElementById("viewerPrev").disabled =
-            galleryFiles.length <= 1;
-
-        document.getElementById("viewerNext").disabled =
-            galleryFiles.length <= 1;
+    if (typeof window.getKnowledge !== "function") {
+      throw new Error("Knowledge service is unavailable. Check app.js.");
     }
 
-    function openViewer(index) {
-        if (!galleryFiles.length) return;
+    const result = await window.getKnowledge();
+    const items = Array.isArray(result) ? result : [];
 
-        activeMediaIndex = index;
+    const item = items.find(
+      entry => String(entry.id) === String(cardId)
+    );
 
-        renderViewerMedia();
-
-        viewer.classList.add("open");
-        viewer.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
+    if (!item) {
+      throw new Error("This knowledge card could not be found.");
     }
 
-    function moveViewer(step) {
-        if (!galleryFiles.length) return;
+    document.getElementById("detailCategory").textContent =
+      item.category || "Other";
 
-        activeMediaIndex =
-            (activeMediaIndex + step + galleryFiles.length)
-            % galleryFiles.length;
+    document.getElementById("detailDate").textContent =
+      formatKnowledgeDate(item.created_at);
 
-        renderViewerMedia();
+    document.getElementById("detailTitle").textContent =
+      item.title || "Untitled Knowledge";
+
+    document.getElementById("detailNoticed").textContent =
+      item.what_noticed || "No description added.";
+
+    document.getElementById("detailSolved").textContent =
+      item.how_solved || "No solution added.";
+
+    document.getElementById("detailImportant").textContent =
+      item.important_things || "No additional notes.";
+
+    await renderKnowledgeMedia(item.media || []);
+
+    const client = window.pipewiseDB;
+
+    if (!client) {
+      throw new Error("Database connection is not ready.");
     }
 
-    document.getElementById("viewerClose")
-        .addEventListener("click", closeViewer);
+    const {
+      data: membership,
+      error: membershipError
+    } = await client
+      .from("company_members")
+      .select("company_id,role")
+      .eq("user_id", user.id)
+      .limit(1)
+      .maybeSingle();
 
-    document.getElementById("viewerPrev")
-        .addEventListener("click", function () {
-            moveViewer(-1);
-        });
+    if (membershipError) throw membershipError;
 
-    document.getElementById("viewerNext")
-        .addEventListener("click", function () {
-            moveViewer(1);
-        });
+    const role = String(membership?.role || "").toLowerCase();
 
-    viewer.addEventListener("click", function (event) {
-        if (event.target === viewer) closeViewer();
-    });
+    const canComplete = [
+      "technician",
+      "apprentice"
+    ].includes(role);
 
-    document.addEventListener("keydown", function (event) {
-        if (!viewer.classList.contains("open")) return;
+    if (membership?.company_id && canComplete) {
+      const {
+        data: progress,
+        error: progressError
+      } = await client
+        .from("knowledge_progress")
+        .select("status,completed_at")
+        .eq("company_id", membership.company_id)
+        .eq("user_id", user.id)
+        .eq("card_id", cardId)
+        .maybeSingle();
 
-        if (event.key === "Escape") closeViewer();
-        if (event.key === "ArrowLeft") moveViewer(-1);
-        if (event.key === "ArrowRight") moveViewer(1);
-    });
+      if (progressError) throw progressError;
 
-    async function renderMedia(media) {
-        mediaGrid.replaceChildren();
-        galleryFiles = [];
+      completionPanel.hidden = false;
 
-        const files = Array.isArray(media) ? media : [];
+      const completed = progress?.status === "completed";
 
-        mediaCount.textContent =
-            files.length + (files.length === 1 ? " file" : " files");
+      document.getElementById("detailCompleteBtn").hidden = completed;
+      document.getElementById("completedBadge").hidden = !completed;
 
-        if (files.length === 0) {
-            mediaEmpty.hidden = false;
-            return;
-        }
+      document.getElementById("completionDescription").textContent =
+        completed
+          ? "You have completed this knowledge lesson."
+          : "Review this knowledge and mark it complete when finished.";
 
-        mediaEmpty.hidden = true;
-
-        if (typeof window.getKnowledgeMediaUrl !== "function") {
-            throw new Error(
-                "Media URL function is missing. Check app.js."
-            );
-        }
-
-        for (const file of files) {
-            if (!file.storage_path) continue;
-
-            const url = await window.getKnowledgeMediaUrl(
-                file.storage_path
-            );
-
-            if (!url) continue;
-
-            galleryFiles.push({
-                url: url,
-                type: file.media_type,
-                name: file.file_name || "Knowledge media"
-            });
-        }
-
-        galleryFiles.forEach(function (file, index) {
-            const card = document.createElement("button");
-
-            card.type = "button";
-            card.className = "media-item";
-            card.setAttribute("aria-label", "Open " + file.name);
-
-            let preview;
-
-            if (file.type === "video") {
-                preview = document.createElement("video");
-                preview.preload = "metadata";
-                preview.muted = true;
-                preview.playsInline = true;
-            } else {
-                preview = document.createElement("img");
-                preview.alt = file.name;
-                preview.loading = "lazy";
-            }
-
-            preview.src = file.url;
-
-            const name = document.createElement("span");
-            name.className = "media-name";
-            name.textContent =
-                (file.type === "video" ? "▶ " : "🖼️ ") + file.name;
-
-            card.append(preview, name);
-
-            card.addEventListener("click", function () {
-                openViewer(index);
-            });
-
-            mediaGrid.appendChild(card);
-        });
-
-        if (galleryFiles.length === 0) {
-            mediaEmpty.hidden = false;
-            mediaEmpty.querySelector("strong").textContent =
-                "No viewable photos or videos";
-            mediaEmpty.querySelector("p").textContent =
-                "Media URLs could not be loaded for this card.";
-        }
+      if (!completed) {
+        document.getElementById("detailCompleteBtn").onclick = () =>
+          saveKnowledgeCompletion(client, user, membership, cardId);
+      }
     }
 
-    try {
-        if (typeof window.getCurrentUser !== "function") {
-            throw new Error(
-                "App.js did not load. Check the script path."
-            );
-        }
+    content.hidden = false;
 
-        const user = await window.getCurrentUser();
+  } catch (error) {
+    console.error("Knowledge details error:", error);
+    showDetailError(
+      error.message || "Unable to load this knowledge card."
+    );
 
-        if (!user) {
-            window.location.href = "login.html";
-            return;
-        }
+  } finally {
+    loading.hidden = true;
+  }
+}
 
-        const params = new URLSearchParams(window.location.search);
-        const knowledgeId = params.get("id");
-
-        if (!knowledgeId) {
-            throw new Error(
-                "Knowledge ID is missing. Open this page using View Details from the Knowledge Library."
-            );
-        }
-
-        if (typeof window.getKnowledge !== "function") {
-            throw new Error("getKnowledge() is missing from app.js.");
-        }
-
-        const allKnowledge = await window.getKnowledge();
-
-        if (!Array.isArray(allKnowledge)) {
-            throw new Error(
-                "Knowledge data could not be loaded. Please refresh and try again."
-            );
-        }
-
-        const item = allKnowledge.find(function (entry) {
-            return String(entry.id) === String(knowledgeId);
-        });
-
-        if (!item) {
-            throw new Error(
-                "This knowledge card was not found for the current account."
-            );
-        }
-
-        setText("detailsCategory", item.category, "Other");
-        setText("detailsTitle", item.title, "Untitled Knowledge");
-        setText(
-            "detailsDate",
-            "Added " + formatDate(item.created_at),
-            "Date unavailable"
-        );
-
-        setText(
-            "detailsProblem",
-            item.what_noticed,
-            "No problem description has been added."
-        );
-
-        setText(
-            "detailsSolution",
-            item.how_solved,
-            "No solution has been added."
-        );
-
-        setText(
-            "detailsNotes",
-            item.important_things,
-            "No additional notes."
-        );
-
-        editButton.disabled = false;
-
-        editButton.addEventListener("click", function () {
-            window.location.href =
-                "knowledge.html?edit=" +
-                encodeURIComponent(item.id);
-        });
-
-        await renderMedia(item.media);
-
-        loading.hidden = true;
-        errorBox.hidden = true;
-        content.hidden = false;
-
-    } catch (error) {
-        console.error("Knowledge details error:", error);
-
-        showError(
-            error.message || "Unable to load this knowledge card."
-        );
-    } finally {
-        loading.hidden = true;
-        loading.classList.remove("show");
-    }
-});
+document.addEventListener("DOMContentLoaded", loadKnowledgeDetails);
 </script>
 
 </body>

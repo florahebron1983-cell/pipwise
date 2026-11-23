@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Team Progress | Pipewise</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#101828;
+  --black:#0b0b0b;
+  --blue:#0645ff;
+  --blue-light:#eef3ff;
+  --bg:#f6f8fc;
+  --white:#fff;
+  --line:#e9edf3;
+  --muted:#667085;
+  --green:#079669;
+  --red:#dc3545;
+  --orange:#d97706;
+  --shadow:0 8px 30px rgba(16,24,40,.045);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+
+body{
+  min-height:100vh;
+  font-family:"DM Sans",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:258px;
+  height:100dvh;
+  background:#fff;
+  border-right:1px solid var(--line);
+  padding:24px 17px;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  z-index:100;
+  transition:transform .25s;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  padding:3px 9px 29px;
+}
+
+.brand-logo{
+  width:174px;
+  height:auto;
+  display:block;
+}
+
+.nav-label{
+  color:#98a2b3;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  padding:12px 12px 9px;
+  text-transform:uppercase;
+}
+
+.nav-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 13px;
+  border-radius:9px;
+  color:#667085;
+  font-size:13px;
+  font-weight:650;
+  margin-bottom:4px;
+}
+
+.nav-link:hover{
+  background:#f5f7fb;
+  color:var(--blue);
+}
+
+.nav-link.active{
+  background:var(--blue-light);
+  color:var(--blue);
+  font-weight:750;
+}
+
+.nav-icon{
+  width:20px;
+  text-align:center;
+  font-size:17px;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+  padding:18px 12px 5px;
+  color:#98a2b3;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.app-shell{
+  margin-left:258px;
+  min-height:100vh;
+}
+
+.topbar{
+  height:76px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 34px;
+}
+
+.topbar-left,.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.breadcrumb{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.breadcrumb strong{color:var(--ink)}
+
+.top-label{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--blue-light);
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:13px;
+}
+
+.menu-btn{
+  display:none;
+  border:0;
+  background:transparent;
+  font-size:23px;
+  color:var(--ink);
+}
+
+main{
+  width:min(1200px,100%);
+  margin:auto;
+  padding:38px 34px 70px;
+}
+
+.header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:25px;
+  margin-bottom:28px;
+}
+
+.eyebrow{
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(29px,4vw,39px);
+  letter-spacing:-1.5px;
+  line-height:1.2;
+}
+
+.gradient{color:var(--blue)}
+
+.subtitle{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:10px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:0;
+  border-radius:9px;
+  background:var(--blue);
+  color:#fff;
+  padding:12px 17px;
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover{
+  background:#0037d6;
+  transform:translateY(-1px);
+}
+
+.btn-secondary{
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+
+.btn-secondary:hover{
+  background:#f8faff;
+  color:var(--blue);
+  border-color:#cbd8ff;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.stat-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+.stat-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.stat-icon{
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  border-radius:10px;
+  background:var(--blue-light);
+  display:grid;
+  place-items:center;
+  font-size:18px;
+}
+
+.stat-card p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.stat-card h2{
+  font-family:Manrope,sans-serif;
+  font-size:27px;
+  margin-top:10px;
+}
+
+.stat-note{
+  font-size:10px;
+  color:#98a2b3;
+  margin-top:5px;
+}
+
+.panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:23px;
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
+}
+
+.panel-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.panel-header h2{
+  font-family:Manrope,sans-serif;
+  font-size:18px;
+}
+
+.panel-header .subtitle{
+  margin-top:4px;
+}
+
+.toolbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.search-wrap{
+  position:relative;
+  flex:1;
+}
+
+.search-icon{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#98a2b3;
+}
+
+.search,.filter-select,.date-input{
+  width:100%;
+  height:43px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:0 13px;
+  outline:none;
+  font-size:12px;
+  background:#fbfcfe;
+  color:var(--ink);
+}
+
+.search{padding-left:40px}
+
+.search:focus,
+.filter-select:focus,
+.date-input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(6,69,255,.08);
+}
+
+.filter-select{
+  width:auto;
+  min-width:145px;
+  cursor:pointer;
+}
+
+.table-wrap{
+  width:100%;
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:720px;
+}
+
+th{
+  text-align:left;
+  color:#98a2b3;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  padding:13px 12px;
+  border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+
+td{
+  padding:15px 12px;
+  border-bottom:1px solid #f0f2f6;
+  font-size:12px;
+  vertical-align:middle;
+}
+
+tbody tr:last-child td{border-bottom:0}
+
+tbody tr:hover{background:#fbfcff}
+
+.employee-cell{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:180px;
+}
+
+.employee-avatar{
+  width:36px;
+  height:36px;
+  flex:0 0 36px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:var(--blue-light);
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+}
+
+.employee-name{
+  font-weight:800;
+  font-size:12px;
+}
+
+.employee-id{
+  font-size:10px;
+  color:#98a2b3;
+  margin-top:4px;
+}
+
+.role-badge,.status-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:800;
+  text-transform:capitalize;
+  white-space:nowrap;
+}
+
+.role-badge{
+  color:#475467;
+  background:#f2f4f7;
+}
+
+.status-badge.completed{
+  color:#067647;
+  background:#ecfdf3;
+}
+
+.status-badge.progress{
+  color:#175cd3;
+  background:#eff8ff;
+}
+
+.status-badge.not-started{
+  color:#667085;
+  background:#f2f4f7;
+}
+
+.status-badge.good{
+  color:#067647;
+  background:#ecfdf3;
+}
+
+.status-badge.low{
+  color:#b54708;
+  background:#fffaeb;
+}
+
+.progress-cell{min-width:135px}
+
+.progress-info{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11px;
+  font-weight:800;
+  margin-bottom:7px;
+}
+
+.progress-track{
+  height:6px;
+  width:100%;
+  background:#edf0f5;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  border-radius:20px;
+  background:var(--blue);
+  transition:width .25s;
+}
+
+.progress-fill.complete{background:var(--green)}
+
+.view-btn{
+  border:1px solid #dbe4ff;
+  background:#f7f9ff;
+  color:var(--blue);
+  border-radius:7px;
+  padding:7px 10px;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.view-btn:hover{
+  background:var(--blue);
+  color:#fff;
+}
+
+.empty{
+  padding:35px 15px;
+  text-align:center;
+  border:1px dashed #d8e0e9;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.pw-loading{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.pw-spinner{
+  width:18px;
+  height:18px;
+  border:2px solid #dbe5f4;
+  border-top-color:var(--blue);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.detail-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.detail-card{
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:17px;
+  background:#fff;
+}
+
+.detail-card h3{
+  font-family:Manrope,sans-serif;
+  font-size:14px;
+  margin-bottom:13px;
+}
+
+.detail-employee{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:17px;
+}
+
+.detail-employee .employee-avatar{
+  width:43px;
+  height:43px;
+}
+
+.detail-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.metric{
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+
+.metric span{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.metric strong{
+  display:block;
+  font-family:Manrope,sans-serif;
+  font-size:19px;
+  margin-top:5px;
+}
+
+.lesson-list{
+  display:grid;
+  gap:9px;
+  max-height:270px;
+  overflow-y:auto;
+}
+
+.lesson-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px;
+  background:#fafbfc;
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-size:11px;
+}
+
+.lesson-title{
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.lesson-date{
+  color:#98a2b3;
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.history-tabs{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+
+.history-tab{
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--muted);
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.history-tab.active{
+  color:var(--blue);
+  border-color:#cbd8ff;
+  background:var(--blue-light);
+}
+
+.history-filters{
+  display:grid;
+  grid-template-columns:minmax(180px,1fr) 150px 150px;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.history-summary{
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+
+#pipewiseToast{
+  position:fixed;
+  top:20px;
+  right:20px;
+  z-index:2000;
+  max-width:calc(100vw - 40px);
+  padding:13px 17px;
+  border-radius:9px;
+  color:#fff;
+  font-size:12px;
+  box-shadow:var(--shadow);
+}
+
+.app-overlay{display:none}
+
+@media(max-width:1050px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:760px){
+  .sidebar{transform:translateX(-100%)}
+  body.menu-open .sidebar{transform:translateX(0)}
+  .app-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.35);
+    z-index:90;
+  }
+  body.menu-open .app-overlay{display:block}
+  .app-shell{margin-left:0}
+  .topbar{height:65px;padding:0 17px}
+  .menu-btn{display:block}
+  .top-label{display:none}
+  main{padding:27px 16px 50px}
+  .header{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .header .btn{width:100%}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat-card{padding:15px}
+  .stat-card h2{font-size:23px}
+  .panel{padding:16px}
+  .toolbar{
+    align-items:stretch;
+    flex-direction:column;
+  }
+  .filter-select{width:100%}
+  .detail-layout{grid-template-columns:1fr}
+  .history-filters{grid-template-columns:1fr 1fr}
+  .history-filters .search-wrap{grid-column:1/-1}
+  .panel-header{align-items:flex-start}
+}
+
+@media(max-width:390px){
+  .stats{grid-template-columns:1fr}
+  .history-filters{grid-template-columns:1fr}
+  .history-filters .search-wrap{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="Pipewise home">
+    <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="20 70 663 162" role="img" aria-label="Pipewise">
+      <rect x="20" y="70" width="663" height="162" fill="#fff"/>
+      <path d="M49.2 190V90.1H101.1A23.5 23.5 0 0 1 101.1 137.1H86.1" fill="none" stroke="#0B0B0B" stroke-width="18.5" stroke-linejoin="miter"/>
+      <path d="M76 151.5C76 151.5 68.8 161.3 68.8 169.2A7.2 7.2 0 0 0 83.2 169.2C83.2 161.3 76 151.5 76 151.5Z" fill="#0645FF"/>
+      <path d="M149.555 190H168.012V112.656H149.555ZM158.784 101.157C165.083 101.157 169.843 96.616 169.843 90.610C169.843 84.677 165.083 80.136 158.784 80.136C152.485 80.136 147.724 84.677 147.724 90.610C147.724 96.616 152.485 101.157 158.784 101.157ZM183.418 220.615H201.875V178.354H202.095C206.929 187.143 215.059 191.538 225.166 191.538C245.381 191.538 258.638 175.351 258.638 151.254C258.638 127.451 245.162 111.118 225.240 111.118C215.206 111.118 206.636 115.219 201.802 123.422H201.583V112.656H183.418ZM220.845 176.083C208.760 176.083 200.850 166.342 200.850 151.254C200.850 136.240 208.760 126.425 220.845 126.425C232.271 126.425 239.961 135.288 239.961 151.254C239.961 167.294 232.271 176.083 220.845 176.083ZM304.586 191.757C322.677 191.757 337.033 181.284 339.962 166.123H322.677C320.553 172.714 314.328 177.182 305.026 177.182C292.575 177.182 285.397 168.759 284.958 156.162H340.915V151.108C340.915 127.377 326.120 110.898 303.854 110.898C282.174 110.898 266.867 127.890 266.867 151.401C266.867 174.838 281.369 191.757 304.586 191.757ZM285.104 143.417C286.349 132.358 293.454 125.546 304.147 125.546C314.840 125.546 322.018 132.358 323.190 143.417Z" fill="#0B0B0B"/>
+      <path d="M369.431 190H388.474L397.996 157.773C400.120 150.595 402.024 143.051 403.928 135.507C405.906 143.051 407.810 150.595 409.861 157.773L419.236 190H438.425L462.375 112.656H442.747L434.763 142.026C432.346 151.181 430.076 160.996 427.878 170.590C425.461 160.996 423.118 151.181 420.627 142.026L412.498 112.656H395.432L387.229 142.026C384.666 151.254 382.322 161.142 379.905 170.737C377.561 161.142 375.364 151.254 372.947 142.026L364.963 112.656H345.554ZM470.897 190H489.354V112.656H470.897ZM480.125 101.157C486.424 101.157 491.185 96.616 491.185 90.610C491.185 84.677 486.424 80.136 480.125 80.136C473.827 80.136 469.066 84.677 469.066 90.610C469.066 96.616 473.827 101.157 480.125 101.157ZM535.083 191.831C554.199 191.831 567.895 182.309 567.895 167.221C567.895 155.869 560.791 149.130 545.483 145.908L531.567 143.051C525.122 141.660 521.313 138.803 521.313 134.189C521.313 128.916 526.293 124.814 534.423 124.814C542.846 124.814 548.486 129.868 548.632 136.752H565.991C565.551 120.859 552.734 110.971 533.984 110.971C515.087 110.971 502.856 120.566 502.856 134.775C502.856 146.494 510.620 154.038 525.415 157.114L538.598 159.824C545.117 161.215 549.145 163.925 549.145 168.613C549.145 174.106 543.725 177.988 534.790 177.988C525.561 177.988 520.141 173.666 519.335 166.123H501.098C502.270 182.749 516.259 191.831 535.083 191.831ZM613.624 191.757C631.714 191.757 646.070 181.284 649 166.123H631.714C629.590 172.714 623.365 177.182 614.063 177.182C601.612 177.182 594.434 168.759 593.995 156.162H649.952V151.108C649.952 127.377 635.157 110.898 612.891 110.898C591.211 110.898 575.904 127.890 575.904 151.401C575.904 174.838 590.406 191.757 613.624 191.757ZM594.141 143.417C595.386 132.358 602.491 125.546 613.184 125.546C623.877 125.546 631.055 132.358 632.227 143.417Z" fill="#0645FF"/>
+    </svg>
+  </a>
+
+  <div class="nav-label">Workspace</div>
+  <a class="nav-link" href="dashboard.html"><span class="nav-icon">▦</span>Overview</a>
+  <a class="nav-link" href="customer.html"><span class="nav-icon">♙</span>Customers</a>
+  <a class="nav-link" href="inspection.html"><span class="nav-icon">＋</span>New inspection</a>
+  <a class="nav-link" href="inspection-history.html"><span class="nav-icon">◷</span>Inspection history</a>
+  <a class="nav-link" href="knowledge.html"><span class="nav-icon">▤</span>Knowledge library</a>
+  <a class="nav-link" href="team.html"><span class="nav-icon">♧</span>Team</a>
+  <a class="nav-link active" href="team-progress.html"><span class="nav-icon">↗</span>Team progress</a>
+
+  <div class="nav-label" style="margin-top:18px">Account</div>
+  <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+
+  <div class="sidebar-bottom">Pipewise<br>Inspection workspace</div>
+</aside>
+
+<div class="app-overlay" id="appOverlay"></div>
+
+<div class="app-shell">
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-btn" id="appMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="breadcrumb">Workspace / <strong>Team Progress</strong></div>
+  </div>
+  <div class="topbar-right">
+    <span class="top-label">Team performance</span>
+    <div class="avatar">P</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="header">
+    <div>
+      <div class="eyebrow">● TEAM MANAGEMENT</div>
+      <h1>Team <span class="gradient">performance.</span></h1>
+      <p class="subtitle">Track knowledge completion and monitor your team's learning progress.</p>
+    </div>
+    <button type="button" class="btn" id="refreshBtn">↻ Refresh progress</button>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-top">
+        <p>Total Employees</p>
+        <div class="stat-icon">♧</div>
+      </div>
+      <h2 id="totalEmployees">—</h2>
+      <div class="stat-note">Team members in your company</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        <p>Completed Lessons</p>
+        <div class="stat-icon">✓</div>
+      </div>
+      <h2 id="totalCompleted">—</h2>
+      <div class="stat-note">Completed knowledge cards</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        <p>Good Progress</p>
+        <div class="stat-icon">↗</div>
+      </div>
+      <h2 id="goodProgress">—</h2>
+      <div class="stat-note">Members with 70% or more progress</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-top">
+        <p>Average Progress</p>
+        <div class="stat-icon">◎</div>
+      </div>
+      <h2 id="averageProgress">—</h2>
+      <div class="stat-note">Average team completion rate</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2>Team performance</h2>
+        <p class="subtitle">View each employee's knowledge completion.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" class="search" type="search" placeholder="Search team members..." aria-label="Search team members">
+      </div>
+
+      <select id="roleFilter" class="filter-select" aria-label="Filter by role">
+        <option value="all">All roles</option>
+        <option value="manager">Manager</option>
+        <option value="technician">Technician</option>
+        <option value="apprentice">Apprentice</option>
+      </select>
+
+      <select id="progressFilter" class="filter-select" aria-label="Filter by progress">
+        <option value="all">All progress</option>
+        <option value="completed">Completed</option>
+        <option value="progress">In progress</option>
+        <option value="not_started">Not started</option>
+      </select>
+    </div>
+
+    <p id="teamStatus" class="history-summary" role="status" aria-live="polite"></p>
+
+    <div id="teamLoading" class="pw-loading" hidden>
+      <div class="pw-spinner"></div>
+      <span>Loading team progress...</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Role</th>
+            <th>Knowledge progress</th>
+            <th>Status</th>
+            <th>Deadline</th>
+            <th>Last activity</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="employeeRows">
+          <tr><td colspan="7"><div class="empty">Team progress will appear here.</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="employeeDetails" hidden>
+    <div class="panel-header">
+      <div>
+        <h2>Employee details</h2>
+        <p class="subtitle">Knowledge completion overview for this team member.</p>
+      </div>
+      <button type="button" class="btn btn-secondary" id="closeDetailsBtn">Close</button>
+    </div>
+
+    <div class="detail-layout">
+      <div class="detail-card">
+        <div class="detail-employee">
+          <div class="employee-avatar" id="detailsAvatar">T</div>
+          <div>
+            <div class="employee-name" id="detailsName">Team member</div>
+            <div class="employee-id" id="detailsRole">Employee</div>
+          </div>
+        </div>
+
+        <div class="detail-metrics">
+          <div class="metric">
+            <span>Knowledge progress</span>
+            <strong id="detailKnowledge">0%</strong>
+          </div>
+          <div class="metric">
+            <span>Completed lessons</span>
+            <strong id="detailLessons">0/0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <h3>Knowledge activity</h3>
+        <div id="detailActivity" class="lesson-list">
+          <div class="empty">Select an employee to view activity.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2>Knowledge activity history</h2>
+        <p class="subtitle">Review lesson completion activity across your team.</p>
+      </div>
+    </div>
+
+    <div id="historyRoleTabs" class="history-tabs">
+      <button class="history-tab active" type="button" data-role="all">All</button>
+      <button class="history-tab" type="button" data-role="manager">Managers</button>
+      <button class="history-tab" type="button" data-role="technician">Technicians</button>
+      <button class="history-tab" type="button" data-role="apprentice">Apprentices</button>
+    </div>
+
+    <div class="history-filters">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="historySearch" class="search" type="search" placeholder="Search employee or lesson..." aria-label="Search activity history">
+      </div>
+
+      <input type="date" id="historyFrom" class="date-input" aria-label="From date">
+      <input type="date" id="historyTo" class="date-input" aria-label="To date">
+    </div>
+
+    <p id="historySummary" class="history-summary">Loading activity history...</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Role</th>
+            <th>Knowledge lesson</th>
+            <th>Status</th>
+            <th>Deadline</th>
+            <th>Last activity</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="historyRows">
+          <tr><td colspan="7"><div class="empty">Activity history will appear here.</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="pipewise.js/app.js"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  /* =====================================================
+     PIPEWISE TEAM PROGRESS
+     Database: window.pipewiseDB
+     Authentication: window.getCurrentUser()
+  ===================================================== */
+
+  const getElement = id => document.getElementById(id);
+
+  let currentUser = null;
+  let currentMembership = null;
+
+  let allEmployees = [];
+  let allProgress = [];
+  let allKnowledge = [];
+
+  let selectedEmployeeId = null;
+  let activeHistoryRole = "all";
+  let loadingRequest = false;
+
+  /* =====================================================
+     1. UTILITIES
+  ===================================================== */
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function formatDate(value) {
+    if (!value) return "—";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "—";
+
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric"
+    });
+  }
+
+  function progressToast(message, type = "success") {
+    let toast = getElement("pipewiseToast");
+
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "pipewiseToast";
+      document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+
+    toast.style.background =
+      type === "error" ? "#dc3545" : "#07875e";
+
+    clearTimeout(window.pipewiseToastTimer);
+
+    window.pipewiseToastTimer = setTimeout(() => {
+      toast.remove();
+    }, 3500);
+  }
+
+  function showLoading(show) {
+    const loading = getElement("teamLoading");
+
+    if (loading) {
+      loading.hidden = !show;
+    }
+  }
+
+  function setText(id, value) {
+    const element = getElement(id);
+
+    if (element) {
+      element.textContent = value;
+    }
+  }
+
+  function getEmployeeName(employee) {
+    // No fabricated employee names.
+    return "Team member";
+  }
+
+  function getEmployeeReference(userId) {
+    return String(userId || "").slice(0, 8).toUpperCase();
+  }
+
+  function getEmployeeRole(employee) {
+    return String(employee.role || "employee").toLowerCase();
+  }
+
+  function getKnowledgeTitle(cardId) {
+    const item = allKnowledge.find(item =>
+      String(item.id) === String(cardId)
+    );
+
+    return item?.title || "Knowledge lesson";
+  }
+
+  /* =====================================================
+     2. STATUS HELPERS
+  ===================================================== */
+
+  function statusLabel(status) {
+    if (status === "completed") return "Completed";
+    if (status === "progress") return "In progress";
+
+    return "Not started";
+  }
+
+  function statusClass(status) {
+    if (status === "completed") return "completed";
+    if (status === "progress") return "progress";
+
+    return "not-started";
+  }
+
+  function normalizeStatus(status) {
+    if (status === "completed") return "completed";
+    if (status === "in_progress") return "progress";
+
+    return "not_started";
+  }
+
+  /* =====================================================
+     3. EMPLOYEE PROGRESS
+  ===================================================== */
+
+  function getEmployeeProgress(employee) {
+    const records = allProgress.filter(item =>
+      item.user_id === employee.user_id
+    );
+
+    const completed = records.filter(item =>
+      item.status === "completed"
+    ).length;
+
+    const inProgress = records.filter(item =>
+      item.status === "in_progress"
+    ).length;
+
+    const total = allKnowledge.length;
+
+    const percentage = total > 0
+      ? Math.min(100, Math.round((completed / total) * 100))
+      : 0;
+
+    const activityDates = records
+      .map(item => item.updated_at || item.completed_at)
+      .filter(Boolean)
+      .map(value => new Date(value).getTime())
+      .filter(value => !Number.isNaN(value));
+
+    const lastActivity = activityDates.length
+      ? new Date(Math.max(...activityDates)).toISOString()
+      : null;
+
+    let status = "not_started";
+
+    if (total > 0 && completed >= total) {
+      status = "completed";
+    } else if (completed > 0 || inProgress > 0) {
+      status = "progress";
+    }
+
+    return {
+      records,
+      completed,
+      inProgress,
+      total,
+      percentage,
+      status,
+      lastActivity
+    };
+  }
+
+  /* =====================================================
+     4. DASHBOARD STATISTICS
+  ===================================================== */
+
+  function renderStats() {
+    const totalEmployees = allEmployees.length;
+
+    let completedLessons = 0;
+    let goodCount = 0;
+    let percentageTotal = 0;
+
+    allEmployees.forEach(employee => {
+      const stats = getEmployeeProgress(employee);
+
+      completedLessons += stats.completed;
+
+      if (stats.percentage >= 70) {
+        goodCount++;
+      }
+
+      percentageTotal += stats.percentage;
+    });
+
+    const average = totalEmployees
+      ? Math.round(percentageTotal / totalEmployees)
+      : 0;
+
+    setText("totalEmployees", totalEmployees);
+    setText("totalCompleted", completedLessons);
+    setText("goodProgress", goodCount);
+    setText("averageProgress", average + "%");
+  }
+
+  /* =====================================================
+     5. EMPLOYEE TABLE
+  ===================================================== */
+
+  function renderEmployees() {
+    const rows = getElement("employeeRows");
+
+    if (!rows) return;
+
+    const query = getElement("searchInput").value
+      .trim()
+      .toLowerCase();
+
+    const role = getElement("roleFilter").value;
+    const progress = getElement("progressFilter").value;
+
+    const filtered = allEmployees.filter(employee => {
+      const employeeRole = getEmployeeRole(employee);
+      const stats = getEmployeeProgress(employee);
+
+      const searchable = [
+        getEmployeeName(employee),
+        employee.user_id,
+        employeeRole
+      ].join(" ").toLowerCase();
+
+      return (
+        searchable.includes(query) &&
+        (role === "all" || employeeRole === role) &&
+        (progress === "all" || stats.status === progress)
+      );
+    });
+
+    if (!filtered.length) {
+      rows.innerHTML = `
+        <tr>
+          <td colspan="7">
+            <div class="empty">
+              No team members match your filters.
+            </div>
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    rows.innerHTML = filtered.map(employee => {
+      const stats = getEmployeeProgress(employee);
+
+      const name = getEmployeeName(employee);
+      const employeeRole = getEmployeeRole(employee);
+
+      const reference = getEmployeeReference(employee.user_id);
+
+      return `
+        <tr>
+
+          <td>
+            <div class="employee-cell">
+
+              <div class="employee-avatar">
+                ${escapeHTML(name.charAt(0))}
+              </div>
+
+              <div>
+                <div class="employee-name">
+                  ${escapeHTML(name)}
+                </div>
+
+                <div class="employee-id">
+                  ID: ${escapeHTML(reference)}
+                </div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>
+            <span class="role-badge">
+              ${escapeHTML(employeeRole)}
+            </span>
+          </td>
+
+          <td class="progress-cell">
+
+            <div class="progress-info">
+              <span>${stats.percentage}%</span>
+              <span>${stats.completed}/${stats.total}</span>
+            </div>
+
+            <div class="progress-track">
+              <div
+                class="progress-fill ${stats.percentage === 100 ? "complete" : ""}"
+                style="width:${stats.percentage}%">
+              </div>
+            </div>
+
+          </td>
+
+          <td>
+            <span class="status-badge ${statusClass(stats.status)}">
+              ${statusLabel(stats.status)}
+            </span>
+          </td>
+
+          <td>Not set</td>
+
+          <td>${formatDate(stats.lastActivity)}</td>
+
+          <td>
+            <button
+              class="view-btn"
+              type="button"
+              data-view-employee="${escapeHTML(employee.user_id)}">
+              View details
+            </button>
+          </td>
+
+        </tr>
+      `;
+    }).join("");
+  }
+
+  /* =====================================================
+     6. EMPLOYEE DETAILS
+  ===================================================== */
+
+  function renderEmployeeDetails(userId) {
+    const employee = allEmployees.find(item =>
+      item.user_id === userId
+    );
+
+    if (!employee) return;
+
+    selectedEmployeeId = userId;
+
+    const stats = getEmployeeProgress(employee);
+    const name = getEmployeeName(employee);
+
+    getElement("employeeDetails").hidden = false;
+
+    setText("detailsName", name);
+    setText("detailsRole", getEmployeeRole(employee));
+    setText("detailsAvatar", name.charAt(0).toUpperCase());
+
+    setText("detailKnowledge", stats.percentage + "%");
+
+    setText(
+      "detailLessons",
+      stats.completed + "/" + stats.total
+    );
+
+    const activity = getElement("detailActivity");
+
+    if (!stats.records.length) {
+      activity.innerHTML = `
+        <div class="empty">
+          No knowledge activity recorded for this team member yet.
+        </div>
+      `;
+    } else {
+      const sorted = [...stats.records].sort((a, b) => {
+        return new Date(b.updated_at || b.completed_at || 0) -
+               new Date(a.updated_at || a.completed_at || 0);
+      });
+
+      activity.innerHTML = sorted.map(record => {
+        const title = getKnowledgeTitle(record.card_id);
+
+        const date = formatDate(
+          record.updated_at || record.completed_at
+        );
+
+        const state = normalizeStatus(record.status);
+
+        return `
+          <div class="lesson-item">
+
+            <div>
+              <div class="lesson-title">
+                ${escapeHTML(title)}
+              </div>
+
+              <div class="lesson-date">
+                ${escapeHTML(date)}
+              </div>
+            </div>
+
+            <span class="status-badge ${statusClass(state)}">
+              ${statusLabel(state)}
+            </span>
+
+          </div>
+        `;
+      }).join("");
+    }
+
+    getElement("employeeDetails").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+
+  /* =====================================================
+     7. ACTIVITY HISTORY
+  ===================================================== */
+
+  function getHistoryRows() {
+    const query = getElement("historySearch").value
+      .trim()
+      .toLowerCase();
+
+    const from = getElement("historyFrom").value;
+    const to = getElement("historyTo").value;
+
+    const rows = [];
+
+    allEmployees.forEach(employee => {
+      const role = getEmployeeRole(employee);
+
+      if (
+        activeHistoryRole !== "all" &&
+        role !== activeHistoryRole
+      ) {
+        return;
+      }
+
+      const records = allProgress.filter(item =>
+        item.user_id === employee.user_id
+      );
+
+      records.forEach(record => {
+        const activityDate =
+          record.updated_at || record.completed_at;
+
+        const date = activityDate
+          ? new Date(activityDate)
+          : null;
+
+        if (date && Number.isNaN(date.getTime())) {
+          return;
+        }
+
+        if (
+          from &&
+          date &&
+          date < new Date(from + "T00:00:00")
+        ) {
+          return;
+        }
+
+        if (
+          to &&
+          date &&
+          date > new Date(to + "T23:59:59")
+        ) {
+          return;
+        }
+
+        const employeeName = getEmployeeName(employee);
+        const title = getKnowledgeTitle(record.card_id);
+
+        const searchable = [
+          employeeName,
+          employee.user_id,
+          role,
+          title,
+          record.status
+        ].join(" ").toLowerCase();
+
+        if (!searchable.includes(query)) return;
+
+        rows.push({
+          employee,
+          record,
+          title,
+          activityDate
+        });
+      });
+    });
+
+    rows.sort((a, b) => {
+      return new Date(b.activityDate || 0) -
+             new Date(a.activityDate || 0);
+    });
+
+    return rows;
+  }
+
+  function renderHistory() {
+    const rows = getHistoryRows();
+    const table = getElement("historyRows");
+
+    if (!table) return;
+
+    setText(
+      "historySummary",
+      rows.length + " activity record" +
+      (rows.length === 1 ? "" : "s") + " found"
+    );
+
+    if (!rows.length) {
+      table.innerHTML = `
+        <tr>
+          <td colspan="7">
+            <div class="empty">
+              No activity found for the selected filters.
+            </div>
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    table.innerHTML = rows.map(item => {
+      const employee = item.employee;
+      const record = item.record;
+
+      const state = normalizeStatus(record.status);
+
+      return `
+        <tr>
+
+          <td>
+            <div class="employee-name">
+              ${escapeHTML(getEmployeeName(employee))}
+            </div>
+
+            <div class="employee-id">
+              ID: ${escapeHTML(getEmployeeReference(employee.user_id))}
+            </div>
+          </td>
+
+          <td>
+            <span class="role-badge">
+              ${escapeHTML(getEmployeeRole(employee))}
+            </span>
+          </td>
+
+          <td>${escapeHTML(item.title)}</td>
+
+          <td>
+            <span class="status-badge ${statusClass(state)}">
+              ${statusLabel(state)}
+            </span>
+          </td>
+
+          <td>Not set</td>
+
+          <td>${formatDate(item.activityDate)}</td>
+
+          <td>
+            <button
+              class="view-btn"
+              type="button"
+              data-view-employee="${escapeHTML(employee.user_id)}">
+              View
+            </button>
+          </td>
+
+        </tr>
+      `;
+    }).join("");
+  }
+
+  /* =====================================================
+     8. EMPTY / ERROR STATE
+  ===================================================== */
+
+  function renderError(message) {
+    setText("teamStatus", message);
+
+    getElement("employeeRows").innerHTML = `
+      <tr>
+        <td colspan="7">
+          <div class="empty">
+            Unable to load team progress.
+            Please try again.
+          </div>
+        </td>
+      </tr>
+    `;
+
+    getElement("historyRows").innerHTML = `
+      <tr>
+        <td colspan="7">
+          <div class="empty">
+            Unable to load activity history.
+          </div>
+        </td>
+      </tr>
+    `;
+  }
+
+  /* =====================================================
+     9. LOAD TEAM PROGRESS
+  ===================================================== */
+
+  async function loadTeamProgress() {
+    if (loadingRequest) return;
+
+    loadingRequest = true;
+
+    const db = window.pipewiseDB;
+
+    if (!db) {
+      renderError("Application database is not ready.");
+      progressToast("Database connection is not ready.", "error");
+      loadingRequest = false;
+      return;
+    }
+
+    showLoading(true);
+
+    setText("teamStatus", "");
+
+    try {
+      if (typeof window.getCurrentUser !== "function") {
+        throw new Error("User session service is unavailable.");
+      }
+
+      currentUser = await window.getCurrentUser();
+
+      if (!currentUser) {
+        window.location.replace(
+          "owner-login.html?next=" +
+          encodeURIComponent("team-progress.html")
+        );
+        return;
+      }
+
+      /* Get company membership */
+
+      const { data: membership, error: membershipError } = await db
+        .from("company_members")
+        .select("company_id, role")
+        .eq("user_id", currentUser.id)
+        .limit(1)
+        .maybeSingle();
+
+      if (membershipError) throw membershipError;
+
+      if (!membership?.company_id) {
+        throw new Error("Company membership could not be found.");
+      }
+
+      currentMembership = membership;
+
+      /* Permission check */
+
+      const currentRole = String(
+        membership.role || ""
+      ).toLowerCase();
+
+      if (!["owner", "manager"].includes(currentRole)) {
+        setText(
+          "teamStatus",
+          "You do not have permission to view team progress."
+        );
+
+        getElement("employeeRows").innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty">
+                Team progress is available to owners and managers.
+              </div>
+            </td>
+          </tr>
+        `;
+
+        getElement("historyRows").innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty">
+                You do not have permission to view this activity.
+              </div>
+            </td>
+          </tr>
+        `;
+
+        return;
+      }
+
+      /* Fetch company members and progress */
+
+      const [membersResult, progressResult] = await Promise.all([
+
+        db
+          .from("company_members")
+          .select("user_id, company_id, role")
+          .eq("company_id", membership.company_id),
+
+        db
+          .from("knowledge_progress")
+          .select(
+            "user_id, company_id, card_id, status, completed_at, updated_at"
+          )
+          .eq("company_id", membership.company_id)
+
+      ]);
+
+      if (membersResult.error) throw membersResult.error;
+      if (progressResult.error) throw progressResult.error;
+
+      allEmployees = Array.isArray(membersResult.data)
+        ? membersResult.data.filter(member =>
+            member.user_id !== currentUser.id
+          )
+        : [];
+
+      allProgress = Array.isArray(progressResult.data)
+        ? progressResult.data
+        : [];
+
+      /* Load knowledge cards */
+
+      if (typeof window.getKnowledge === "function") {
+        const knowledge = await window.getKnowledge();
+
+        allKnowledge = Array.isArray(knowledge)
+          ? knowledge
+          : [];
+      } else {
+        allKnowledge = [];
+        console.warn("getKnowledge() is unavailable.");
+      }
+
+      /* Render UI */
+
+      renderStats();
+      renderEmployees();
+      renderHistory();
+
+      setText(
+        "teamStatus",
+        allEmployees.length +
+        " team member" +
+        (allEmployees.length === 1 ? "" : "s") +
+        " found"
+      );
+
+      // Restore selected employee after refresh.
+      if (selectedEmployeeId) {
+        const stillExists = allEmployees.some(employee =>
+          employee.user_id === selectedEmployeeId
+        );
+
+        if (stillExists) {
+          renderEmployeeDetails(selectedEmployeeId);
+        } else {
+          getElement("employeeDetails").hidden = true;
+          selectedEmployeeId = null;
+        }
+      }
+
+    } catch (error) {
+      console.error("Team progress error:", error);
+
+      renderError(
+        error.message || "Unable to load team progress."
+      );
+
+      progressToast(
+        "Unable to load team progress.",
+        "error"
+      );
+
+    } finally {
+      showLoading(false);
+      loadingRequest = false;
+    }
+  }
+
+  /* =====================================================
+     10. MOBILE SIDEBAR
+  ===================================================== */
+
+  function setupMenu() {
+    const menu = getElement("appMenuBtn");
+    const overlay = getElement("appOverlay");
+    const sidebar = document.querySelector(".sidebar");
+
+    if (!menu || !overlay || !sidebar) {
+      console.error("Pipewise sidebar elements are missing.");
+      return;
+    }
+
+    function openMenu() {
+      document.body.classList.add("menu-open");
+
+      menu.setAttribute("aria-expanded", "true");
+      menu.setAttribute("aria-label", "Close menu");
+    }
+
+    function closeMenu() {
+      document.body.classList.remove("menu-open");
+
+      menu.setAttribute("aria-expanded", "false");
+      menu.setAttribute("aria-label", "Open menu");
+    }
+
+    menu.addEventListener("click", () => {
+      const isOpen = document.body.classList.contains("menu-open");
+
+      isOpen ? closeMenu() : openMenu();
+    });
+
+    overlay.addEventListener("click", closeMenu);
+
+    sidebar.querySelectorAll(".nav-link").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) {
+        closeMenu();
+      }
+    });
+  }
+
+  /* =====================================================
+     11. EVENT LISTENERS
+  ===================================================== */
+
+  function setupEvents() {
+
+    getElement("searchInput")
+      ?.addEventListener("input", renderEmployees);
+
+    getElement("roleFilter")
+      ?.addEventListener("change", renderEmployees);
+
+    getElement("progressFilter")
+      ?.addEventListener("change", renderEmployees);
+
+    getElement("historySearch")
+      ?.addEventListener("input", renderHistory);
+
+    getElement("historyFrom")
+      ?.addEventListener("change", renderHistory);
+
+    getElement("historyTo")
+      ?.addEventListener("change", renderHistory);
+
+    getElement("historyRoleTabs")
+      ?.addEventListener("click", event => {
+
+        const button = event.target.closest("[data-role]");
+
+        if (!button) return;
+
+        activeHistoryRole = button.dataset.role;
+
+        document.querySelectorAll(".history-tab").forEach(tab => {
+          tab.classList.toggle("active", tab === button);
+        });
+
+        renderHistory();
+      });
+
+    document.addEventListener("click", event => {
+
+      const button = event.target.closest("[data-view-employee]");
+
+      if (!button) return;
+
+      renderEmployeeDetails(button.dataset.viewEmployee);
+    });
+
+    getElement("closeDetailsBtn")
+      ?.addEventListener("click", () => {
+
+        getElement("employeeDetails").hidden = true;
+
+        selectedEmployeeId = null;
+      });
+
+    getElement("refreshBtn")
+      ?.addEventListener("click", loadTeamProgress);
+  }
+
+  /* =====================================================
+     12. INITIALIZATION
+  ===================================================== */
+
+  function initializeTeamProgress() {
+
+    setupMenu();
+    setupEvents();
+
+    loadTeamProgress();
+
+    console.log("Pipewise Team Progress initialized.");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeTeamProgress,
+      { once: true }
+    );
+  } else {
+    initializeTeamProgress();
+  }
+
+})();
+</script>
+
+
+</body>
+</html>

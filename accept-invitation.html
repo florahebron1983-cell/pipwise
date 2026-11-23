@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+
+  <title>Accept Team Invitation | Pipewise</title>
+  <meta name="description" content="Join your team's Pipewise workspace.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #101828;
+      --muted: #667085;
+      --blue: #0645ff;
+      --blue-light: #eef3ff;
+      --bg: #f6f8fc;
+      --white: #ffffff;
+      --line: #e9edf3;
+      --green: #079669;
+      --danger: #b42318;
+      --shadow: 0 18px 55px rgba(16,24,40,.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(6,69,255,.055), transparent 27%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid rgba(6,69,255,.25);
+      outline-offset: 3px;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+
+    .header {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      background: rgba(255,255,255,.88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: block;
+      width: 148px;
+    }
+
+    .brand svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .header-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #667085;
+      border-radius: 30px;
+      padding: 9px 13px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px #e8f8f1;
+    }
+
+    /* Main layout */
+
+    main {
+      width: min(1080px, calc(100% - 40px));
+      margin: auto;
+      padding: 55px 0 65px;
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      align-items: center;
+      gap: 65px;
+      flex: 1;
+    }
+
+    .intro { max-width: 500px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      background: var(--blue-light);
+      border: 1px solid #dce6ff;
+      border-radius: 30px;
+      padding: 8px 12px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 21px;
+    }
+
+    .eyebrow-mark {
+      width: 17px;
+      height: 17px;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 10px;
+    }
+
+    h1 {
+      font: 800 clamp(34px,4.5vw,49px)/1.13 Manrope,sans-serif;
+      letter-spacing: -2px;
+      margin: 0 0 17px;
+    }
+
+    h1 span { color: var(--blue); }
+
+    .intro-copy {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+      max-width: 420px;
+      margin: 0;
+    }
+
+    .benefits {
+      display: grid;
+      gap: 15px;
+      margin-top: 31px;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #475467;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .benefit-icon {
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      background: var(--blue-light);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    /* Invitation card */
+
+    .card {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-top {
+      padding: 27px 28px 23px;
+      border-bottom: 1px solid #f0f2f6;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--blue);
+      background: var(--blue-light);
+      border-radius: 30px;
+      padding: 7px 10px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      margin-bottom: 14px;
+    }
+
+    .card-top h2 {
+      font: 800 21px Manrope,sans-serif;
+      letter-spacing: -.5px;
+      margin: 0 0 7px;
+    }
+
+    .card-top p {
+      color: #8993a4;
+      font-size: 11px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .card-body { padding: 24px 28px 27px; }
+
+    /* Loading */
+
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 145px;
+      color: #8993a4;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .spinner {
+      width: 19px;
+      height: 19px;
+      border: 2px solid #e3eaff;
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin .75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Company */
+
+    .company {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px;
+      background: #fafbff;
+      border: 1px solid #edf0f6;
+      border-radius: 12px;
+      margin-bottom: 19px;
+      min-width: 0;
+    }
+
+    .company-avatar {
+      width: 43px;
+      height: 43px;
+      flex: 0 0 43px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg,#101828,#0645ff);
+      border-radius: 12px;
+      font: 800 17px Manrope,sans-serif;
+    }
+
+    .company-info { min-width: 0; }
+
+    .company-label {
+      color: #98a1b0;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .9px;
+      margin-bottom: 5px;
+    }
+
+    .company-name {
+      font: 800 14px Manrope,sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    /* Details */
+
+    .details {
+      display: grid;
+      gap: 0;
+      border: 1px solid #edf0f5;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .detail {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 49px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #f0f2f6;
+    }
+
+    .detail:last-child { border-bottom: 0; }
+
+    .detail-label {
+      color: #8993a4;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .detail-value {
+      color: #344054;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--blue-light);
+      color: var(--blue);
+      padding: 5px 9px;
+      border-radius: 30px;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8faff;
+      border: 1px solid #e5ecff;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 17px;
+      color: #667085;
+      font-size: 9px;
+      line-height: 1.7;
+    }
+
+    .notice-icon {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--blue);
+      background: #e4ebff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* Messages */
+
+    .message {
+      display: none;
+      border-radius: 10px;
+      padding: 12px 13px;
+      margin: 17px 0 0;
+      font-size: 10px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .message.show { display: block; }
+
+    .message.info {
+      background: #f4f7ff;
+      border: 1px solid #dce6ff;
+      color: #3157b7;
+    }
+
+    .message.success {
+      background: #ecfdf3;
+      border: 1px solid #abefc6;
+      color: #067647;
+    }
+
+    .message.error {
+      background: #fff5f4;
+      border: 1px solid #fecdca;
+      color: var(--danger);
+    }
+
+    /* Buttons */
+
+    .primary {
+      width: 100%;
+      min-height: 47px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--blue);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 19px;
+      transition: .2s;
+    }
+
+    .primary:hover:not(:disabled) {
+      background: #174fff;
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(6,69,255,.18);
+    }
+
+    .primary:disabled {
+      opacity: .58;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .back {
+      display: block;
+      width: fit-content;
+      margin: 17px auto 0;
+      color: #7b8798;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .back:hover { color: var(--blue); }
+
+    footer {
+      padding: 19px 20px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      color: #a0a8b5;
+      font-size: 9px;
+      letter-spacing: .2px;
+    }
+
+    [hidden] { display: none !important; }
+
+    /* Responsive */
+
+    @media(max-width:850px) {
+      main {
+        grid-template-columns: 1fr;
+        width: min(480px,calc(100% - 34px));
+        gap: 30px;
+        padding: 40px 0 48px;
+      }
+
+      .intro { text-align: center; margin: auto; }
+      .intro-copy { margin: auto; }
+      .benefits {
+        width: fit-content;
+        margin: 23px auto 0;
+        text-align: left;
+      }
+
+      h1 { font-size: 36px; }
+    }
+
+    @media(max-width:480px) {
+      .header { height: 65px; padding: 0 17px; }
+      .brand { width: 125px; }
+      .header-status { font-size: 9px; padding: 8px 10px; }
+      main { padding-top: 30px; }
+      h1 { font-size: 32px; letter-spacing: -1.3px; }
+      .intro-copy { font-size: 12px; }
+      .card-top { padding: 23px 20px 19px; }
+      .card-body { padding: 20px; }
+      .card-top h2 { font-size: 19px; }
+      .detail { padding: 12px 11px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="page">
+
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Pipewise home">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="34.5 214.8 1352.2 411.9"
+           role="img"
+           aria-label="Pipewise">
+        <path d="M100.00 500 V281.74 H223.32 A68.75 68.75 0 0 1 223.32 419.24 H181.21 V386.76 H223.32 A31.84 36.27 0 0 0 223.32 314.22 H136.91 V500 Z" fill="#0B0B0B"/>
+        <path d="M195.24 431.06 C199.91 451.85 216.46 461.76 216.46 480.57 A21.23 21.23 0 0 1 174.01 480.57 C174.01 461.76 190.57 451.85 195.24 431.06 Z" fill="#0645FF"/>
+        <path d="M308.4765625 500.0H345.390625V345.3125H308.4765625ZM326.93359375 322.314453125C339.53125 322.314453125 349.052734375 313.232421875 349.052734375 301.220703125C349.052734375 289.35546875 339.53125 280.2734375 326.93359375 280.2734375C314.3359375 280.2734375 304.814453125 289.35546875 304.814453125 301.220703125C304.814453125 313.232421875 314.3359375 322.314453125 326.93359375 322.314453125ZM378.203125 561.23046875H415.1171875V476.708984375H415.556640625C425.224609375 494.287109375 441.484375 503.076171875 461.69921875 503.076171875C502.12890625 503.076171875 528.642578125 470.703125 528.642578125 422.509765625C528.642578125 374.90234375 501.689453125 342.236328125 461.845703125 342.236328125C441.77734375 342.236328125 424.638671875 350.439453125 414.970703125 366.845703125H414.53125V345.3125H378.203125ZM453.056640625 472.16796875C428.88671875 472.16796875 413.06640625 452.685546875 413.06640625 422.509765625C413.06640625 392.48046875 428.88671875 372.8515625 453.056640625 372.8515625C475.908203125 372.8515625 491.2890625 390.576171875 491.2890625 422.509765625C491.2890625 454.58984375 475.908203125 472.16796875 453.056640625 472.16796875ZM622.5390625 503.515625C658.720703125 503.515625 687.431640625 482.568359375 693.291015625 452.24609375H658.720703125C654.47265625 465.4296875 642.021484375 474.365234375 623.41796875 474.365234375C598.515625 474.365234375 584.16015625 457.51953125 583.28125 432.32421875H695.1953125V422.216796875C695.1953125 374.755859375 665.60546875 341.796875 621.07421875 341.796875C577.71484375 341.796875 547.099609375 375.78125 547.099609375 422.802734375C547.099609375 469.677734375 576.103515625 503.515625 622.5390625 503.515625ZM583.57421875 406.8359375C586.064453125 384.716796875 600.2734375 371.09375 621.66015625 371.09375C643.046875 371.09375 657.40234375 384.716796875 659.74609375 406.8359375Z" fill="#0B0B0B"/>
+        <path d="M754.228515625 500.0H792.314453125L811.357421875 435.546875C815.60546875 421.19140625 819.4140625 406.103515625 823.22265625 391.015625C827.177734375 406.103515625 830.986328125 421.19140625 835.087890625 435.546875L853.837890625 500.0H892.216796875L940.1171875 345.3125H900.859375L884.892578125 404.052734375C880.05859375 422.36328125 875.517578125 441.9921875 871.123046875 461.181640625C866.2890625 441.9921875 861.6015625 422.36328125 856.62109375 404.052734375L840.361328125 345.3125H806.23046875L789.82421875 404.052734375C784.697265625 422.509765625 780.009765625 442.28515625 775.17578125 461.474609375C770.48828125 442.28515625 766.09375 422.509765625 761.259765625 404.052734375L745.29296875 345.3125H706.474609375ZM959.16015625 500.0H996.07421875V345.3125H959.16015625ZM977.6171875 322.314453125C990.21484375 322.314453125 999.736328125 313.232421875 999.736328125 301.220703125C999.736328125 289.35546875 990.21484375 280.2734375 977.6171875 280.2734375C965.01953125 280.2734375 955.498046875 289.35546875 955.498046875 301.220703125C955.498046875 313.232421875 965.01953125 322.314453125 977.6171875 322.314453125ZM1089.53125 503.662109375C1127.763671875 503.662109375 1155.15625 484.619140625 1155.15625 454.443359375C1155.15625 431.73828125 1140.947265625 418.26171875 1110.33203125 411.81640625L1082.5 406.103515625C1069.609375 403.3203125 1061.9921875 397.607421875 1061.9921875 388.37890625C1061.9921875 377.83203125 1071.953125 369.62890625 1088.212890625 369.62890625C1105.05859375 369.62890625 1116.337890625 379.736328125 1116.630859375 393.505859375H1151.34765625C1150.46875 361.71875 1124.833984375 341.943359375 1087.333984375 341.943359375C1049.541015625 341.943359375 1025.078125 361.1328125 1025.078125 389.55078125C1025.078125 412.98828125 1040.60546875 428.076171875 1070.1953125 434.228515625L1096.5625 439.6484375C1109.599609375 442.431640625 1117.65625 447.8515625 1117.65625 457.2265625C1117.65625 468.212890625 1106.81640625 475.9765625 1088.9453125 475.9765625C1070.48828125 475.9765625 1059.6484375 467.333984375 1058.037109375 452.24609375H1021.5625C1023.90625 485.498046875 1051.884765625 503.662109375 1089.53125 503.662109375ZM1248.61328125 503.515625C1284.794921875 503.515625 1313.505859375 482.568359375 1319.365234375 452.24609375H1284.794921875C1280.546875 465.4296875 1268.095703125 474.365234375 1249.4921875 474.365234375C1224.58984375 474.365234375 1210.234375 457.51953125 1209.35546875 432.32421875H1321.26953125V422.216796875C1321.26953125 374.755859375 1291.6796875 341.796875 1247.1484375 341.796875C1203.7890625 341.796875 1173.173828125 375.78125 1173.173828125 422.802734375C1173.173828125 469.677734375 1202.177734375 503.515625 1248.61328125 503.515625ZM1209.6484375 406.8359375C1212.138671875 384.716796875 1226.34765625 371.09375 1247.734375 371.09375C1269.12109375 371.09375 1283.4765625 384.716796875 1285.8203125 406.8359375Z" fill="#0645FF"/>
+      </svg>
+    </a>
+
+    <div class="header-status">
+      <span class="status-dot"></span>
+      Team workspace
+    </div>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <div class="eyebrow">
+        <span class="eyebrow-mark">✓</span>
+        TEAM INVITATION
+      </div>
+
+      <h1>Great teams start <span>with one invitation.</span></h1>
+
+      <p class="intro-copy">
+        You've been invited to join a Pipewise workspace.
+        Review your invitation and connect with your team.
+      </p>
+
+      <div class="benefits">
+        <div class="benefit">
+          <span class="benefit-icon">✓</span>
+          Join your company's workspace
+        </div>
+
+        <div class="benefit">
+          <span class="benefit-icon">✓</span>
+          Get your assigned team role
+        </div>
+
+        <div class="benefit">
+          <span class="benefit-icon">✓</span>
+          Start your team's workflow
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="cardTitle">
+
+      <div class="card-top">
+        <div class="card-tag">✦ YOU'RE INVITED</div>
+        <h2 id="cardTitle">Accept your invitation</h2>
+        <p>Review your company and assigned role.</p>
+      </div>
+
+      <div class="card-body">
+
+        <div id="loading" class="loading" role="status">
+          <span class="spinner"></span>
+          Loading invitation...
+        </div>
+
+        <div id="content" hidden>
+
+          <div class="company">
+            <div class="company-avatar" id="avatar">P</div>
+
+            <div class="company-info">
+              <div class="company-label">INVITED TO JOIN</div>
+              <div class="company-name" id="companyName">Company</div>
+            </div>
+          </div>
+
+          <div class="details">
+
+            <div class="detail">
+              <span class="detail-label">Invited email</span>
+              <span class="detail-value" id="inviteEmail">—</span>
+            </div>
+
+            <div class="detail">
+              <span class="detail-label">Assigned role</span>
+              <span class="detail-value">
+                <span class="role-pill" id="inviteRole">—</span>
+              </span>
+            </div>
+
+            <div class="detail">
+              <span class="detail-label">Status</span>
+              <span class="detail-value" id="inviteStatus">Pending</span>
+            </div>
+
+            <div class="detail">
+              <span class="detail-label">Expires</span>
+              <span class="detail-value" id="inviteExpiry">—</span>
+            </div>
+
+          </div>
+
+          <div class="notice">
+            <span class="notice-icon">i</span>
+            <span>
+              Make sure you're signed in with the email address that received this invitation.
+            </span>
+          </div>
+
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        <button id="acceptBtn" class="primary" type="button" disabled>
+          Loading invitation...
+        </button>
+
+        <a href="employee-login.html" class="back" id="backLink">
+          Back to employee login
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Pipewise · Plumbing operations workspace
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="pipewise.js/app.js"></script>
+
+<script>
+(async function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  const loading = $("loading");
+  const content = $("content");
+  const message = $("message");
+  const button = $("acceptBtn");
+  const backLink = $("backLink");
+
+  let db = null;
+  let token = null;
+  let invitation = null;
+  let currentUser = null;
+  let busy = false;
+
+  function showMessage(text, type = "info") {
+    message.textContent = text;
+    message.className = "message show " + type;
+  }
+
+  function hideMessage() {
+    message.textContent = "";
+    message.className = "message";
+  }
+
+  function setButton(text, disabled = true) {
+    button.textContent = text;
+    button.disabled = disabled;
+  }
+
+  function getReturnUrl() {
+    return "accept-invitation.html?token=" +
+      encodeURIComponent(token);
+  }
+
+  function loginUrl() {
+    return "employee-login.html?next=" +
+      encodeURIComponent(getReturnUrl());
+  }
+
+  function validToken(value) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value || "");
+  }
+
+  function normalizeEmail(value) {
+    return String(value || "").trim().toLowerCase();
+  }
+
+  function showError(text) {
+    loading.hidden = true;
+    content.hidden = true;
+
+    setButton("Invitation unavailable", true);
+    showMessage(text, "error");
+  }
+
+  function getInvitationData(data) {
+    // Supports an RPC returning one object or one row.
+    return Array.isArray(data) ? data[0] : data;
+  }
+
+  function displayInvitation() {
+    const company = invitation.company_name || "Company workspace";
+
+    $("companyName").textContent = company;
+    $("avatar").textContent = company.trim().charAt(0).toUpperCase() || "P";
+
+    $("inviteEmail").textContent = invitation.email || "—";
+    $("inviteRole").textContent = invitation.role || "Team Member";
+    $("inviteStatus").textContent = invitation.status || "Unknown";
+
+    $("inviteExpiry").textContent = invitation.expires_at
+      ? new Date(invitation.expires_at).toLocaleDateString()
+      : "Not specified";
+
+    loading.hidden = true;
+    content.hidden = false;
+  }
+
+  function switchAccount() {
+    backLink.textContent = "Switch account";
+    backLink.href = loginUrl();
+
+    backLink.onclick = async function (event) {
+      event.preventDefault();
+
+      backLink.style.pointerEvents = "none";
+
+      try {
+        const { error } = await db.auth.signOut();
+
+        if (error) throw error;
+
+        location.replace(loginUrl());
+
+      } catch (error) {
+        console.error("Account switch error:", error);
+        backLink.style.pointerEvents = "";
+        showMessage(
+          "Unable to sign out. Please try again.",
+          "error"
+        );
+      }
+    };
+  }
+
+  async function init() {
+
+    // Wait for the existing Pipewise Supabase client.
+    for (let i = 0; i < 40; i++) {
+      if (window.pipewiseDB) break;
+
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+
+    db = window.pipewiseDB;
+
+    if (!db) {
+      throw new Error(
+        "Pipewise could not connect. Please refresh the page."
+      );
+    }
+
+    const params = new URLSearchParams(location.search);
+
+    token =
+      params.get("token") ||
+      params.get("invitation_token") ||
+      params.get("invite");
+
+    if (!validToken(token)) {
+      throw new Error(
+        "Invalid or missing invitation token. Please open the complete invitation link."
+      );
+    }
+
+    // Check current login.
+    const {
+      data: authData,
+      error: authError
+    } = await db.auth.getUser();
+
+    if (authError) throw authError;
+
+    currentUser = authData?.user || null;
+
+    if (!currentUser) {
+      location.replace(loginUrl());
+      return;
+    }
+
+    // Load invitation details from the existing secure RPC.
+    const {
+      data: inviteData,
+      error: inviteError
+    } = await db.rpc(
+      "get_company_invitation_details",
+      {
+        p_invitation_token: token
+      }
+    );
+
+    if (inviteError) throw inviteError;
+
+    invitation = getInvitationData(inviteData);
+
+    if (!invitation) {
+      throw new Error(
+        "Invitation not found. Please ask your company owner for a new invitation."
+      );
+    }
+
+    displayInvitation();
+
+    // Verify the signed-in account before showing any acceptance action.
+    const signedEmail = normalizeEmail(currentUser.email);
+    const invitedEmail = normalizeEmail(invitation.email);
+
+    if (!signedEmail || signedEmail !== invitedEmail) {
+
+      setButton("Wrong account", true);
+
+      showMessage(
+        "This invitation belongs to " +
+        (invitation.email || "another email address") +
+        ". Switch accounts and sign in with the invited email.",
+        "error"
+      );
+
+      switchAccount();
+      return;
+    }
+
+    // Already accepted.
+    if (invitation.status === "accepted") {
+
+      setButton("Go to dashboard", false);
+
+      showMessage(
+        "This invitation has already been accepted. You can open your workspace.",
+        "success"
+      );
+
+      button.onclick = function () {
+        location.replace("dashboard.html");
+      };
+
+      return;
+    }
+
+    // Only pending invitations can be accepted.
+    if (invitation.status !== "pending") {
+      throw new Error(
+        "This invitation is no longer active. Ask your company owner for a new invitation."
+      );
+    }
+
+    // Check invitation expiry.
+    if (
+      invitation.expires_at &&
+      new Date(invitation.expires_at).getTime() <= Date.now()
+    ) {
+      throw new Error(
+        "This invitation has expired. Ask your company owner to send a new invitation."
+      );
+    }
+
+    // Invitation is ready.
+    setButton("Accept invitation", false);
+    button.onclick = acceptInvitation;
+  }
+
+  async function acceptInvitation() {
+
+    if (busy || !invitation || !currentUser) return;
+
+    busy = true;
+    setButton("Accepting invitation...", true);
+    hideMessage();
+
+    try {
+
+      // Recheck authenticated user before accepting.
+      const {
+        data: authData,
+        error: authError
+      } = await db.auth.getUser();
+
+      if (authError) throw authError;
+
+      const latestUser = authData?.user;
+
+      if (!latestUser) {
+        location.replace(loginUrl());
+        return;
+      }
+
+      if (
+        normalizeEmail(latestUser.email) !==
+        normalizeEmail(invitation.email)
+      ) {
+        throw new Error(
+          "Your signed-in account does not match the invited email."
+        );
+      }
+
+      // Server must validate token, expiry, email and create membership.
+      const {
+        data: result,
+        error
+      } = await db.rpc(
+        "accept_company_invitation",
+        {
+          p_invitation_token: token
+        }
+      );
+
+      if (error) throw error;
+
+      if (!result || result.success !== true) {
+        throw new Error(
+          result?.message ||
+          "The invitation could not be accepted."
+        );
+      }
+
+      $("inviteStatus").textContent = "Accepted";
+
+      showMessage(
+        "Invitation accepted successfully! Opening your workspace...",
+        "success"
+      );
+
+      setButton("Opening dashboard...", true);
+
+      location.replace("dashboard.html");
+
+    } catch (error) {
+
+      console.error("Invitation acceptance error:", error);
+
+      busy = false;
+      setButton("Try again", false);
+
+      showMessage(
+        error.message ||
+        "Unable to accept this invitation. Please try again.",
+        "error"
+      );
+    }
+  }
+
+  try {
+    await init();
+
+  } catch (error) {
+
+    console.error("Invitation loading error:", error);
+
+    showError(
+      error.message ||
+      "Unable to load your invitation. Please try again."
+    );
+  }
+
+})();
+</script>
+
+</body>
+</html>

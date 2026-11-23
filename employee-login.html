@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Employee Sign In | Pipewise</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #0B0B0B;
+      --blue: #0645FF;
+      --muted: #737783;
+      --border: #E7E9EF;
+      --background: #F6F7FA;
+      --white: #FFFFFF;
+      --danger: #D92D20;
+      --success: #16803C;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--black);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .navbar {
+      height: 76px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand svg { width: 155px; height: auto; display: block; }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #555B68;
+    }
+
+    .back-link:hover { color: var(--blue); }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 54px 20px;
+    }
+
+    .login-layout {
+      width: 100%;
+      max-width: 1000px;
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border: 1px solid #DDE5FF;
+      border-radius: 30px;
+      background: #EEF2FF;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .intro h1 {
+      margin: 24px 0 16px;
+      font-size: clamp(36px, 5vw, 53px);
+      line-height: 1.12;
+      letter-spacing: -2.6px;
+      font-weight: 800;
+    }
+
+    .intro h1 span { color: var(--blue); }
+
+    .intro-description {
+      max-width: 430px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .features {
+      display: grid;
+      gap: 17px;
+      margin-top: 32px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #424754;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .feature-icon {
+      width: 27px;
+      height: 27px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #E9EEFF;
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .card {
+      width: 100%;
+      padding: 36px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 15px 50px rgba(20, 28, 50, .06);
+    }
+
+    .card-logo {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--black);
+      margin-bottom: 24px;
+    }
+
+    .card-logo svg { width: 29px; height: 29px; }
+
+    .card-label {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .card h2 {
+      margin: 10px 0 8px;
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+
+    .card-description {
+      margin: 0 0 25px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .google-btn {
+      width: 100%;
+      height: 49px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--black);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .google-btn:hover {
+      border-color: #B7C5FF;
+      background: #FAFBFF;
+    }
+
+    .google-btn:disabled,
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .google-logo { width: 19px; height: 19px; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 23px 0;
+      color: #969BA6;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--border);
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .form-group input {
+      width: 100%;
+      height: 47px;
+      padding: 0 13px;
+      border: 1px solid #DDE0E7;
+      border-radius: 8px;
+      outline: none;
+      background: white;
+      color: var(--black);
+      font-family: inherit;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(6, 69, 255, .09);
+    }
+
+    .form-group input::placeholder { color: #A1A5AF; }
+
+    .password-wrap { position: relative; }
+
+    .password-wrap input { padding-right: 65px; }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .forgot-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .text-link {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 49px;
+      margin-top: 5px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--blue);
+      color: white;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .submit-btn:hover { background: #0039DC; }
+
+    .signup-section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .signup-section p {
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .create-account-btn {
+      display: inline-block;
+      margin: 5px 0;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .invite-note {
+      line-height: 1.6;
+      font-size: 10px !important;
+    }
+
+    .secure-note {
+      margin-top: 22px;
+      text-align: center;
+      color: #8B909B;
+      font-size: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 25px;
+      z-index: 10;
+      width: calc(100% - 32px);
+      max-width: 430px;
+      padding: 14px 17px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 10px 35px rgba(0,0,0,.12);
+      color: #454B57;
+      font-size: 12px;
+      line-height: 1.5;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 10px);
+      transition: .2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .toast.error { color: var(--danger); }
+    .toast.success { color: var(--success); }
+
+    footer {
+      padding: 22px;
+      text-align: center;
+      color: #9297A2;
+      font-size: 11px;
+    }
+
+    @media (max-width: 760px) {
+      .navbar { height: 65px; padding: 0 20px; }
+      .brand svg { width: 125px; }
+      main { padding: 32px 16px; }
+      .login-layout {
+        max-width: 440px;
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+      .intro { text-align: center; }
+      .intro h1 {
+        margin-top: 18px;
+        font-size: 35px;
+        letter-spacing: -1.7px;
+      }
+      .intro-description { margin: auto; font-size: 13px; }
+      .features {
+        max-width: 300px;
+        margin: 22px auto 0;
+        text-align: left;
+      }
+      .card { padding: 27px 23px; }
+    }
+
+    @media (max-width: 380px) {
+      .back-link { font-size: 11px; }
+      .intro h1 { font-size: 30px; }
+      .card { padding: 23px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand" aria-label="Pipewise Home">
+      <svg
+        class="brand-logo"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="20 70 663 162"
+        role="img"
+        aria-label="Pipewise"
+      >
+        <rect x="20" y="70" width="663" height="162" fill="#ffffff"/>
+
+        <path
+          d="M49.2 190 V90.1 H101.1 A23.5 23.5 0 0 1 101.1 137.1 H86.1"
+          fill="none"
+          stroke="#0B0B0B"
+          stroke-width="18.5"
+          stroke-linejoin="miter"
+        />
+
+        <path
+          d="M76 151.5 C76 151.5 68.8 161.3 68.8 169.2 A7.2 7.2 0 0 0 83.2 169.2 C83.2 161.3 76 151.5 76 151.5 Z"
+          fill="#0645FF"
+        />
+
+        <path
+          d="M149.555 190H168.012V112.656H149.555ZM158.784 101.157C165.083 101.157 169.843 96.616 169.843 90.610C169.843 84.677 165.083 80.136 158.784 80.136C152.485 80.136 147.724 84.677 147.724 90.610C147.724 96.616 152.485 101.157 158.784 101.157ZM183.418 220.615H201.875V178.354H202.095C206.929 187.143 215.059 191.538 225.166 191.538C245.381 191.538 258.638 175.351 258.638 151.254C258.638 127.451 245.162 111.118 225.240 111.118C215.206 111.118 206.636 115.219 201.802 123.422H201.583V112.656H183.418ZM220.845 176.083C208.760 176.083 200.850 166.342 200.850 151.254C200.850 136.240 208.760 126.425 220.845 126.425C232.271 126.425 239.961 135.288 239.961 151.254C239.961 167.294 232.271 176.083 220.845 176.083ZM304.586 191.757C322.677 191.757 337.033 181.284 339.962 166.123H322.677C320.553 172.714 314.328 177.182 305.026 177.182C292.575 177.182 285.397 168.759 284.958 156.162H340.915V151.108C340.915 127.377 326.120 110.898 303.854 110.898C282.174 110.898 266.867 127.890 266.867 151.401C266.867 174.838 281.369 191.757 304.586 191.757ZM285.104 143.417C286.349 132.358 293.454 125.546 304.147 125.546C314.840 125.546 322.018 132.358 323.190 143.417Z"
+          fill="#0B0B0B"
+        />
+
+        <path
+          d="M369.431 190H388.474L397.996 157.773C400.120 150.595 402.024 143.051 403.928 135.507C405.906 143.051 407.810 150.595 409.861 157.773L419.236 190H438.425L462.375 112.656H442.747L434.763 142.026C432.346 151.181 430.076 160.996 427.878 170.590C425.461 160.996 423.118 151.181 420.627 142.026L412.498 112.656H395.432L387.229 142.026C384.666 151.254 382.322 161.142 379.905 170.737C377.561 161.142 375.364 151.254 372.947 142.026L364.963 112.656H345.554ZM470.897 190H489.354V112.656H470.897ZM480.125 101.157C486.424 101.157 491.185 96.616 491.185 90.610C491.185 84.677 486.424 80.136 480.125 80.136C473.827 80.136 469.066 84.677 469.066 90.610C469.066 96.616 473.827 101.157 480.125 101.157ZM535.083 191.831C554.199 191.831 567.895 182.309 567.895 167.221C567.895 155.869 560.791 149.130 545.483 145.908L531.567 143.051C525.122 141.660 521.313 138.803 521.313 134.189C521.313 128.916 526.293 124.814 534.423 124.814C542.846 124.814 548.486 129.868 548.632 136.752H565.991C565.551 120.859 552.734 110.971 533.984 110.971C515.087 110.971 502.856 120.566 502.856 134.775C502.856 146.494 510.620 154.038 525.415 157.114L538.598 159.824C545.117 161.215 549.145 163.925 549.145 168.613C549.145 174.106 543.725 177.988 534.790 177.988C525.561 177.988 520.141 173.666 519.335 166.123H501.098C502.270 182.749 516.259 191.831 535.083 191.831ZM613.624 191.757C631.714 191.757 646.070 181.284 649 166.123H631.714C629.590 172.714 623.365 177.182 614.063 177.182C601.612 177.182 594.434 168.759 593.995 156.162H649.952V151.108C649.952 127.377 635.157 110.898 612.891 110.898C591.211 110.898 575.904 127.890 575.904 151.401C575.904 174.838 590.406 191.757 613.624 191.757ZM594.141 143.417C595.386 132.358 602.491 125.546 613.184 125.546C623.877 125.546 631.055 132.358 632.227 143.417Z"
+          fill="#0645FF"
+        />
+      </svg> 
+    </a>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </header>
+
+  <main>
+    <div class="login-layout">
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Built for plumbing teams</div>
+        <h1>Your team.<br>Your work.<br><span>One workspace.</span></h1>
+
+        <p class="intro-description">
+          Pipewise helps plumbing teams organize inspections,
+          access job information, and learn from shared knowledge
+          in one simple workspace.
+        </p>
+
+        <div class="features">
+          <div class="feature"><span class="feature-icon">✓</span> Access your assigned work</div>
+          <div class="feature"><span class="feature-icon">✓</span> Keep inspection information organized</div>
+          <div class="feature"><span class="feature-icon">✓</span> Learn from your team's knowledge library</div>
+        </div>
+      </section>
+
+      <section class="card">
+        
+        <div class="card-label">Employee Portal</div>
+        <h2>Welcome back</h2>
+        <p class="card-description">Sign in to continue to your employee workspace.</p>
+
+        <button type="button" class="google-btn" id="googleLoginBtn">
+          <svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15z"/>
+            <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/>
+            <path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7V15H5.8a20 20 0 0 0 0 18l6.8-5.5z"/>
+            <path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.9-5.9A19.7 19.7 0 0 0 24 4 20 20 0 0 0 5.8 15l6.8 5.5c1.6-4.8 6.1-8.4 11.4-8.4z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="divider">OR CONTINUE WITH EMAIL</div>
+
+        <form id="employeeLoginForm">
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" placeholder="you@company.com" autocomplete="username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" id="togglePassword">Show</button>
+            </div>
+          </div>
+
+          <div class="forgot-row">
+            <a href="employee-forgot-password.html" class="text-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="submit-btn" id="loginBtn">Sign in to employee workspace</button>
+        </form>
+
+        <div class="signup-section">
+          <p>Don't have an employee account?</p>
+          <a href="employee-signup.html" class="create-account-btn">Create Account</a>
+          <p class="invite-note">
+            If your company uses invitations, ask your owner or manager
+            to invite you to the team.
+          </p>
+        </div>
+
+        <div class="secure-note">Secure access to your Pipewise workspace</div>
+      </section>
+    </div>
+  </main>
+
+  <footer>© <span id="currentYear"></span> Pipewise. All rights reserved.</footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="pipewise.js/app.js"></script>
+
+  
+<script>
+"use strict";
+
+(() => {
+  const $ = id => document.getElementById(id);
+
+  const form = $("employeeLoginForm");
+  const emailInput = $("email");
+  const passwordInput = $("password");
+  const loginBtn = $("loginBtn");
+  const googleBtn = $("googleLoginBtn");
+  const togglePassword = $("togglePassword");
+  const toast = $("toast");
+
+  $("currentYear").textContent = new Date().getFullYear();
+
+  let busy = false;
+  let toastTimer;
+
+  const LOGIN_TEXT = "Sign in to employee workspace";
+  const GOOGLE_TEXT = "Continue with Google";
+
+  function notify(message, type = "error") {
+    clearTimeout(toastTimer);
+
+    toast.textContent = message;
+    toast.className = "toast show " + type;
+
+    toastTimer = setTimeout(() => {
+      toast.className = "toast";
+    }, 5000);
+  }
+
+  function getDB() {
+    if (!window.pipewiseDB?.auth) {
+      throw new Error(
+        "Login service unavailable. Please refresh the page."
+      );
+    }
+
+    return window.pipewiseDB;
+  }
+
+  function setBusy(value) {
+    busy = value;
+
+    loginBtn.disabled = value;
+    googleBtn.disabled = value;
+
+    loginBtn.textContent = value
+      ? "Please wait..."
+      : LOGIN_TEXT;
+
+    googleBtn.textContent = value
+      ? "Please wait..."
+      : GOOGLE_TEXT;
+  }
+
+  function getInvitationToken() {
+    const params = new URLSearchParams(location.search);
+
+    return (
+      params.get("token") ||
+      params.get("invitation_token") ||
+      params.get("invite")
+    );
+  }
+
+  function goToInvitation() {
+    const url = new URL(
+      "accept-invitation.html",
+      location.href
+    );
+
+    const token = getInvitationToken();
+
+    if (token) {
+      url.searchParams.set("token", token);
+    }
+
+    location.replace(url.href);
+  }
+
+  async function rejectAccount(client, message) {
+    try {
+      await client.auth.signOut({ scope: "local" });
+    } catch (error) {
+      console.error("Session cleanup error:", error);
+    }
+
+    notify(message, "error");
+    setBusy(false);
+  }
+
+  // EMPLOYEE ROLE VERIFICATION
+  async function continueEmployee(user) {
+    const client = getDB();
+
+    if (!user?.id) {
+      throw new Error("Unable to verify your account.");
+    }
+
+    // Invitation acceptance is a separate flow.
+    if (getInvitationToken()) {
+      goToInvitation();
+      return;
+    }
+
+    const { data: memberships, error } = await client
+      .from("company_members")
+      .select("company_id, role")
+      .eq("user_id", user.id);
+
+    if (error) {
+      throw error;
+    }
+
+    const records = memberships || [];
+
+    if (records.length === 0) {
+      await rejectAccount(
+        client,
+        "No employee workspace found. Please ask your company owner for an invitation."
+      );
+      return;
+    }
+
+    // Never allow owner accounts through employee login.
+    const hasOwnerRole = records.some(item =>
+      String(item.role || "")
+        .trim()
+        .toLowerCase() === "owner"
+    );
+
+    if (hasOwnerRole) {
+      await rejectAccount(
+        client,
+        "This is an owner account. Please use Owner Login instead."
+      );
+      return;
+    }
+
+    const validMemberships = records.filter(item =>
+      item.company_id &&
+      String(item.role || "").trim() !== ""
+    );
+
+    if (validMemberships.length === 0) {
+      await rejectAccount(
+        client,
+        "Your employee membership is invalid. Contact your company owner."
+      );
+      return;
+    }
+
+    if (validMemberships.length > 1) {
+      await rejectAccount(
+        client,
+        "Your account belongs to multiple workspaces. Please contact your company owner."
+      );
+      return;
+    }
+
+    // Employee verified successfully.
+    // Use the shared role-based dashboard.
+    location.replace("dashboard.html");
+  }
+
+  // PASSWORD VISIBILITY
+  togglePassword.addEventListener("click", () => {
+    const show = passwordInput.type === "password";
+
+    passwordInput.type = show ? "text" : "password";
+    togglePassword.textContent = show ? "Hide" : "Show";
+  });
+
+  // EMAIL LOGIN
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (busy) return;
+
+    if (!form.reportValidity()) return;
+
+    setBusy(true);
+
+    try {
+      const client = getDB();
+
+      const { data, error } =
+        await client.auth.signInWithPassword({
+          email: emailInput.value.trim(),
+          password: passwordInput.value
+        });
+
+      if (error) throw error;
+
+      if (!data.user) {
+        throw new Error("Unable to verify your account.");
+      }
+
+      await continueEmployee(data.user);
+
+    } catch (error) {
+      console.error("Employee login error:", error);
+
+      const message =
+        String(error.message || "").toLowerCase()
+          .includes("email not confirmed")
+          ? "Please verify your email before signing in."
+          : error.message || "Unable to sign in. Please try again.";
+
+      notify(message, "error");
+      setBusy(false);
+    }
+  });
+
+  // GOOGLE LOGIN
+  googleBtn.addEventListener("click", async () => {
+    if (busy) return;
+
+    setBusy(true);
+
+    try {
+      const client = getDB();
+
+      const redirectURL = new URL(
+        "employee-login.html" + location.search,
+        location.href
+      ).href;
+
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+
+        options: {
+          redirectTo: redirectURL,
+
+          queryParams: {
+            prompt: "select_account"
+          }
+        }
+      });
+
+      if (error) throw error;
+
+    } catch (error) {
+      console.error("Employee Google login error:", error);
+
+      notify(
+        error.message || "Google login could not start.",
+        "error"
+      );
+
+      setBusy(false);
+    }
+  });
+
+  // EXISTING SESSION VERIFICATION
+  async function initialize() {
+    try {
+      const client = getDB();
+
+      const { data, error } =
+        await client.auth.getSession();
+
+      if (error) throw error;
+
+      if (!data.session?.user) {
+        return;
+      }
+
+      setBusy(true);
+
+      await continueEmployee(data.session.user);
+
+    } catch (error) {
+      console.error("Employee session verification error:", error);
+
+      notify(
+        error.message || "Unable to verify your session.",
+        "error"
+      );
+
+      setBusy(false);
+    }
+  }
+
+  initialize();
+
+})();
+</script>
+
+</body>
+</html>

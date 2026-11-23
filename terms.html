@@ -1,0 +1,1417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+
+<title>Terms & Conditions | Pipewise</title>
+
+<meta name="description" content="Read the Pipewise Terms and Conditions governing access to and use of the Pipewise business management platform.">
+
+<style>
+:root{
+    --bg:#ffffff;
+    --surface:#ffffff;
+    --fg:#0b0b0b;
+    --muted:#687080;
+    --accent:#0645FF;
+    --line:#e8eaf0;
+    --soft:#f5f7fb;
+    --header:rgba(255,255,255,.94);
+}
+
+@media(prefers-color-scheme:dark){
+    :root{
+        --bg:#101216;
+        --surface:#171b22;
+        --fg:#f4f5f7;
+        --muted:#a1a9b7;
+        --accent:#6387ff;
+        --line:#2b303a;
+        --soft:#1d222b;
+        --header:rgba(16,18,22,.94);
+    }
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,
+    "Segoe UI",Roboto,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+}
+
+a{
+    color:var(--accent);
+    text-decoration:none;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+/* HEADER */
+
+.site-header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--header);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+}
+
+.header-inner{
+    max-width:1100px;
+    min-height:76px;
+    margin:auto;
+    padding:12px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand-logo{
+    display:block;
+    width:160px;
+    height:auto;
+    max-width:100%;
+}
+
+.back-link{
+    color:var(--fg);
+    font-size:13px;
+    font-weight:650;
+    padding:9px 15px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    transition:.2s;
+}
+
+.back-link:hover{
+    background:var(--soft);
+    text-decoration:none;
+}
+
+/* MAIN */
+
+main{
+    max-width:850px;
+    margin:0 auto;
+    padding:65px 24px 90px;
+}
+
+.page-label{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 11px;
+    border:1px solid var(--line);
+    border-radius:30px;
+    color:var(--accent);
+    font-size:11px;
+    font-weight:750;
+    letter-spacing:.7px;
+    text-transform:uppercase;
+}
+
+.page-label::before{
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--accent);
+}
+
+h1{
+    margin:20px 0 8px;
+    font-size:clamp(32px,5vw,46px);
+    line-height:1.15;
+    letter-spacing:-1.8px;
+    font-weight:800;
+}
+
+.subtitle{
+    margin:0;
+    color:var(--muted);
+    font-size:15px;
+}
+
+.meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px 22px;
+    margin-top:25px;
+    padding:17px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    color:var(--muted);
+    font-size:12px;
+}
+
+.meta strong{
+    color:var(--fg);
+    font-weight:650;
+}
+
+/* INTRO */
+
+.intro{
+    margin:30px 0 38px;
+    padding:21px 23px;
+    background:var(--soft);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent);
+    border-radius:10px;
+}
+
+.intro p{
+    margin:0;
+}
+
+/* CONTENT */
+
+.content-section{
+    margin-top:35px;
+}
+
+h2{
+    margin:0 0 13px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    font-size:19px;
+    line-height:1.4;
+    font-weight:750;
+    letter-spacing:-.35px;
+}
+
+.content-section:first-of-type h2{
+    border-top:0;
+}
+
+p{
+    margin:0 0 13px;
+}
+
+ul{
+    margin:10px 0 17px;
+    padding-left:23px;
+}
+
+li{
+    margin-bottom:7px;
+    padding-left:3px;
+}
+
+li::marker{
+    color:var(--accent);
+}
+
+strong{
+    font-weight:700;
+}
+
+/* PRICING */
+
+.pricing-list{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:18px 0;
+}
+
+.price-card{
+    padding:18px;
+    background:var(--soft);
+    border:1px solid var(--line);
+    border-radius:11px;
+}
+
+.price-card h3{
+    margin:0 0 7px;
+    font-size:14px;
+}
+
+.price{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.price span{
+    font-size:12px;
+    font-weight:500;
+    color:var(--muted);
+    letter-spacing:0;
+}
+
+/* NOTICE */
+
+.notice{
+    margin:18px 0;
+    padding:15px 18px;
+    background:var(--soft);
+    border-radius:9px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* PLACEHOLDERS */
+
+.todo{
+    background:rgba(255,190,0,.17);
+    color:inherit;
+    padding:2px 5px;
+    border-radius:4px;
+    border-bottom:1px dashed #d69a00;
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid var(--line);
+    background:var(--soft);
+}
+
+.footer-inner{
+    max-width:850px;
+    margin:auto;
+    padding:30px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:18px;
+}
+
+.footer-brand{
+    font-weight:800;
+    font-size:17px;
+    letter-spacing:-.5px;
+}
+
+.footer-brand span{
+    color:var(--accent);
+}
+
+.footer-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+}
+
+.footer-links a{
+    color:var(--muted);
+    font-size:12px;
+    font-weight:600;
+}
+
+.copyright{
+    width:100%;
+    padding-top:15px;
+    border-top:1px solid var(--line);
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .header-inner{
+        min-height:65px;
+        padding:10px 17px;
+    }
+
+    .brand-logo{
+        width:135px;
+    }
+
+    .back-link{
+        font-size:12px;
+        padding:8px 11px;
+    }
+
+    main{
+        padding:42px 19px 65px;
+    }
+
+    h1{
+        font-size:34px;
+    }
+
+    .pricing-list{
+        grid-template-columns:1fr;
+    }
+
+    .price-card{
+        padding:15px 17px;
+    }
+
+    .footer-inner{
+        padding:25px 19px;
+    }
+}
+
+@media print{
+    .site-header,
+    footer{
+        display:none;
+    }
+
+    body{
+        background:#fff;
+        color:#000;
+    }
+
+    main{
+        max-width:100%;
+        padding:0;
+    }
+
+    a{
+        color:#000;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <!-- Official Pipewise SVG logo -->
+        <svg
+            class="brand-logo"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="20 70 663 162"
+            role="img"
+            aria-label="Pipewise"
+        >
+            <rect x="20" y="70" width="663" height="162" fill="#ffffff"/>
+
+            <path
+                d="M49.2 190 V90.1 H101.1 A23.5 23.5 0 0 1 101.1 137.1 H86.1"
+                fill="none"
+                stroke="#0B0B0B"
+                stroke-width="18.5"
+                stroke-linejoin="miter"
+            />
+
+            <path
+                d="M76 151.5 C76 151.5 68.8 161.3 68.8 169.2 A7.2 7.2 0 0 0 83.2 169.2 C83.2 161.3 76 151.5 76 151.5 Z"
+                fill="#0645FF"
+            />
+
+            <path
+                d="M149.555 190H168.012V112.656H149.555ZM158.784 101.157C165.083 101.157 169.843 96.616 169.843 90.610C169.843 84.677 165.083 80.136 158.784 80.136C152.485 80.136 147.724 84.677 147.724 90.610C147.724 96.616 152.485 101.157 158.784 101.157ZM183.418 220.615H201.875V178.354H202.095C206.929 187.143 215.059 191.538 225.166 191.538C245.381 191.538 258.638 175.351 258.638 151.254C258.638 127.451 245.162 111.118 225.240 111.118C215.206 111.118 206.636 115.219 201.802 123.422H201.583V112.656H183.418ZM220.845 176.083C208.760 176.083 200.850 166.342 200.850 151.254C200.850 136.240 208.760 126.425 220.845 126.425C232.271 126.425 239.961 135.288 239.961 151.254C239.961 167.294 232.271 176.083 220.845 176.083ZM304.586 191.757C322.677 191.757 337.033 181.284 339.962 166.123H322.677C320.553 172.714 314.328 177.182 305.026 177.182C292.575 177.182 285.397 168.759 284.958 156.162H340.915V151.108C340.915 127.377 326.120 110.898 303.854 110.898C282.174 110.898 266.867 127.890 266.867 151.401C266.867 174.838 281.369 191.757 304.586 191.757ZM285.104 143.417C286.349 132.358 293.454 125.546 304.147 125.546C314.840 125.546 322.018 132.358 323.190 143.417Z"
+                fill="#0B0B0B"
+            />
+
+            <path
+                d="M369.431 190H388.474L397.996 157.773C400.120 150.595 402.024 143.051 403.928 135.507C405.906 143.051 407.810 150.595 409.861 157.773L419.236 190H438.425L462.375 112.656H442.747L434.763 142.026C432.346 151.181 430.076 160.996 427.878 170.590C425.461 160.996 423.118 151.181 420.627 142.026L412.498 112.656H395.432L387.229 142.026C384.666 151.254 382.322 161.142 379.905 170.737C377.561 161.142 375.364 151.254 372.947 142.026L364.963 112.656H345.554ZM470.897 190H489.354V112.656H470.897ZM480.125 101.157C486.424 101.157 491.185 96.616 491.185 90.610C491.185 84.677 486.424 80.136 480.125 80.136C473.827 80.136 469.066 84.677 469.066 90.610C469.066 96.616 473.827 101.157 480.125 101.157ZM535.083 191.831C554.199 191.831 567.895 182.309 567.895 167.221C567.895 155.869 560.791 149.130 545.483 145.908L531.567 143.051C525.122 141.660 521.313 138.803 521.313 134.189C521.313 128.916 526.293 124.814 534.423 124.814C542.846 124.814 548.486 129.868 548.632 136.752H565.991C565.551 120.859 552.734 110.971 533.984 110.971C515.087 110.971 502.856 120.566 502.856 134.775C502.856 146.494 510.620 154.038 525.415 157.114L538.598 159.824C545.117 161.215 549.145 163.925 549.145 168.613C549.145 174.106 543.725 177.988 534.790 177.988C525.561 177.988 520.141 173.666 519.335 166.123H501.098C502.270 182.749 516.259 191.831 535.083 191.831ZM613.624 191.757C631.714 191.757 646.070 181.284 649 166.123H631.714C629.590 172.714 623.365 177.182 614.063 177.182C601.612 177.182 594.434 168.759 593.995 156.162H649.952V151.108C649.952 127.377 635.157 110.898 612.891 110.898C591.211 110.898 575.904 127.890 575.904 151.401C575.904 174.838 590.406 191.757 613.624 191.757ZM594.141 143.417C595.386 132.358 602.491 125.546 613.184 125.546C623.877 125.546 631.055 132.358 632.227 143.417Z"
+                fill="#0645FF"
+            />
+        </svg>
+
+        <a class="back-link" href="index.html">
+            Back to Home
+        </a>
+
+    </div>
+</header>
+
+
+<main>
+
+    <div class="page-label">Legal Information</div>
+
+    <h1>Terms & Conditions</h1>
+
+    <p class="subtitle">
+        The terms governing your use of the Pipewise platform.
+    </p>
+
+    <div class="meta">
+        <span><strong>Effective Date:</strong> November 19, 2026</span>
+        <span><strong>Last Updated:</strong> November 19, 2026</span>
+    </div>
+
+    <div class="intro">
+        <p>
+            Please read these Terms & Conditions carefully before
+            accessing or using Pipewise. These terms explain your
+            rights and responsibilities when using our platform.
+        </p>
+    </div>
+
+
+    <section class="content-section">
+
+        <h2>1. Introduction</h2>
+
+        <p>
+            Welcome to Pipewise, operated by
+            <span class="todo">[LEGAL ENTITY OR OPERATOR NAME]</span>
+            ("Pipewise", "we", "us", or "our").
+        </p>
+
+        <p>
+            Pipewise is a software-as-a-service (SaaS) platform
+            designed to help plumbing businesses manage customer
+            records, inspections, photo documentation, team
+            knowledge, employee workflows, and related business
+            operations.
+        </p>
+
+        <p>
+            These Terms & Conditions govern your access to and use
+            of the Pipewise website, application, and related
+            services.
+        </p>
+
+        <p>
+            By creating an account, purchasing a subscription,
+            or using Pipewise, you agree to these Terms.
+            If you do not agree, you must not use the services.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>2. Eligibility and Account Registration</h2>
+
+        <p>To use Pipewise, you must:</p>
+
+        <ul>
+            <li>Provide accurate and complete registration information.</li>
+            <li>Be legally authorized to represent your business.</li>
+            <li>Maintain the confidentiality of your login credentials.</li>
+            <li>Ensure that employees accessing your account are authorized users.</li>
+            <li>Notify Pipewise promptly of suspected unauthorized access.</li>
+            <li>Maintain accurate account and billing information.</li>
+        </ul>
+
+        <p>
+            Business owners and account administrators are
+            responsible for managing their company accounts
+            and authorizing employee access.
+        </p>
+
+        <p>
+            You must not share individual login credentials
+            in a way that compromises account security.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>3. Description of Services</h2>
+
+        <p>
+            Pipewise provides business management and workflow
+            tools that may include:
+        </p>
+
+        <ul>
+            <li>Customer management and customer records.</li>
+            <li>Digital inspection management.</li>
+            <li>Inspection documentation and photo uploads.</li>
+            <li>Knowledge library and business documentation.</li>
+            <li>Employee and team management.</li>
+            <li>Employee training and knowledge progress tracking.</li>
+            <li>Inspection history and reports.</li>
+            <li>Related workflow and operational tools.</li>
+        </ul>
+
+        <p>
+            Available functionality, storage limits, and usage
+            allowances may vary according to your subscription plan.
+        </p>
+
+        <p>
+            Pipewise may introduce, modify, improve, or discontinue
+            features as the platform evolves, subject to applicable
+            law and these Terms.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>4. Subscription Plans and Pricing</h2>
+
+        <p>
+            Pipewise currently offers the following subscription plans:
+        </p>
+
+        <div class="pricing-list">
+
+            <div class="price-card">
+                <h3>Basic</h3>
+                <div class="price">$99 <span>/ month</span></div>
+            </div>
+
+            <div class="price-card">
+                <h3>Essential</h3>
+                <div class="price">$199 <span>/ month</span></div>
+            </div>
+
+            <div class="price-card">
+                <h3>Pro</h3>
+                <div class="price">$299 <span>/ month</span></div>
+            </div>
+
+        </div>
+
+        <p>
+            Subscription features, usage limits, and availability
+            may vary by plan. The applicable plan details and
+            charges will be displayed before purchase.
+        </p>
+
+        <p>
+            Subscriptions are billed monthly and automatically
+            renew each month unless cancelled before the next
+            renewal date.
+        </p>
+
+        <p>
+            Pipewise may change subscription pricing.
+            Where required by applicable law, customers will
+            receive advance notice of price changes.
+            We intend to provide at least 30 days' notice
+            before a price increase takes effect.
+        </p>
+
+        <p>
+            If you do not agree with a price change, you may
+            cancel your subscription before the new price
+            becomes effective.
+        </p>
+
+        <p>
+            Applicable taxes, currency conversion charges,
+            and payment provider fees, if any, will be
+            disclosed as required before purchase.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>5. One-Time Setup and Onboarding Fees</h2>
+
+        <p>
+            Pipewise may charge a one-time setup and onboarding
+            fee depending on the size and requirements of the
+            customer's business.
+        </p>
+
+        <ul>
+            <li><strong>1–3 employees:</strong> Free setup.</li>
+            <li><strong>4–8 employees:</strong> $499 one-time setup fee.</li>
+            <li><strong>9–20 employees:</strong> $999 one-time setup fee.</li>
+            <li><strong>More than 20 employees:</strong> Custom pricing.</li>
+        </ul>
+
+        <p>
+            Setup and onboarding services may include:
+        </p>
+
+        <ul>
+            <li>Initial account configuration.</li>
+            <li>Business-specific workflow configuration.</li>
+            <li>Employee onboarding assistance.</li>
+            <li>Inspection workflow setup.</li>
+            <li>Initial product guidance.</li>
+        </ul>
+
+        <p>
+            Setup fees are separate from recurring subscription
+            charges. Any applicable fee will be disclosed
+            before payment.
+        </p>
+
+        <p>
+            Refund eligibility for setup fees will be governed
+            by our Refund Policy and applicable law.
+            Any non-refundable portion must be clearly
+            disclosed before purchase.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>6. Payments and Billing</h2>
+
+        <p>
+            Payments are processed through authorized third-party
+            payment providers. Depending on the transaction,
+            a provider may act as the merchant of record or
+            reseller.
+        </p>
+
+        <p>You agree to:</p>
+
+        <ul>
+            <li>Pay all applicable subscription and setup charges.</li>
+            <li>Provide accurate billing information.</li>
+            <li>Maintain a valid payment method.</li>
+            <li>Pay applicable taxes where legally required.</li>
+            <li>Follow applicable payment provider terms.</li>
+        </ul>
+
+        <p>
+            Pipewise does not directly store complete payment
+            card details. Payment information is handled by
+            the applicable payment provider.
+        </p>
+
+        <p>
+            If a payment fails or remains unpaid, access to
+            certain paid features may be restricted until
+            the payment issue is resolved.
+        </p>
+
+        <p>
+            Your payment provider may separately display
+            transaction details, billing information,
+            and applicable taxes.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>7. Subscription Cancellation</h2>
+
+        <p>
+            You may cancel your subscription using the
+            cancellation process made available by the
+            payment provider, platform, or customer support.
+        </p>
+
+        <p>
+            Cancellation prevents future subscription renewals
+            once successfully processed.
+        </p>
+
+        <p>
+            Unless required by applicable law or expressly
+            provided in our Refund Policy, cancellation does
+            not automatically entitle you to a refund for
+            previously processed payments.
+        </p>
+
+        <p>
+            Access to paid features generally continues
+            until the end of the current paid billing period,
+            unless otherwise required by law or communicated
+            during cancellation.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>8. Refund Policy</h2>
+
+        <p>
+            Refund requests are handled according to our
+            separate Refund Policy.
+        </p>
+
+        <p>
+            Please review the Refund Policy before purchasing
+            a subscription or setup service.
+        </p>
+
+        <p>
+            <a href="[REFUND POLICY URL]">View Pipewise Refund Policy</a>
+        </p>
+
+        <p>
+            Nothing in these Terms limits any mandatory
+            refund, cancellation, or consumer rights
+            provided by applicable law.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>9. Acceptable Use</h2>
+
+        <p>
+            You agree to use Pipewise only for lawful business
+            purposes.
+        </p>
+
+        <p>You must not:</p>
+
+        <ul>
+            <li>Use Pipewise for unlawful activities.</li>
+            <li>Attempt unauthorized access to another account.</li>
+            <li>Interfere with platform security or availability.</li>
+            <li>Upload malicious software or harmful files.</li>
+            <li>Abuse platform APIs or infrastructure.</li>
+            <li>Attempt to bypass subscription or usage limits.</li>
+            <li>Distribute unlawful or infringing content.</li>
+            <li>Attempt to reverse engineer or compromise the platform.</li>
+            <li>Use Pipewise to violate another person's rights.</li>
+        </ul>
+
+        <p>
+            Pipewise may investigate suspected violations
+            and restrict or suspend accounts where reasonably
+            necessary, subject to applicable law.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>10. Customer Data and Ownership</h2>
+
+        <p>
+            You retain ownership of the business information
+            and content you upload to Pipewise.
+        </p>
+
+        <p>This may include:</p>
+
+        <ul>
+            <li>Customer records.</li>
+            <li>Inspection information.</li>
+            <li>Inspection photographs and documentation.</li>
+            <li>Knowledge library content.</li>
+            <li>Employee-related business records.</li>
+            <li>Other business information submitted by you.</li>
+        </ul>
+
+        <p>
+            You grant Pipewise a limited permission to host,
+            process, store, and transmit this information
+            only as reasonably necessary to provide,
+            maintain, secure, and support the services.
+        </p>
+
+        <p>
+            You are responsible for ensuring that you have
+            appropriate authorization and a lawful basis
+            to upload personal information, customer
+            property photographs, and employee information.
+        </p>
+
+        <p>
+            Pipewise does not claim ownership of your
+            uploaded business content.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>11. Privacy and Data Protection</h2>
+
+        <p>
+            Pipewise processes personal information according
+            to its Privacy Policy.
+        </p>
+
+        <p>
+            <a href="[PRIVACY POLICY URL]">View Pipewise Privacy Policy</a>
+        </p>
+
+        <p>
+            Pipewise may use third-party service providers
+            for hosting, authentication, storage, security,
+            analytics, and payment processing.
+        </p>
+
+        <p>
+            You are responsible for complying with applicable
+            privacy and data protection requirements when
+            collecting and uploading information about
+            your customers and employees.
+        </p>
+
+        <p>
+            Where required by applicable law, the parties
+            will enter into an appropriate data processing
+            agreement.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>12. Data Security</h2>
+
+        <p>
+            Pipewise uses reasonable technical and
+            organizational measures designed to protect
+            information processed through the platform.
+        </p>
+
+        <p>
+            However, no internet-based service or storage
+            system can guarantee absolute security.
+        </p>
+
+        <p>
+            You are responsible for maintaining secure
+            passwords, controlling employee permissions,
+            and promptly reporting suspected unauthorized
+            access to your account.
+        </p>
+
+        <p>
+            Pipewise will take reasonable steps to
+            investigate and respond to security incidents
+            in accordance with applicable legal requirements.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>13. Data Retention, Export and Deletion</h2>
+
+        <p>
+            You may request or export available business
+            data during an active subscription, subject
+            to platform functionality and applicable limits.
+        </p>
+
+        <p>
+            After subscription termination, Pipewise intends
+            to provide a 30-day period for data export,
+            where technically available and subject to
+            applicable law.
+        </p>
+
+        <p>
+            After this period, Pipewise may delete data
+            from active systems within a reasonable time,
+            except where retention is required by law
+            or reasonably necessary for legitimate
+            purposes such as dispute resolution,
+            fraud prevention, or security.
+        </p>
+
+        <p>
+            Backup copies may remain for a limited period
+            before being overwritten through normal
+            backup processes.
+        </p>
+
+        <p>
+            You may contact support to request account
+            or data deletion, subject to applicable
+            legal obligations.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>14. Employee Accounts and Business Responsibilities</h2>
+
+        <p>
+            Business owners and authorized administrators
+            are responsible for managing employee access
+            within their company accounts.
+        </p>
+
+        <ul>
+            <li>Granting appropriate employee permissions.</li>
+            <li>Removing access when an employee leaves the business.</li>
+            <li>Reviewing employee activities and submitted records.</li>
+            <li>Ensuring employees follow applicable business policies.</li>
+            <li>Maintaining the accuracy of company information.</li>
+        </ul>
+
+        <p>
+            Pipewise provides administrative tools but
+            does not independently manage your employees
+            or supervise your business operations.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>15. AI Features and Professional Decisions</h2>
+
+        <p>
+            Pipewise may introduce artificial intelligence
+            features, automated analysis, recommendations,
+            or inspection guidance in the future.
+        </p>
+
+        <p>
+            Any AI-generated output is provided for
+            informational and workflow assistance only.
+        </p>
+
+        <p>
+            AI-generated suggestions may be incomplete,
+            inaccurate, or unsuitable for a particular
+            situation.
+        </p>
+
+        <p>
+            AI outputs must not be treated as a substitute
+            for professional judgment, qualified plumbing
+            inspections, safety assessments, or applicable
+            building codes and regulations.
+        </p>
+
+        <p>
+            Business owners and qualified professionals
+            remain responsible for reviewing and verifying
+            information before making operational,
+            technical, or customer-related decisions.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>16. Intellectual Property</h2>
+
+        <p>
+            The Pipewise platform, software, branding,
+            website, design, logos, interface, and
+            associated intellectual property belong
+            to Pipewise or its respective licensors.
+        </p>
+
+        <p>
+            Subject to these Terms and an active subscription,
+            Pipewise grants you a limited, non-exclusive,
+            non-transferable right to access and use
+            the services for your internal business purposes.
+        </p>
+
+        <p>
+            You must not copy, resell, redistribute,
+            sublicense, or reverse engineer Pipewise
+            software without written authorization,
+            except where applicable law permits otherwise.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>17. Service Availability and Maintenance</h2>
+
+        <p>
+            Pipewise aims to provide reliable access
+            to its services but does not guarantee
+            uninterrupted availability.
+        </p>
+
+        <p>
+            Temporary interruptions may occur because of:
+        </p>
+
+        <ul>
+            <li>Scheduled maintenance.</li>
+            <li>Technical failures.</li>
+            <li>Third-party infrastructure interruptions.</li>
+            <li>Network or connectivity problems.</li>
+            <li>Security incidents.</li>
+            <li>Events outside our reasonable control.</li>
+        </ul>
+
+        <p>
+            Pipewise will make reasonable efforts to
+            restore affected services when interruptions
+            occur.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>18. Third-Party Services</h2>
+
+        <p>
+            Pipewise may rely on third-party providers
+            for authentication, hosting, storage,
+            payment processing, and other infrastructure.
+        </p>
+
+        <p>
+            These services may be subject to separate
+            terms, conditions, and privacy policies.
+        </p>
+
+        <p>
+            Pipewise is not responsible for independent
+            third-party services beyond its reasonable
+            control. However, this does not exclude
+            responsibilities that cannot legally
+            be excluded.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>19. Account Suspension and Termination</h2>
+
+        <p>
+            Pipewise may suspend or terminate access
+            where reasonably necessary if:
+        </p>
+
+        <ul>
+            <li>These Terms are materially violated.</li>
+            <li>Fraudulent activity is identified.</li>
+            <li>Payment obligations remain unpaid.</li>
+            <li>Platform security is threatened.</li>
+            <li>Continued access would violate applicable law.</li>
+        </ul>
+
+        <p>
+            Where reasonably possible and legally
+            permitted, notice will be provided before
+            suspension or termination.
+        </p>
+
+        <p>
+            You may contact support regarding account
+            termination, data export, and deletion requests.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>20. Disclaimer of Warranties</h2>
+
+        <p>
+            To the maximum extent permitted by applicable
+            law, the services are provided on an
+            "as is" and "as available" basis.
+        </p>
+
+        <p>
+            Pipewise does not guarantee that the
+            services will be error-free, uninterrupted,
+            completely secure, or suitable for every
+            business requirement.
+        </p>
+
+        <p>
+            Nothing in this section excludes warranties
+            or rights that cannot legally be excluded
+            under applicable law.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>21. Limitation of Liability</h2>
+
+        <p>
+            To the maximum extent permitted by law,
+            Pipewise will not be liable for indirect,
+            incidental, special, exemplary, or
+            consequential damages, including loss
+            of profits, revenue, business opportunities,
+            or data.
+        </p>
+
+        <p>
+            To the maximum extent permitted by law,
+            Pipewise's aggregate liability arising
+            from or relating to these Terms or the
+            services will not exceed the fees paid
+            by you to Pipewise for the services
+            during the 12 months immediately
+            preceding the event giving rise to
+            the claim.
+        </p>
+
+        <p>
+            Pipewise does not guarantee that the
+            platform will eliminate business errors,
+            inspection mistakes, operational losses,
+            or other business risks.
+        </p>
+
+        <p>
+            You remain responsible for your
+            professional plumbing services,
+            inspections, technical decisions,
+            and communications with your customers.
+        </p>
+
+        <p>
+            Nothing in these Terms excludes or
+            limits liability that cannot legally
+            be excluded or limited.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>22. Indemnification</h2>
+
+        <p>
+            To the extent permitted by applicable law,
+            you agree to indemnify and hold Pipewise
+            and its authorized representatives harmless
+            from third-party claims, damages, and
+            reasonable legal expenses arising from:
+        </p>
+
+        <ul>
+            <li>Content you upload or submit.</li>
+            <li>Your material breach of these Terms.</li>
+            <li>Your violation of applicable law.</li>
+            <li>Your infringement of another person's rights.</li>
+            <li>Your professional services provided to customers.</li>
+        </ul>
+
+        <p>
+            This section does not apply to the extent
+            a claim results from Pipewise's own
+            unlawful conduct or liability that
+            cannot legally be transferred.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>23. Force Majeure</h2>
+
+        <p>
+            Pipewise will not be responsible for
+            delays or failures caused by circumstances
+            beyond its reasonable control, including
+            natural disasters, government actions,
+            widespread network failures, power outages,
+            or major third-party infrastructure disruptions.
+        </p>
+
+        <p>
+            Pipewise will make reasonable efforts
+            to minimize the impact of such events
+            and restore affected services.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>24. Changes to These Terms</h2>
+
+        <p>
+            Pipewise may update these Terms to reflect
+            changes in services, legal requirements,
+            or business operations.
+        </p>
+
+        <p>
+            Updated Terms will be published on this
+            website with a revised Last Updated date.
+        </p>
+
+        <p>
+            Where required by applicable law,
+            customers will receive notice of
+            significant changes.
+        </p>
+
+        <p>
+            Your continued use of Pipewise after
+            updated Terms become effective will
+            be subject to applicable law and
+            the updated Terms.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>25. Governing Law and Dispute Resolution</h2>
+
+        <p>
+            These Terms will be governed by the laws
+            of <span class="todo">[APPLICABLE COUNTRY / STATE]</span>,
+            without regard to conflict-of-law principles,
+            subject to mandatory laws that apply to
+            the customer or transaction.
+        </p>
+
+        <p>
+            The courts located in
+            <span class="todo">[CITY, COUNTRY]</span>
+            will have jurisdiction over disputes
+            arising from these Terms, subject to
+            applicable mandatory legal requirements.
+        </p>
+
+        <p>
+            Before initiating formal proceedings,
+            the parties may attempt to resolve
+            disputes through good-faith discussions.
+        </p>
+
+        <p>
+            Nothing in this section limits any
+            mandatory rights or remedies available
+            under applicable law.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>26. General Provisions</h2>
+
+        <p>
+            If any provision of these Terms is
+            found to be invalid or unenforceable,
+            the remaining provisions will continue
+            to apply to the extent legally permitted.
+        </p>
+
+        <p>
+            Failure to enforce a provision does
+            not constitute a waiver of that provision.
+        </p>
+
+        <p>
+            You may not transfer your rights
+            under these Terms without prior
+            written authorization, except where
+            applicable law permits otherwise.
+        </p>
+
+    </section>
+
+
+    <section class="content-section">
+
+        <h2>27. Contact Information</h2>
+
+        <p>
+            For questions, support requests,
+            or legal inquiries regarding these Terms,
+            contact Pipewise:
+        </p>
+
+        <p>
+            <strong>Business:</strong> Pipewise<br>
+
+            <strong>Legal Operator:</strong>
+            <span class="todo">[LEGAL ENTITY OR OPERATOR NAME]</span><br>
+
+            <strong>Email:</strong>
+            <span class="todo">[OFFICIAL SUPPORT EMAIL]</span><br>
+
+            <strong>Website:</strong>
+            <span class="todo">[OFFICIAL WEBSITE URL]</span>
+        </p>
+
+    </section>
+
+
+    <div class="notice">
+        By creating an account, purchasing a subscription,
+        or using Pipewise, you acknowledge that you have
+        read and agreed to these Terms & Conditions,
+        subject to applicable law.
+    </div>
+
+</main>
+
+
+<footer>
+    <div class="footer-inner">
+
+        <div class="footer-brand">
+            Pipe<span>wise</span>
+        </div>
+
+        <nav class="footer-links" aria-label="Legal links">
+
+            <a href="index.html">Home</a>
+
+            <a href="[PRIVACY POLICY URL]">
+                Privacy Policy
+            </a>
+
+            <a href="[REFUND POLICY URL]">
+                Refund Policy
+            </a>
+
+            <a href="mailto:[OFFICIAL SUPPORT EMAIL]">
+                Contact
+            </a>
+
+        </nav>
+
+        <div class="copyright">
+            © 2026 Pipewise. All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

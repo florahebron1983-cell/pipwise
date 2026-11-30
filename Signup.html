@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Create Owner Account | Pipewise</title>
+  <meta name="description" content="Create your Pipewise plumbing business workspace.">
+
+  <style>
+    :root {
+      --black: #0B0B0B;
+      --blue: #0645FF;
+      --blue-dark: #0038D9;
+      --muted: #697386;
+      --border: #E5E7EB;
+      --surface: #FFFFFF;
+      --background: #F6F7FA;
+      --success: #087443;
+      --danger: #B42318;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+      color: var(--black);
+      background: var(--background);
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    .topbar {
+      max-width: 1240px;
+      margin: auto;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 155px;
+      height: auto;
+    }
+
+    .topbar-right {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .topbar-right a {
+      margin-left: 5px;
+      font-weight: 750;
+    }
+
+    .layout {
+      width: min(1180px, calc(100% - 40px));
+      margin: 12px auto 36px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      overflow: hidden;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
+      border: 1px solid #ECEEF2;
+    }
+
+    .hero {
+      padding: 48px 42px;
+      color: white;
+      background:
+        radial-gradient(circle at 90% 5%, rgba(6,69,255,.28), transparent 35%),
+        linear-gradient(145deg, #101010, #080808);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-logo {
+      width: 210px;
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 44px;
+      border-radius: 5px;
+    }
+
+    .hero-kicker {
+      color: #8FAAFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      max-width: 460px;
+      font-size: clamp(30px, 3.5vw, 43px);
+      line-height: 1.13;
+      letter-spacing: -1.7px;
+      margin-bottom: 17px;
+    }
+
+    .hero-description {
+      max-width: 440px;
+      color: #B8C0CF;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .features {
+      display: grid;
+      gap: 23px;
+    }
+
+    .feature {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .feature-number {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      color: #AFC3FF;
+      background: rgba(6,69,255,.16);
+      border: 1px solid rgba(100,140,255,.25);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .feature h3 {
+      font-size: 14px;
+      margin: 2px 0 5px;
+    }
+
+    .feature p {
+      color: #AAB3C2;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .hero-note {
+      margin-top: auto;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.13);
+      background: rgba(255,255,255,.055);
+      border-radius: 12px;
+      color: #C8D0DE;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .hero-note strong {
+      color: white;
+    }
+
+    .form-panel {
+      padding: 43px clamp(25px, 4vw, 54px);
+      background: white;
+    }
+
+    .form-heading {
+      margin-bottom: 27px;
+    }
+
+    .form-kicker {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+
+    .form-heading h2 {
+      font-size: clamp(27px, 3vw, 35px);
+      letter-spacing: -1.2px;
+      margin-bottom: 9px;
+    }
+
+    .form-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field select {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 13px;
+      color: var(--black);
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      font-size: 13px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .field input::placeholder {
+      color: #A0A7B4;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(6,69,255,.09);
+    }
+
+    .field select {
+      cursor: pointer;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 65px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 13px;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .field-hint {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 21px 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .terms input {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      accent-color: var(--blue);
+    }
+
+    .terms a {
+      font-weight: 700;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 51px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--blue);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: .65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success {
+      display: block;
+      color: var(--success);
+      background: #ECFDF3;
+      border: 1px solid #B7E4CC;
+    }
+
+    .message.error {
+      display: block;
+      color: var(--danger);
+      background: #FFF1F0;
+      border: 1px solid #F4C7C3;
+    }
+
+    .signin-bottom {
+      margin-top: 23px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .signin-bottom a {
+      margin-left: 4px;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 0 15px 25px;
+      text-align: center;
+      color: #9299A6;
+      font-size: 11px;
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 34px 30px;
+      }
+
+      .hero-logo {
+        width: 175px;
+        margin-bottom: 28px;
+      }
+
+      .hero-note {
+        margin-top: 28px;
+      }
+
+      .form-panel {
+        padding: 34px 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topbar {
+        padding: 18px 16px;
+      }
+
+      .brand-logo {
+        width: 125px;
+      }
+
+      .topbar-right {
+        font-size: 11px;
+      }
+
+      .layout {
+        width: calc(100% - 24px);
+        margin-top: 5px;
+        border-radius: 14px;
+      }
+
+      .hero,
+      .form-panel {
+        padding: 27px 21px;
+      }
+
+      .hero h1 {
+        font-size: 31px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="index.html" aria-label="Pipewise home">
+      <svg class="brand-logo"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="20 70 663 162"
+        role="img"
+        aria-label="Pipewise">
+        <rect x="20" y="70" width="663" height="162" fill="#ffffff"/>
+        <path d="M49.2 190 V90.1 H101.1 A23.5 23.5 0 0 1 101.1 137.1 H86.1"
+          fill="none" stroke="#0B0B0B" stroke-width="18.5"
+          stroke-linejoin="miter"/>
+        <path d="M76 151.5 C76 151.5 68.8 161.3 68.8 169.2 A7.2 7.2 0 0 0 83.2 169.2 C83.2 161.3 76 151.5 76 151.5 Z"
+          fill="#0645FF"/>
+        <path d="M149.555 190H168.012V112.656H149.555ZM158.784 101.157C165.083 101.157 169.843 96.616 169.843 90.610C169.843 84.677 165.083 80.136 158.784 80.136C152.485 80.136 147.724 84.677 147.724 90.610C147.724 96.616 152.485 101.157 158.784 101.157ZM183.418 220.615H201.875V178.354H202.095C206.929 187.143 215.059 191.538 225.166 191.538C245.381 191.538 258.638 175.351 258.638 151.254C258.638 127.451 245.162 111.118 225.240 111.118C215.206 111.118 206.636 115.219 201.802 123.422H201.583V112.656H183.418ZM220.845 176.083C208.760 176.083 200.850 166.342 200.850 151.254C200.850 136.240 208.760 126.425 220.845 126.425C232.271 126.425 239.961 135.288 239.961 151.254C239.961 167.294 232.271 176.083 220.845 176.083ZM304.586 191.757C322.677 191.757 337.033 181.284 339.962 166.123H322.677C320.553 172.714 314.328 177.182 305.026 177.182C292.575 177.182 285.397 168.759 284.958 156.162H340.915V151.108C340.915 127.377 326.120 110.898 303.854 110.898C282.174 110.898 266.867 127.890 266.867 151.401C266.867 174.838 281.369 191.757 304.586 191.757ZM285.104 143.417C286.349 132.358 293.454 125.546 304.147 125.546C314.840 125.546 322.018 132.358 323.190 143.417Z"
+          fill="#0B0B0B"/>
+        <path d="M369.431 190H388.474L397.996 157.773C400.120 150.595 402.024 143.051 403.928 135.507C405.906 143.051 407.810 150.595 409.861 157.773L419.236 190H438.425L462.375 112.656H442.747L434.763 142.026C432.346 151.181 430.076 160.996 427.878 170.590C425.461 160.996 423.118 151.181 420.627 142.026L412.498 112.656H395.432L387.229 142.026C384.666 151.254 382.322 161.142 379.905 170.737C377.561 161.142 375.364 151.254 372.947 142.026L364.963 112.656H345.554ZM470.897 190H489.354V112.656H470.897ZM480.125 101.157C486.424 101.157 491.185 96.616 491.185 90.610C491.185 84.677 486.424 80.136 480.125 80.136C473.827 80.136 469.066 84.677 469.066 90.610C469.066 96.616 473.827 101.157 480.125 101.157ZM535.083 191.831C554.199 191.831 567.895 182.309 567.895 167.221C567.895 155.869 560.791 149.130 545.483 145.908L531.567 143.051C525.122 141.660 521.313 138.803 521.313 134.189C521.313 128.916 526.293 124.814 534.423 124.814C542.846 124.814 548.486 129.868 548.632 136.752H565.991C565.551 120.859 552.734 110.971 533.984 110.971C515.087 110.971 502.856 120.566 502.856 134.775C502.856 146.494 510.620 154.038 525.415 157.114L538.598 159.824C545.117 161.215 549.145 163.925 549.145 168.613C549.145 174.106 543.725 177.988 534.790 177.988C525.561 177.988 520.141 173.666 519.335 166.123H501.098C502.270 182.749 516.259 191.831 535.083 191.831ZM613.624 191.757C631.714 191.757 646.070 181.284 649 166.123H631.714C629.590 172.714 623.365 177.182 614.063 177.182C601.612 177.182 594.434 168.759 593.995 156.162H649.952V151.108C649.952 127.377 635.157 110.898 612.891 110.898C591.211 110.898 575.904 127.890 575.904 151.401C575.904 174.838 590.406 191.757 613.624 191.757ZM594.141 143.417C595.386 132.358 602.491 125.546 613.184 125.546C623.877 125.546 631.055 132.358 632.227 143.417Z"
+          fill="#0645FF"/>
+      </svg>
+    </a>
+
+    <div class="topbar-right">
+      Already have an account?
+      <a href="owner-login.html">Sign in</a>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="hero">
+      <svg class="hero-logo"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="20 70 663 162"
+        role="img"
+        aria-label="Pipewise">
+        <rect x="20" y="70" width="663" height="162" fill="#ffffff"/>
+        <path d="M49.2 190 V90.1 H101.1 A23.5 23.5 0 0 1 101.1 137.1 H86.1"
+          fill="none" stroke="#0B0B0B" stroke-width="18.5"
+          stroke-linejoin="miter"/>
+        <path d="M76 151.5 C76 151.5 68.8 161.3 68.8 169.2 A7.2 7.2 0 0 0 83.2 169.2 C83.2 161.3 76 151.5 76 151.5 Z"
+          fill="#0645FF"/>
+        <path d="M149.555 190H168.012V112.656H149.555ZM158.784 101.157C165.083 101.157 169.843 96.616 169.843 90.610C169.843 84.677 165.083 80.136 158.784 80.136C152.485 80.136 147.724 84.677 147.724 90.610C147.724 96.616 152.485 101.157 158.784 101.157ZM183.418 220.615H201.875V178.354H202.095C206.929 187.143 215.059 191.538 225.166 191.538C245.381 191.538 258.638 175.351 258.638 151.254C258.638 127.451 245.162 111.118 225.240 111.118C215.206 111.118 206.636 115.219 201.802 123.422H201.583V112.656H183.418ZM220.845 176.083C208.760 176.083 200.850 166.342 200.850 151.254C200.850 136.240 208.760 126.425 220.845 126.425C232.271 126.425 239.961 135.288 239.961 151.254C239.961 167.294 232.271 176.083 220.845 176.083ZM304.586 191.757C322.677 191.757 337.033 181.284 339.962 166.123H322.677C320.553 172.714 314.328 177.182 305.026 177.182C292.575 177.182 285.397 168.759 284.958 156.162H340.915V151.108C340.915 127.377 326.120 110.898 303.854 110.898C282.174 110.898 266.867 127.890 266.867 151.401C266.867 174.838 281.369 191.757 304.586 191.757ZM285.104 143.417C286.349 132.358 293.454 125.546 304.147 125.546C314.840 125.546 322.018 132.358 323.190 143.417Z"
+          fill="#0B0B0B"/>
+        <path d="M369.431 190H388.474L397.996 157.773C400.120 150.595 402.024 143.051 403.928 135.507C405.906 143.051 407.810 150.595 409.861 157.773L419.236 190H438.425L462.375 112.656H442.747L434.763 142.026C432.346 151.181 430.076 160.996 427.878 170.590C425.461 160.996 423.118 151.181 420.627 142.026L412.498 112.656H395.432L387.229 142.026C384.666 151.254 382.322 161.142 379.905 170.737C377.561 161.142 375.364 151.254 372.947 142.026L364.963 112.656H345.554ZM470.897 190H489.354V112.656H470.897ZM480.125 101.157C486.424 101.157 491.185 96.616 491.185 90.610C491.185 84.677 486.424 80.136 480.125 80.136C473.827 80.136 469.066 84.677 469.066 90.610C469.066 96.616 473.827 101.157 480.125 101.157ZM535.083 191.831C554.199 191.831 567.895 182.309 567.895 167.221C567.895 155.869 560.791 149.130 545.483 145.908L531.567 143.051C525.122 141.660 521.313 138.803 521.313 134.189C521.313 128.916 526.293 124.814 534.423 124.814C542.846 124.814 548.486 129.868 548.632 136.752H565.991C565.551 120.859 552.734 110.971 533.984 110.971C515.087 110.971 502.856 120.566 502.856 134.775C502.856 146.494 510.620 154.038 525.415 157.114L538.598 159.824C545.117 161.215 549.145 163.925 549.145 168.613C549.145 174.106 543.725 177.988 534.790 177.988C525.561 177.988 520.141 173.666 519.335 166.123H501.098C502.270 182.749 516.259 191.831 535.083 191.831ZM613.624 191.757C631.714 191.757 646.070 181.284 649 166.123H631.714C629.590 172.714 623.365 177.182 614.063 177.182C601.612 177.182 594.434 168.759 593.995 156.162H649.952V151.108C649.952 127.377 635.157 110.898 612.891 110.898C591.211 110.898 575.904 127.890 575.904 151.401C575.904 174.838 590.406 191.757 613.624 191.757ZM594.141 143.417C595.386 132.358 602.491 125.546 613.184 125.546C623.877 125.546 631.055 132.358 632.227 143.417Z"
+          fill="#0645FF"/>
+      </svg>
+
+      <div class="hero-kicker">PIPEWISE OWNER WORKSPACE</div>
+
+      <h1>Smarter inspections. Stronger plumbing businesses.</h1>
+
+      <p class="hero-description">
+        Bring your customers, inspections, photos and team knowledge
+        together in one organized workspace.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-number">01</div>
+          <div>
+            <h3>Customer management</h3>
+            <p>Keep customer records organized in one place.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-number">02</div>
+          <div>
+            <h3>Inspection workflows</h3>
+            <p>Document findings and maintain inspection history.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-number">03</div>
+          <div>
+            <h3>Company knowledge</h3>
+            <p>Preserve practical experience for your whole team.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-number">04</div>
+          <div>
+            <h3>Team workspace</h3>
+            <p>Invite employees and manage access by role.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-note">
+        <strong>Built for plumbing teams.</strong>
+        <br>
+        Start with your company workspace and invite your employees
+        through the Pipewise team invitation system.
+      </div>
+    </section>
+
+    <section class="form-panel">
+
+      <div class="form-heading">
+        <div class="form-kicker">CREATE YOUR WORKSPACE</div>
+        <h2>Create owner account</h2>
+        <p>
+          Enter your details to create your company workspace.
+          Employee accounts are created through invitations.
+        </p>
+      </div>
+
+      <form id="signupForm">
+
+        <div class="field">
+          <label for="fullName">Your full name</label>
+          <input
+            id="fullName"
+            name="fullName"
+            type="text"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="email">Work email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@company.com"
+            autocomplete="email"
+            maxlength="254"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="companyName">Company name</label>
+          <input
+            id="companyName"
+            name="companyName"
+            type="text"
+            placeholder="Your plumbing company"
+            autocomplete="organization"
+            minlength="2"
+            maxlength="150"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="businessType">Business type</label>
+          <select id="businessType" name="businessType" required>
+            <option value="">Select business type</option>
+            <option value="plumbing_contractor">Plumbing contractor</option>
+            <option value="residential">Residential plumbing</option>
+            <option value="commercial">Commercial plumbing</option>
+            <option value="service_company">Plumbing service company</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="teamSize">Current team size</label>
+          <select id="teamSize" name="teamSize" required>
+            <option value="">Select team size</option>
+            <option value="1-5">1–5 employees</option>
+            <option value="6-10">6–10 employees</option>
+            <option value="11-20">11–20 employees</option>
+            <option value="20+">20+ employees</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="password">Create password</label>
+          <div class="password-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="At least 8 characters"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="72"
+              required
+            >
+            <button
+              type="button"
+              class="toggle-password"
+              id="togglePassword"
+            >Show</button>
+          </div>
+          <div class="field-hint">
+            Use at least 8 characters.
+          </div>
+        </div>
+
+        <label class="terms">
+          <input id="terms" type="checkbox" required>
+          <span>
+            I agree to the
+            <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a>
+            and
+            <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.
+          </span>
+        </label>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          id="signupButton"
+        >
+          Create owner account
+        </button>
+
+        <div
+          id="signupMessage"
+          class="message"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+      </form>
+
+      <div class="signin-bottom">
+        Already have an account?
+        <a href="owner-login.html">Sign in</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Pipewise. All rights reserved.
+  </footer>
+
+  <!-- Keep the same Supabase client used by the rest of Pipewise. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="pipewise.js/app.js"></script>
+
+  <script>
+    "use strict";
+
+    (() => {
+      const $ = id => document.getElementById(id);
+
+      const form = $("signupForm");
+      const button = $("signupButton");
+      const message = $("signupMessage");
+      const passwordInput = $("password");
+
+      let submitting = false;
+      let completingWorkspace = false;
+
+      $("year").textContent = new Date().getFullYear();
+
+      function getClient() {
+        const client = window.pipewiseDB;
+
+        if (!client || !client.auth || !client.from) {
+          throw new Error(
+            "Pipewise authentication is unavailable. Please refresh the page."
+          );
+        }
+
+        return client;
+      }
+
+      function showMessage(text, type = "error") {
+        message.textContent = text;
+        message.className = "message " + type;
+      }
+
+      function clearMessage() {
+        message.textContent = "";
+        message.className = "message";
+      }
+
+      function setLoading(loading, text) {
+        button.disabled = loading;
+        button.textContent = text || (
+          loading ? "Creating account..." : "Create owner account"
+        );
+      }
+
+      function getSelectedPlan() {
+        const params = new URLSearchParams(window.location.search);
+        const requested = (params.get("plan") || "basic").toLowerCase();
+
+        return ["basic", "essential", "pro"].includes(requested)
+          ? requested
+          : "basic";
+      }
+
+      function getFormValues() {
+        return {
+          fullName: $("fullName").value.trim(),
+          email: $("email").value.trim().toLowerCase(),
+          companyName: $("companyName").value.trim(),
+          businessType: $("businessType").value,
+          teamSize: $("teamSize").value,
+          password: passwordInput.value,
+          plan: getSelectedPlan()
+        };
+      }
+
+      function getConfirmationRedirect() {
+        const url = new URL("signup.html", window.location.href);
+        url.searchParams.set("complete", "1");
+        return url.href;
+      }
+
+      async function waitForSession(client, attempts = 30) {
+        for (let i = 0; i < attempts; i++) {
+          const { data, error } = await client.auth.getSession();
+
+          if (error) throw error;
+
+          if (data?.session?.user) {
+            return data.session;
+          }
+
+          await new Promise(resolve => setTimeout(resolve, 300));
+        }
+
+        return null;
+      }
+
+      async function createOwnerWorkspace(user) {
+        const client = getClient();
+
+        if (!user?.id) {
+          throw new Error("Your verified account could not be found.");
+        }
+
+        const metadata = user.user_metadata || {};
+
+        const companyName = String(
+          metadata.company_name || ""
+        ).trim();
+
+        const teamSize = String(
+          metadata.team_size_tier || "1-5"
+        );
+
+        const plan = String(
+          metadata.selected_plan || "basic"
+        ).toLowerCase();
+
+        if (companyName.length < 2) {
+          throw new Error(
+            "Company details are missing. Please contact Pipewise support."
+          );
+        }
+
+        if (!["1-5", "6-10", "11-20", "20+"].includes(teamSize)) {
+          throw new Error("Invalid team size. Please contact support.");
+        }
+
+        if (!["basic", "essential", "pro"].includes(plan)) {
+          throw new Error("Invalid plan selection. Please contact support.");
+        }
+
+        // Prevent creating a second company if the confirmation
+        // page is refreshed or opened again.
+        const { data: existingCompany, error: lookupError } =
+          await client
+            .from("companies")
+            .select("id")
+            .eq("owner_id", user.id)
+            .limit(1)
+            .maybeSingle();
+
+        if (lookupError) throw lookupError;
+
+        if (existingCompany?.id) {
+          window.location.replace("dashboard.html");
+          return;
+        }
+
+        // This RPC creates the company.
+        // The existing database trigger creates the owner membership.
+        const { data: companyId, error: companyError } =
+          await client.rpc("create_pipewise_company", {
+            p_company_name: companyName,
+            p_plan: plan,
+            p_team_size_tier: teamSize
+          });
+
+        if (companyError) throw companyError;
+
+        if (!companyId) {
+          throw new Error(
+            "Company workspace could not be created. Please try again."
+          );
+        }
+
+        // Confirm that the owner trigger created the membership.
+        const { data: membership, error: membershipError } =
+          await client
+            .from("company_members")
+            .select("company_id, role")
+            .eq("user_id", user.id)
+            .eq("company_id", companyId)
+            .maybeSingle();
+
+        if (membershipError) throw membershipError;
+
+        if (!membership || membership.role !== "owner") {
+          throw new Error(
+            "Your company was created, but owner access could not be confirmed. Please contact support."
+          );
+        }
+
+        window.location.replace("dashboard.html");
+      }
+
+      $("togglePassword").addEventListener("click", () => {
+        const visible = passwordInput.type === "password";
+        passwordInput.type = visible ? "text" : "password";
+        $("togglePassword").textContent = visible ? "Hide" : "Show";
+      });
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (submitting || completingWorkspace) return;
+
+        clearMessage();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        const values = getFormValues();
+
+        if (values.password.length < 8) {
+          showMessage("Password must contain at least 8 characters.");
+          passwordInput.focus();
+          return;
+        }
+
+        if (values.companyName.length < 2) {
+          showMessage("Please enter a valid company name.");
+          $("companyName").focus();
+          return;
+        }
+
+        submitting = true;
+        setLoading(true);
+
+        try {
+          const client = getClient();
+
+          // Avoid accidentally creating an account while another
+          // Pipewise user is already signed in on this browser.
+          const { data: currentSession, error: sessionError } =
+            await client.auth.getSession();
+
+          if (sessionError) throw sessionError;
+
+          if (currentSession?.session?.user) {
+            throw new Error(
+              "An account is already signed in on this browser. Sign out first, then create a new owner account."
+            );
+          }
+
+          const { data, error } = await client.auth.signUp({
+            email: values.email,
+            password: values.password,
+            options: {
+              emailRedirectTo: getConfirmationRedirect(),
+              data: {
+                full_name: values.fullName,
+                company_name: values.companyName,
+                business_type: values.businessType,
+                team_size_tier: values.teamSize,
+                selected_plan: values.plan
+              }
+            }
+          });
+
+          if (error) throw error;
+
+          // Email confirmation disabled:
+          // a session is returned and the company can be created now.
+          if (data?.session?.user) {
+            showMessage(
+              "Account created. Setting up your company workspace...",
+              "success"
+            );
+
+            await createOwnerWorkspace(data.session.user);
+            return;
+          }
+
+          // Email confirmation enabled:
+          // workspace creation happens after the user verifies email.
+          form.reset();
+
+          showMessage(
+            "Your signup request was received. Please check your email and confirm your address. Your company workspace will be created after verification.",
+            "success"
+          );
+
+        } catch (error) {
+          console.error("Pipewise owner signup error:", error);
+
+          showMessage(
+            error?.message ||
+            "Unable to create your account. Please try again."
+          );
+
+        } finally {
+          submitting = false;
+
+          if (!completingWorkspace) {
+            setLoading(false);
+          }
+        }
+      });
+
+      async function completeAfterEmailVerification() {
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("complete") !== "1") return;
+
+        if (completingWorkspace) return;
+
+        completingWorkspace = true;
+        setLoading(true, "Verifying account...");
+
+        try {
+          const client = getClient();
+          const session = await waitForSession(client);
+
+          if (!session?.user) {
+            throw new Error(
+              "Your verification session could not be found. Please sign in and contact support if your workspace is missing."
+            );
+          }
+
+          showMessage(
+            "Email verified. Setting up your company workspace...",
+            "success"
+          );
+
+          await createOwnerWorkspace(session.user);
+
+        } catch (error) {
+          console.error("Workspace setup error:", error);
+
+          showMessage(
+            error?.message ||
+            "Unable to finish workspace setup. Please try again."
+          );
+
+          completingWorkspace = false;
+          setLoading(false);
+        }
+      }
+
+      // Supabase app.js initializes the shared client before this script.
+      // Run the email-confirmation completion flow when required.
+      completeAfterEmailVerification();
+
+    })();
+  </script>
+
+</body>
+</html>

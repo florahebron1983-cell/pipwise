@@ -841,23 +841,23 @@ button:disabled{opacity:.6;cursor:wait}
 
         <div class="setup-explainer">
           <h3>Pipewise setup options</h3>
-          <p>The setup fee is a one-time charge, not a recurring monthly subscription. Your actual company setup amount and payment status are displayed above when available.</p>
+          <p>The setup fee is a one-time charge based on your selected plan: Basic $499, Essential $499, or Pro $999. It is not charged again on subscription renewal. Your company's recorded setup amount and payment status are displayed above.</p>
 
           <div class="setup-options">
             <div class="setup-option">
-              <strong>Self setup</strong>
-              <span>$0</span>
-              <small>Configure your workspace yourself</small>
-            </div>
-            <div class="setup-option">
-              <strong>Guided setup</strong>
+              <strong>Basic setup</strong>
               <span>$499</span>
-              <small>Guided onboarding and configuration</small>
+              <small>One-time setup for the Basic plan</small>
             </div>
             <div class="setup-option">
-              <strong>Full setup</strong>
+              <strong>Essential setup</strong>
+              <span>$499</span>
+              <small>One-time setup for the Essential plan</small>
+            </div>
+            <div class="setup-option">
+              <strong>Pro setup</strong>
               <span>$999</span>
-              <small>Assisted setup and team onboarding</small>
+              <small>One-time setup for the Pro plan</small>
             </div>
           </div>
         </div>
@@ -1107,9 +1107,19 @@ function renderBilling(){
   $("currentPlan").textContent = selected.name;
   $("planPrice").textContent = money(selected.price);
 
-  const setupAmount = company.setup_fee_amount;
+  const setupFeesByPlan = {
+    basic: 499,
+    essential: 499,
+    pro: 999
+  };
+  const setupAmount =
+    company.setup_fee_amount === null ||
+    company.setup_fee_amount === undefined
+      ? setupFeesByPlan[String(company.plan || "").toLowerCase()]
+      : company.setup_fee_amount;
+
   $("setupAmount").textContent =
-    setupAmount === null || setupAmount === undefined
+    setupAmount === undefined
       ? "Not available"
       : money(setupAmount);
 

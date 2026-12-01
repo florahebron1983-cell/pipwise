@@ -829,6 +829,29 @@
           );
         }
 
+        // The pricing-page trial CTA explicitly opts this new company
+        // into the 30-day trial. The database RPC remains authoritative.
+        const trialRequested =
+          new URLSearchParams(window.location.search).get("trial") === "1";
+
+        if (trialRequested) {
+          try {
+            if (typeof window.activatePipewiseTrial !== "function") {
+              throw new Error("Trial activation service is unavailable.");
+            }
+
+            await window.activatePipewiseTrial();
+          } catch (trialError) {
+            console.error("Automatic trial activation failed:", trialError);
+            showMessage(
+              "Your workspace was created, but trial activation needs attention. Please open the dashboard and activate the free trial.",
+              "error"
+            );
+            window.location.replace("dashboard.html?trial=activation-needed");
+            return;
+          }
+        }
+
         window.location.replace("dashboard.html");
       }
 

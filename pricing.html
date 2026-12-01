@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Compare Pipewise Basic, Essential and Pro plans, one-time setup fees and the 30-day free trial.">
+<title>Pricing | Pipewise</title>
+<style>
+:root{--blue:#0645ff;--blue-dark:#0038dc;--blue-soft:#eef3ff;--ink:#0b0b0b;--muted:#667085;--line:#e8edf5;--surface:#f7f9fd;--white:#fff;--green:#087b52;--font:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font-family:var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.nav{height:76px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);display:flex;align-items:center;position:sticky;top:0;z-index:5}
+.nav-inner{width:min(1160px,calc(100% - 44px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{width:150px;height:46px;display:block}
+.nav-links{display:flex;align-items:center;gap:27px;font-size:12px;color:#596477;font-weight:650}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;font-size:12px;font-weight:800;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 7px 18px rgba(6,69,255,.16)}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.btn-outline{border-color:#dce2ec;background:#fff;color:var(--ink)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.hero{padding:76px 0 48px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#edf2ff 0%,#fff 65%)}
+.kicker{color:var(--blue);font-size:10px;letter-spacing:1.7px;font-weight:850;text-transform:uppercase}
+h1{font-size:clamp(36px,5.3vw,58px);line-height:1.06;letter-spacing:-2.6px;margin:16px 0}
+.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.9}
+.billing-note{display:inline-flex;margin-top:22px;padding:10px 15px;border-radius:30px;background:#f4f6fa;border:1px solid var(--line);color:#596477;font-size:11px}
+.section{padding:45px 0 78px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.card{border:1px solid var(--line);border-radius:19px;padding:28px;background:#fff;display:flex;flex-direction:column;box-shadow:0 8px 28px rgba(16,24,40,.035)}
+.card.featured{border:2px solid var(--blue);box-shadow:0 15px 40px rgba(6,69,255,.09);position:relative}
+.popular{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:6px 13px;background:var(--blue);color:white;border-radius:30px;font-size:9px;letter-spacing:.7px;font-weight:850;white-space:nowrap}
+.plan{font-size:15px;font-weight:850}
+.desc{min-height:44px;margin:10px 0 18px;color:var(--muted);font-size:11px;line-height:1.8}
+.price{font-size:43px;font-weight:850;letter-spacing:-2px;line-height:1.1}
+.period{margin-top:6px;color:#8a94a6;font-size:11px;line-height:1.7}
+.annual{font-size:11px;color:#46546b;margin-top:8px;min-height:18px}
+.setup{margin-top:16px;padding:12px;border-radius:10px;background:var(--blue-soft);font-size:11px;line-height:1.6;color:#31456f}
+.setup strong{display:block;color:var(--ink);font-size:13px}
+.rule{height:1px;border:0;background:var(--line);width:100%;margin:20px 0}
+.features{list-style:none;padding:0;margin:0 0 25px;flex:1}
+.features li{font-size:11px;color:#596477;line-height:1.7;margin:11px 0;display:flex;gap:9px}
+.features li:before{content:"✓";color:var(--blue);font-weight:900}
+.card .btn{width:100%;margin-top:auto}
+.trial{margin:24px 0 0;padding:28px;border:1px solid #dce6ff;border-radius:18px;background:#f5f8ff;display:grid;grid-template-columns:1.2fr 1fr;gap:25px;align-items:center}
+.trial h2{font-size:23px;letter-spacing:-.7px;margin:0 0 8px}
+.trial p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.trial-limits{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.limit{padding:12px;border:1px solid #e2e9ff;background:#fff;border-radius:10px}
+.limit strong{display:block;color:var(--blue);font-size:18px}
+.limit span{font-size:10px;color:var(--muted)}
+.setup-section{padding:64px 0;background:var(--surface)}
+.section-heading{text-align:center;margin-bottom:28px}
+.section-heading .kicker{margin-bottom:10px}
+.section-heading h2{font-size:clamp(26px,3.5vw,36px);letter-spacing:-1.3px;margin:0 0 10px}
+.section-heading p{font-size:12px;color:var(--muted);line-height:1.8;max-width:660px;margin:auto}
+.setup-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.setup-card{padding:22px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.setup-card h3{font-size:14px;margin:0 0 8px}
+.setup-card p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+.setup-includes{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.setup-includes h3{font-size:13px;margin:0 0 14px}
+.include-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.include{font-size:11px;color:#596477;display:flex;gap:8px;line-height:1.6}
+.include:before{content:"✓";color:var(--blue);font-weight:900}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:720px;background:#fff}
+th,td{text-align:left;padding:15px 17px;border-bottom:1px solid var(--line);font-size:11px}
+th{background:#f7f9fd;color:#344054;font-size:11px}
+td{color:#596477}
+td:first-child{font-weight:750;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.center{text-align:center}
+.faq{max-width:820px;margin:auto}
+.faq details{border-bottom:1px solid var(--line);padding:18px 2px}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;font-size:13px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary:after{content:"+";font-size:19px;color:var(--blue)}
+.faq details[open] summary:after{content:"−"}
+.faq p{font-size:12px;color:var(--muted);line-height:1.9;margin:12px 32px 0 0}
+.footer{padding:30px 0;border-top:1px solid var(--line);font-size:11px;color:#8a94a6}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer a{color:var(--blue);font-weight:700}
+.smallprint{max-width:850px;margin:22px auto 0;text-align:center;color:#8993a4;font-size:10px;line-height:1.9}
+@media(max-width:850px){.nav-links{display:none}.cards{grid-template-columns:1fr;max-width:560px;margin:auto}.desc{min-height:0}.trial{grid-template-columns:1fr}.include-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.container,.nav-inner{width:calc(100% - 28px)}.nav{height:66px}.logo{width:128px}.nav-actions .btn-outline{display:none}.hero{padding:56px 0 35px}.section{padding:32px 0 55px}.card{padding:24px}.trial{padding:22px}.setup-grid{grid-template-columns:1fr}.include-grid{grid-template-columns:1fr}.footer-inner{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" aria-label="Pipewise home">
+      <svg class="logo" viewBox="34.5 214.8 1352.2 411.9" role="img" aria-label="Pipewise logo">
+        <defs><symbol id="pipewise-logo" viewBox="34.5 214.8 1352.2 411.9">
+      <path d="M100.00 500 V281.74 H223.32 A68.75 68.75 0 0 1 223.32 419.24 H181.21 V386.76 H223.32 A31.84 36.27 0 0 0 223.32 314.22 H136.91 V500 Z" fill="#0B0B0B"/>
+      <path d="M195.24 431.06 C199.91 451.85 216.46 461.76 216.46 480.57 A21.23 21.23 0 0 1 174.01 480.57 C174.01 461.76 190.57 451.85 195.24 431.06 Z" fill="#0645FF"/>
+      <path d="M308.4765625 500.0H345.390625V345.3125H308.4765625ZM326.93359375 322.314453125C339.53125 322.314453125 349.052734375 313.232421875 349.052734375 301.220703125C349.052734375 289.35546875 339.53125 280.2734375 326.93359375 280.2734375C314.3359375 280.2734375 304.814453125 289.35546875 304.814453125 301.220703125C304.814453125 313.232421875 314.3359375 322.314453125 326.93359375 322.314453125ZM378.203125 561.23046875H415.1171875V476.708984375H415.556640625C425.224609375 494.287109375 441.484375 503.076171875 461.69921875 503.076171875C502.12890625 503.076171875 528.642578125 470.703125 528.642578125 422.509765625C528.642578125 374.90234375 501.689453125 342.236328125 461.845703125 342.236328125C441.77734375 342.236328125 424.638671875 350.439453125 414.970703125 366.845703125H414.53125V345.3125H378.203125ZM453.056640625 472.16796875C428.88671875 472.16796875 413.06640625 452.685546875 413.06640625 422.509765625C413.06640625 392.48046875 428.88671875 372.8515625 453.056640625 372.8515625C475.908203125 372.8515625 491.2890625 390.576171875 491.2890625 422.509765625C491.2890625 454.58984375 475.908203125 472.16796875 453.056640625 472.16796875ZM622.5390625 503.515625C658.720703125 503.515625 687.431640625 482.568359375 693.291015625 452.24609375H658.720703125C654.47265625 465.4296875 642.021484375 474.365234375 623.41796875 474.365234375C598.515625 474.365234375 584.16015625 457.51953125 583.28125 432.32421875H695.1953125V422.216796875C695.1953125 374.755859375 665.60546875 341.796875 621.07421875 341.796875C577.71484375 341.796875 547.099609375 375.78125 547.099609375 422.802734375C547.099609375 469.677734375 576.103515625 503.515625 622.5390625 503.515625ZM583.57421875 406.8359375C586.064453125 384.716796875 600.2734375 371.09375 621.66015625 371.09375C643.046875 371.09375 657.40234375 384.716796875 659.74609375 406.8359375Z" fill="#0B0B0B"/>
+      <path d="M754.228515625 500.0H792.314453125L811.357421875 435.546875C815.60546875 421.19140625 819.4140625 406.103515625 823.22265625 391.015625C827.177734375 406.103515625 830.986328125 421.19140625 835.087890625 435.546875L853.837890625 500.0H892.216796875L940.1171875 345.3125H900.859375L884.892578125 404.052734375C880.05859375 422.36328125 875.517578125 441.9921875 871.123046875 461.181640625C866.2890625 441.9921875 861.6015625 422.36328125 856.62109375 404.052734375L840.361328125 345.3125H806.23046875L789.82421875 404.052734375C784.697265625 422.509765625 780.009765625 442.28515625 775.17578125 461.474609375C770.48828125 442.28515625 766.09375 422.509765625 761.259765625 404.052734375L745.29296875 345.3125H706.474609375ZM959.16015625 500.0H996.07421875V345.3125H959.16015625ZM977.6171875 322.314453125C990.21484375 322.314453125 999.736328125 313.232421875 999.736328125 301.220703125C999.736328125 289.35546875 990.21484375 280.2734375 977.6171875 280.2734375C965.01953125 280.2734375 955.498046875 289.35546875 955.498046875 301.220703125C955.498046875 313.232421875 965.01953125 322.314453125 977.6171875 322.314453125ZM1089.53125 503.662109375C1127.763671875 503.662109375 1155.15625 484.619140625 1155.15625 454.443359375C1155.15625 431.73828125 1140.947265625 418.26171875 1110.33203125 411.81640625L1082.5 406.103515625C1069.609375 403.3203125 1061.9921875 397.607421875 1061.9921875 388.37890625C1061.9921875 377.83203125 1071.953125 369.62890625 1088.212890625 369.62890625C1105.05859375 369.62890625 1116.337890625 379.736328125 1116.630859375 393.505859375H1151.34765625C1150.46875 361.71875 1124.833984375 341.943359375 1087.333984375 341.943359375C1049.541015625 341.943359375 1025.078125 361.1328125 1025.078125 389.55078125C1025.078125 412.98828125 1040.60546875 428.076171875 1070.1953125 434.228515625L1096.5625 439.6484375C1109.599609375 442.431640625 1117.65625 447.8515625 1117.65625 457.2265625C1117.65625 468.212890625 1106.81640625 475.9765625 1088.9453125 475.9765625C1070.48828125 475.9765625 1059.6484375 467.333984375 1058.037109375 452.24609375H1021.5625C1023.90625 485.498046875 1051.884765625 503.662109375 1089.53125 503.662109375ZM1248.61328125 503.515625C1284.794921875 503.515625 1313.505859375 482.568359375 1319.365234375 452.24609375H1284.794921875C1280.546875 465.4296875 1268.095703125 474.365234375 1249.4921875 474.365234375C1224.58984375 474.365234375 1210.234375 457.51953125 1209.35546875 432.32421875H1321.26953125V422.216796875C1321.26953125 374.755859375 1291.6796875 341.796875 1247.1484375 341.796875C1203.7890625 341.796875 1173.173828125 375.78125 1173.173828125 422.802734375C1173.173828125 469.677734375 1202.177734375 503.515625 1248.61328125 503.515625ZM1209.6484375 406.8359375C1212.138671875 384.716796875 1226.34765625 371.09375 1247.734375 371.09375C1269.12109375 371.09375 1283.4765625 384.716796875 1285.8203125 406.8359375Z" fill="#0645FF"/>
+    </symbol></defs>
+        <use href="#pipewise-logo"></use>
+      </svg>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#features">Features</a>
+      <a href="#plans">Plans</a>
+      <a href="#trial">Free trial</a>
+      <a href="#setup">Setup</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="owner-login.html">Log in</a>
+      <a class="btn btn-primary" href="signup.html?plan=basic&amp;trial=1">Start free trial</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="kicker">Pipewise plans</div>
+    <h1>Clear pricing.<br><span style="color:var(--blue)">Better team workflows.</span></h1>
+    <p>Choose a plan for your plumbing business. Subscription pricing is recurring; the setup fee is a separate one-time charge for onboarding and configuration.</p>
+    <div class="billing-note">All prices in USD · Basic monthly only · Essential and Pro offer annual billing</div>
+  </div>
+</section>
+
+<section class="section" id="plans">
+  <div class="container">
+    <div class="cards">
+      <article class="card">
+        <div class="plan">Basic</div>
+        <p class="desc">A practical starting point for organizing customer records and inspection work.</p>
+        <div class="price">$99</div>
+        <div class="period">per month</div>
+        <div class="annual">Annual billing is not available on Basic.</div>
+        <div class="setup"><strong>$499 one-time setup</strong>First payment: $598</div>
+        <hr class="rule">
+        <ul class="features">
+          <li>3 users, including 1 manager</li>
+          <li>200 customers</li>
+          <li>100 inspections per month</li>
+          <li>10 photos per inspection</li>
+          <li>100 PDFs per month</li>
+          <li>12-month inspection history</li>
+          <li>Core customer, inspection and knowledge workflows</li>
+        </ul>
+        <a class="btn btn-outline" href="signup.html?plan=basic">Choose Basic</a>
+      </article>
+
+      <article class="card featured">
+        <div class="popular">POPULAR CHOICE</div>
+        <div class="plan">Essential</div>
+        <p class="desc">For growing plumbing teams coordinating more inspections and training.</p>
+        <div class="price">$199</div>
+        <div class="period">per month</div>
+        <div class="annual">$1,999 per year · save $389 vs 12 monthly payments</div>
+        <div class="setup"><strong>$499 one-time setup</strong>First payment: $698 monthly or $2,498 annually</div>
+        <hr class="rule">
+        <ul class="features">
+          <li>10 users, including 3 managers</li>
+          <li>1,000 customers</li>
+          <li>500 inspections per month</li>
+          <li>20 photos per inspection</li>
+          <li>500 PDFs per month</li>
+          <li>36-month inspection history</li>
+          <li>Custom logo on PDF reports</li>
+          <li>Team workspace and learning progress</li>
+        </ul>
+        <a class="btn btn-primary" href="signup.html?plan=essential">Choose Essential</a>
+      </article>
+
+      <article class="card">
+        <div class="plan">Pro</div>
+        <p class="desc">For larger teams that need more capacity and a longer record history.</p>
+        <div class="price">$299</div>
+        <div class="period">per month</div>
+        <div class="annual">$2,999 per year · save $589 vs 12 monthly payments</div>
+        <div class="setup"><strong>$999 one-time setup</strong>First payment: $1,298 monthly or $3,998 annually</div>
+        <hr class="rule">
+        <ul class="features">
+          <li>25 users, including 5 managers</li>
+          <li>10,000 customers</li>
+          <li>2,000 inspections per month</li>
+          <li>30 photos per inspection</li>
+          <li>2,000 PDFs per month</li>
+          <li>Unlimited inspection history</li>
+          <li>Custom logo on PDF reports</li>
+          <li>Team workspace and learning progress</li>
+        </ul>
+        <a class="btn btn-outline" href="signup.html?plan=pro">Choose Pro</a>
+      </article>
+    </div>
+
+    <div class="trial" id="trial">
+      <div>
+        <div class="kicker">Start with a free trial</div>
+        <h2>Explore Pipewise for 30 days.</h2>
+        <p>The trial is limited to one company workspace. Your owner account can activate the trial; the included limits apply during the trial period. After the trial expires, upgrade to a paid plan to continue creating records.</p>
+        <div style="margin-top:18px"><a class="btn btn-primary" href="signup.html?plan=basic&amp;trial=1">Create account &amp; start trial ↗</a></div>
+      </div>
+      <div class="trial-limits">
+        <div class="limit"><strong>30 days</strong><span>Trial duration</span></div>
+        <div class="limit"><strong>5</strong><span>Customers</span></div>
+        <div class="limit"><strong>5</strong><span>Inspections</span></div>
+        <div class="limit"><strong>5</strong><span>Knowledge cards</span></div>
+        <div class="limit"><strong>2</strong><span>Employee accounts</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="setup-section" id="setup">
+  <div class="container">
+    <div class="section-heading">
+      <div class="kicker">One-time onboarding</div>
+      <h2>Setup fees are paid once.</h2>
+      <p>The setup fee is separate from your recurring subscription. It is not charged again when your subscription renews.</p>
+    </div>
+    <div class="setup-grid">
+      <article class="setup-card"><h3>Basic · $499</h3><p>One-time company setup and onboarding for the Basic plan.</p></article>
+      <article class="setup-card"><h3>Essential · $499</h3><p>One-time company setup and onboarding for the Essential plan.</p></article>
+      <article class="setup-card"><h3>Pro · $999</h3><p>One-time company setup and onboarding for the Pro plan.</p></article>
+      <article class="setup-card"><h3>Not a recurring charge</h3><p>The setup fee is charged once per company setup, not on monthly or annual subscription renewal.</p></article>
+    </div>
+    <div class="setup-includes">
+      <h3>What the setup package includes</h3>
+      <div class="include-grid">
+        <div class="include">Company account setup</div>
+        <div class="include">Inspection workflow configuration</div>
+        <div class="include">Knowledge Library setup</div>
+        <div class="include">Employee onboarding</div>
+        <div class="include">Team training</div>
+        <div class="include">Initial configuration support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="section-heading">
+      <div class="kicker">Compare plans</div>
+      <h2>Capacity at a glance.</h2>
+      <p>Plan limits are shown as the current Pipewise application configuration.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Included capacity</th><th class="center">Basic</th><th class="center">Essential</th><th class="center">Pro</th></tr></thead>
+        <tbody>
+          <tr><td>Users</td><td class="center">3</td><td class="center">10</td><td class="center">25</td></tr>
+          <tr><td>Managers</td><td class="center">1</td><td class="center">3</td><td class="center">5</td></tr>
+          <tr><td>Customers</td><td class="center">200</td><td class="center">1,000</td><td class="center">10,000</td></tr>
+          <tr><td>Inspections / month</td><td class="center">100</td><td class="center">500</td><td class="center">2,000</td></tr>
+          <tr><td>Photos / inspection</td><td class="center">10</td><td class="center">20</td><td class="center">30</td></tr>
+          <tr><td>PDFs / month</td><td class="center">100</td><td class="center">500</td><td class="center">2,000</td></tr>
+          <tr><td>Inspection history</td><td class="center">12 months</td><td class="center">36 months</td><td class="center">Unlimited</td></tr>
+          <tr><td>Custom logo on PDFs</td><td class="center">—</td><td class="center">Included</td><td class="center">Included</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="padding-top:10px">
+  <div class="container">
+    <div class="section-heading">
+      <div class="kicker">Questions</div>
+      <h2>Pricing questions, answered.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is the setup fee recurring?</summary><p>No. The setup fee is a one-time onboarding charge. It is not added again to subscription renewals.</p></details>
+      <details><summary>Can I pay annually?</summary><p>Essential is $1,999 per year and Pro is $2,999 per year. Basic is available monthly only.</p></details>
+      <details><summary>What is included in the free trial?</summary><p>The trial lasts 30 days and includes up to 5 customers, 5 inspections, 5 knowledge cards and 2 employee accounts for the company workspace.</p></details>
+      <details><summary>What happens when the trial ends?</summary><p>When the trial expires, creating new records requires an eligible paid plan. Existing data and access behavior depend on your company workspace and configured account permissions.</p></details>
+      <details><summary>Is payment processing already available?</summary><p>This page explains the published plan prices and setup fees. Payment checkout and subscription activation must be enabled in the Pipewise billing integration before customers can complete payment online.</p></details>
+    </div>
+    <p class="smallprint">Prices are in USD. Taxes, payment processing terms, cancellation and refund terms are governed by the applicable Pipewise legal and billing policies. Confirm that your payment provider and company billing configuration match these prices before accepting live payments.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> Pipewise. All rights reserved.</span>
+    <span><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund policy</a></span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>

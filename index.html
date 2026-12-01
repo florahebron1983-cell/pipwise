@@ -1,0 +1,3122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Pipewise helps plumbing businesses organize customer records, inspections, job photos, and practical team knowledge in one workspace.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pipewise — Better Inspections. Stronger Teams.">
+  <meta property="og:description" content="Organize plumbing inspections, document job findings, and preserve practical team knowledge with Pipewise.">
+  <meta property="og:site_name" content="Pipewise">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pipewise — Plumbing Inspection Workspace">
+  <meta name="twitter:description" content="A focused workspace for plumbing inspections and team knowledge.">
+
+  <title>Pipewise — Plumbing Inspection & Team Knowledge Workspace</title>
+
+  <style>
+    /* =====================================================
+       PIPEWISE — PREMIUM SAAS LANDING PAGE
+       Lightweight CSS | No external libraries
+    ===================================================== */
+
+    :root {
+      color-scheme: light;
+
+      --ink: #0b0b0b;
+      --ink-soft: #202432;
+      --blue: #0645ff;
+      --blue-dark: #0035d9;
+      --blue-light: #edf2ff;
+      --muted: #697386;
+      --muted-light: #929bad;
+      --line: #e9edf4;
+      --surface: #f7f9fd;
+      --white: #ffffff;
+      --green: #087b52;
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-xl: 34px;
+
+      --shadow-sm: 0 5px 18px rgba(20,35,70,.05);
+      --shadow-md: 0 18px 50px rgba(20,35,70,.09);
+      --shadow-lg: 0 30px 80px rgba(20,35,70,.13);
+
+      --font: Inter, "Segoe UI", Arial, sans-serif;
+      --heading: Inter, "Segoe UI", Arial, sans-serif;
+
+      --container: 1160px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid rgba(6,69,255,.55);
+      outline-offset: 4px;
+    }
+
+    ::selection {
+      background: #dce6ff;
+      color: var(--ink);
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =====================================================
+       BUTTONS
+    ===================================================== */
+
+    .btn {
+      min-height: 48px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: -.1px;
+      transition:
+        transform .2s ease,
+        background .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 8px 22px rgba(6,69,255,.19);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      box-shadow: 0 12px 28px rgba(6,69,255,.25);
+    }
+
+    .btn-outline {
+      color: var(--ink);
+      background: #fff;
+      border-color: #dfe4ed;
+    }
+
+    .btn-outline:hover {
+      border-color: #a9bcff;
+      background: #f8faff;
+    }
+
+    .btn-dark {
+      color: #fff;
+      background: var(--ink);
+    }
+
+    .btn-dark:hover {
+      background: #272727;
+    }
+
+    /* =====================================================
+       ANNOUNCEMENT
+    ===================================================== */
+
+    .announcement {
+      min-height: 37px;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #dbe4ff;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 550;
+      letter-spacing: .15px;
+    }
+
+    .announcement strong {
+      color: #91adff;
+    }
+
+    /* =====================================================
+       NAVIGATION
+    ===================================================== */
+
+    .navbar {
+      height: 80px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--line);
+      transition:
+        height .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+    }
+
+    .navbar.scrolled {
+      height: 68px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 7px 25px rgba(10,20,40,.06);
+    }
+
+    .nav-inner {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      width: 174px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand svg,
+    .footer-brand svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+    }
+
+    .nav-links a {
+      color: #626d7e;
+      font-size: 12px;
+      font-weight: 700;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-actions .btn {
+      min-height: 43px;
+      padding-inline: 17px;
+      font-size: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 100px 0 95px;
+      background:
+        radial-gradient(ellipse at 82% 20%, rgba(6,69,255,.105), transparent 35%),
+        radial-gradient(ellipse at 5% 85%, rgba(6,69,255,.045), transparent 33%),
+        #fff;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 480px;
+      height: 480px;
+      top: -250px;
+      right: 7%;
+      border: 1px solid rgba(6,69,255,.075);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 40px rgba(6,69,255,.018),
+        0 0 0 85px rgba(6,69,255,.012);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      min-height: 34px;
+      width: fit-content;
+      padding: 7px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid #dce6ff;
+      border-radius: 50px;
+      background: #f0f4ff;
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .65px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 680px;
+      margin: 26px 0 20px;
+      font-family: var(--heading);
+      font-size: clamp(43px,5.2vw,67px);
+      font-weight: 800;
+      line-height: 1.075;
+      letter-spacing: -3.8px;
+    }
+
+    .hero-highlight {
+      display: inline-block;
+      color: var(--blue);
+      min-width: 3.1em;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 3px;
+      height: .8em;
+      margin-left: 3px;
+      background: var(--blue);
+      vertical-align: baseline;
+      animation: blink .8s steps(2,start) infinite;
+    }
+
+    .hero-copy {
+      max-width: 510px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 31px;
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      color: #8791a2;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .hero-note span {
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    /* =====================================================
+       HERO PRODUCT MOCKUP
+    ===================================================== */
+
+    .product-scene {
+      position: relative;
+      min-height: 445px;
+      padding: 27px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e5eaf4;
+      border-radius: 30px;
+      background: linear-gradient(145deg,#f5f8ff,#eaf0ff);
+    }
+
+    .mock-window {
+      width: 100%;
+      max-width: 460px;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+      border: 1px solid #e5eaf2;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 26px 65px rgba(25,45,90,.14);
+      transform: rotate(-1.5deg);
+      transition: transform .3s ease;
+    }
+
+    .product-scene:hover .mock-window {
+      transform: rotate(0);
+    }
+
+    .mock-top {
+      height: 47px;
+      padding-inline: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .mock-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d7deea;
+    }
+
+    .mock-brand {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .7px;
+    }
+
+    .mock-brand span {
+      color: var(--blue);
+    }
+
+    .mock-top-label {
+      color: #8c95a5;
+      font-size: 9px;
+    }
+
+    .mock-body {
+      padding: 20px;
+    }
+
+    .mock-heading {
+      margin-bottom: 5px;
+      font-size: 15px;
+      font-weight: 850;
+    }
+
+    .mock-sub {
+      color: #929bad;
+      font-size: 9px;
+    }
+
+    .mock-metrics {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 9px;
+      margin: 19px 0;
+    }
+
+    .mock-metric {
+      padding: 12px 10px;
+      border: 1px solid #edf0f5;
+      border-radius: 10px;
+    }
+
+    .mock-metric strong {
+      display: block;
+      font-size: 18px;
+      letter-spacing: -.7px;
+    }
+
+    .mock-metric small {
+      color: #8993a4;
+      font-size: 8px;
+    }
+
+    .mock-section-title {
+      margin: 16px 0 9px;
+      font-size: 10px;
+      font-weight: 850;
+    }
+
+    .mock-row {
+      min-height: 44px;
+      margin-top: 7px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid #edf0f5;
+      border-radius: 9px;
+      font-size: 9px;
+    }
+
+    .mock-row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mock-icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: #eef3ff;
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 850;
+    }
+
+    .mock-status {
+      padding: 5px 7px;
+      border-radius: 20px;
+      background: #e8f8f1;
+      color: var(--green);
+      font-size: 8px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 2;
+      padding: 13px 15px;
+      border: 1px solid #e8edf5;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: var(--shadow-md);
+      font-size: 10px;
+      font-weight: 850;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-tag span {
+      display: block;
+      margin-top: 4px;
+      color: #8993a4;
+      font-size: 9px;
+      font-weight: 500;
+    }
+
+    .floating-tag.one {
+      top: 48px;
+      right: -12px;
+    }
+
+    .floating-tag.two {
+      bottom: 48px;
+      left: -15px;
+      animation-delay: -2s;
+    }
+
+    /* =====================================================
+       TRUST STRIP
+    ===================================================== */
+
+    .trust-strip {
+      padding: 25px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .trust-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px 36px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #687386;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .trust-item b {
+      color: var(--blue);
+      font-size: 16px;
+    }
+
+    /* =====================================================
+       SHARED SECTION STYLES
+    ===================================================== */
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin: 0 auto 50px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      margin: 15px 0;
+      font-family: var(--heading);
+      font-size: clamp(31px,4vw,46px);
+      font-weight: 850;
+      line-height: 1.15;
+      letter-spacing: -2px;
+    }
+
+    .section-head p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .blue-text {
+      color: var(--blue);
+    }
+
+    /* =====================================================
+       PROBLEM / SOLUTION
+    ===================================================== */
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .problem-card {
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: #fff;
+    }
+
+    .problem-card.solution {
+      border-color: #dce6ff;
+      background: linear-gradient(145deg,#f0f4ff,#fafbff);
+    }
+
+    .problem-label {
+      color: #8a94a5;
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .solution .problem-label {
+      color: var(--blue);
+    }
+
+    .problem-card h3 {
+      margin: 18px 0 12px;
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -.8px;
+    }
+
+    .problem-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .problem-list {
+      margin: 23px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .problem-list li {
+      margin: 14px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #657084;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .problem-list li span {
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    /* =====================================================
+       FEATURES
+    ===================================================== */
+
+    .features-section {
+      background: var(--surface);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 17px;
+    }
+
+    .feature-card {
+      min-height: 220px;
+      padding: 28px;
+      border: 1px solid #e9edf4;
+      border-radius: 19px;
+      background: #fff;
+      transition:
+        transform .22s ease,
+        border-color .22s ease,
+        box-shadow .22s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: #c7d5ff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #eef3ff;
+      color: var(--blue);
+      font-size: 20px;
+      font-weight: 850;
+    }
+
+    .feature-card h3 {
+      margin: 20px 0 9px;
+      font-size: 16px;
+      font-weight: 850;
+    }
+
+    .feature-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    /* =====================================================
+       HOW IT WORKS
+    ===================================================== */
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: #fff;
+      transition:
+        transform .22s ease,
+        box-shadow .22s ease,
+        border-color .22s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      border-color: #c7d5ff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-number {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #eef3ff;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .step-card h3 {
+      margin: 22px 0 9px;
+      font-size: 17px;
+    }
+
+    .step-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    /* =====================================================
+       PRODUCT SHOWCASE
+    ===================================================== */
+
+    .showcase-panel {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .showcase-copy h2 {
+      margin: 15px 0;
+      font-size: clamp(31px,3.5vw,43px);
+      line-height: 1.2;
+      letter-spacing: -1.9px;
+    }
+
+    .showcase-copy p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.95;
+    }
+
+    .showcase-points {
+      margin: 25px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .showcase-points li {
+      margin: 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .showcase-points span {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #eef3ff;
+      color: var(--blue);
+      font-size: 11px;
+    }
+
+    .showcase-screen {
+      padding: 21px;
+      border: 1px solid #e3eaff;
+      border-radius: 23px;
+      background: linear-gradient(145deg,#eff3ff,#f9fbff);
+    }
+
+    .screen-card {
+      padding: 23px;
+      border: 1px solid #e8edf5;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .screen-top {
+      padding-bottom: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .screen-top strong {
+      font-size: 13px;
+    }
+
+    .screen-top small {
+      display: block;
+      margin-top: 5px;
+      color: #929aaa;
+      font-size: 10px;
+    }
+
+    .screen-badge {
+      padding: 6px 10px;
+      border-radius: 30px;
+      background: #e8f8f1;
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 850;
+    }
+
+    .screen-fields {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .screen-field {
+      padding: 13px;
+      border: 1px solid #edf0f5;
+      border-radius: 9px;
+      background: #f8faff;
+    }
+
+    .screen-field small {
+      display: block;
+      margin-bottom: 6px;
+      color: #8993a4;
+      font-size: 9px;
+    }
+
+    .screen-field strong {
+      font-size: 10px;
+    }
+
+    .screen-photo-title {
+      margin-top: 19px;
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .screen-photo-row {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 9px;
+    }
+
+    .screen-photo {
+      min-height: 78px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: linear-gradient(135deg,#e7edfb,#d9e3f7);
+      color: var(--blue);
+      font-size: 21px;
+    }
+
+    .screen-caption {
+      margin-top: 10px;
+      color: #8b94a5;
+      font-size: 9px;
+    }
+
+    /* =====================================================
+       DARK WORKFLOW SECTION
+    ===================================================== */
+
+    .workflow-section {
+      padding: 30px 0 90px;
+    }
+
+    .workflow-panel {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 58px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 48px;
+      border-radius: 28px;
+      background: #0b0b0b;
+      color: #fff;
+    }
+
+    .workflow-panel::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 360px;
+      height: 360px;
+      top: -190px;
+      right: -90px;
+      border-radius: 50%;
+      background: rgba(6,69,255,.25);
+      filter: blur(65px);
+    }
+
+    .workflow-copy .section-kicker {
+      color: #91adff;
+    }
+
+    .workflow-copy h2 {
+      margin: 15px 0;
+      font-size: clamp(30px,3.5vw,42px);
+      line-height: 1.2;
+      letter-spacing: -1.8px;
+    }
+
+    .workflow-copy p {
+      color: #abb4c5;
+      font-size: 13px;
+      line-height: 1.95;
+    }
+
+    .workflow-list {
+      margin: 25px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .workflow-list li {
+      margin: 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #e4e9f3;
+      font-size: 12px;
+    }
+
+    .check {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #173dba;
+      color: #fff;
+      font-size: 11px;
+    }
+
+    .workflow-visual {
+      padding: 23px;
+      border: 1px solid #30394c;
+      border-radius: 18px;
+      background: #171c29;
+    }
+
+    .workflow-line {
+      min-height: 68px;
+      padding: 13px 0;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border-bottom: 1px solid #30394c;
+    }
+
+    .workflow-line:last-child {
+      border-bottom: 0;
+    }
+
+    .workflow-bubble {
+      width: 37px;
+      height: 37px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #20366f;
+      color: #a9c0ff;
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .workflow-line strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    .workflow-line small {
+      display: block;
+      margin-top: 5px;
+      color: #8994a8;
+      font-size: 10px;
+    }
+
+    /* =====================================================
+       PRICING
+    ===================================================== */
+
+    .pricing-section {
+      background: var(--surface);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      align-items: stretch;
+      gap: 18px;
+    }
+
+    .price-card {
+      position: relative;
+      padding: 31px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--blue);
+      box-shadow: 0 15px 40px rgba(6,69,255,.09);
+    }
+
+    .popular-label {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      padding: 6px 14px;
+      transform: translateX(-50%);
+      border-radius: 30px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .price-name {
+      font-size: 15px;
+      font-weight: 850;
+    }
+
+    .price-description {
+      min-height: 43px;
+      margin: 10px 0 20px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .price-amount {
+      font-size: 41px;
+      font-weight: 850;
+      line-height: 1.2;
+      letter-spacing: -2px;
+    }
+
+    .price-period {
+      margin-top: 5px;
+      color: #929aaa;
+      font-size: 11px;
+    }
+
+    .price-divider {
+      width: 100%;
+      margin: 22px 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .price-list {
+      flex: 1;
+      margin: 0 0 25px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .price-list li {
+      margin: 13px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: #596477;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .price-list li span {
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .price-card .btn {
+      width: 100%;
+    }
+
+    .pricing-note {
+      max-width: 720px;
+      margin: 28px auto 0;
+      color: #929aaa;
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.9;
+    }
+
+
+    .trial-strip {
+      margin: 28px auto 0;
+      padding: 24px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      border: 1px solid #dce6ff;
+      border-radius: 18px;
+      background: #f4f7ff;
+    }
+    .trial-strip strong { display:block; font-size:15px; margin-bottom:6px; }
+    .trial-strip p { margin:0; color:var(--muted); font-size:11px; line-height:1.8; }
+    .trial-strip .btn { flex:none; }
+    @media(max-width:760px) {
+      .trial-strip { align-items:flex-start; flex-direction:column; }
+      .trial-strip .btn { width:100%; }
+    }
+
+    /* =====================================================
+       FAQ
+    ===================================================== */
+
+    .faq-layout {
+      max-width: 820px;
+      margin-inline: auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-question {
+      width: 100%;
+      min-height: 72px;
+      padding: 18px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .faq-icon {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #eef3ff;
+      color: var(--blue);
+      font-size: 18px;
+      transition: transform .2s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .25s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer p {
+      margin: 0;
+      padding: 0 40px 21px 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.95;
+    }
+
+    /* =====================================================
+       FINAL CTA
+    ===================================================== */
+
+    .final-cta {
+      padding: 30px 0 95px;
+      text-align: center;
+    }
+
+    .final-cta-inner {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 70px 25px;
+      border: 1px solid #e0e8ff;
+      border-radius: 28px;
+      background: linear-gradient(130deg,#edf2ff,#f9fbff);
+    }
+
+    .final-cta-inner::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 260px;
+      height: 260px;
+      top: -140px;
+      left: -100px;
+      border-radius: 50%;
+      background: rgba(6,69,255,.09);
+      filter: blur(45px);
+    }
+
+    .final-cta h2 {
+      margin: 16px 0;
+      font-size: clamp(30px,4vw,45px);
+      line-height: 1.2;
+      letter-spacing: -2px;
+    }
+
+    .final-cta p {
+      max-width: 550px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    footer {
+      padding: 36px 0 25px;
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .footer-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .footer-brand {
+      width: 145px;
+      flex-shrink: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-links a {
+      color: #687386;
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue);
+    }
+
+    .footer-bottom {
+      margin-top: 26px;
+      padding-top: 19px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      border-top: 1px solid var(--line);
+      color: #929aaa;
+      font-size: 10px;
+    }
+
+    /* =====================================================
+       LOGIN CHOICE MODAL
+    ===================================================== */
+
+    .auth-choice {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      padding: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7,13,27,.6);
+    }
+
+    .auth-choice.open {
+      display: flex;
+    }
+
+    .choice-box {
+      position: relative;
+      width: min(440px,100%);
+      padding: 32px;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 30px 90px rgba(0,0,0,.22);
+      animation: modalIn .2s ease both;
+    }
+
+    .choice-close {
+      position: absolute;
+      top: 15px;
+      right: 16px;
+      width: 35px;
+      height: 35px;
+      border: 0;
+      border-radius: 50%;
+      background: #f1f3f7;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .choice-box h3 {
+      margin: 5px 0 9px;
+      font-size: 24px;
+      letter-spacing: -.8px;
+    }
+
+    .choice-box > p {
+      margin-bottom: 23px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .choice-option {
+      width: 100%;
+      min-height: 72px;
+      margin-top: 10px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+
+    .choice-option:hover {
+      border-color: #9eb5ff;
+      background: #f8faff;
+    }
+
+    .choice-option strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    .choice-option small {
+      display: block;
+      margin-top: 5px;
+      color: #8992a2;
+      font-size: 10px;
+    }
+
+    .choice-arrow {
+      color: var(--blue);
+      font-size: 20px;
+    }
+
+    /* =====================================================
+       SCROLL REVEAL
+       Below-fold content only. Hero stays visible immediately.
+    ===================================================== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .45s ease, transform .45s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: .07s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: .14s;
+    }
+
+    /* =====================================================
+       ANIMATIONS
+    ===================================================== */
+
+    @keyframes blink {
+      to {
+        visibility: hidden;
+      }
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* =====================================================
+       TABLET
+    ===================================================== */
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .hero-content {
+        max-width: 720px;
+      }
+
+      .product-scene {
+        width: 100%;
+        max-width: 650px;
+        margin-inline: auto;
+      }
+
+      .showcase-panel {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .showcase-copy {
+        max-width: 650px;
+      }
+
+      .workflow-panel {
+        grid-template-columns: 1fr;
+        padding: 42px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-actions .btn {
+        padding-inline: 13px;
+      }
+    }
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 680px) {
+      .container,
+      .nav-inner {
+        width: calc(100% - 32px);
+      }
+
+      .announcement {
+        min-height: 35px;
+        padding: 8px;
+        font-size: 9px;
+      }
+
+      .navbar {
+        height: 70px;
+      }
+
+      .navbar.scrolled {
+        height: 64px;
+      }
+
+      .brand {
+        width: 143px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 12px 20px 18px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+        box-shadow: 0 15px 25px rgba(0,0,0,.05);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 14px 4px;
+        border-bottom: 1px solid #f0f2f6;
+      }
+
+      .nav-links a:last-child {
+        border-bottom: 0;
+      }
+
+      .nav-actions {
+        margin-left: auto;
+        gap: 7px;
+      }
+
+      .nav-actions .btn {
+        min-height: 39px;
+        padding-inline: 10px;
+        font-size: 10px;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      h1 {
+        font-size: clamp(40px,10vw,54px);
+        letter-spacing: -2.7px;
+      }
+
+      .hero {
+        padding: 58px 0 65px;
+      }
+
+      .hero-grid {
+        gap: 38px;
+      }
+
+      .hero-copy {
+        font-size: 13px;
+      }
+
+      .hero-actions {
+        gap: 9px;
+      }
+
+      .hero-actions .btn {
+        min-height: 45px;
+        padding-inline: 14px;
+        font-size: 11px;
+      }
+
+      .product-scene {
+        min-height: 350px;
+        padding: 14px;
+        border-radius: 22px;
+      }
+
+      .mock-body {
+        padding: 14px;
+      }
+
+      .mock-metric {
+        padding: 9px 6px;
+      }
+
+      .mock-metric strong {
+        font-size: 16px;
+      }
+
+      .mock-metric small {
+        font-size: 7px;
+      }
+
+      .mock-row {
+        font-size: 8px;
+      }
+
+      .floating-tag {
+        padding: 10px;
+        font-size: 9px;
+      }
+
+      .floating-tag.one {
+        top: 18px;
+        right: -4px;
+      }
+
+      .floating-tag.two {
+        bottom: 18px;
+        left: -4px;
+      }
+
+      .trust-inner {
+        gap: 15px 20px;
+      }
+
+      .trust-item {
+        font-size: 9px;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .section-head {
+        margin-bottom: 34px;
+      }
+
+      .section-head h2 {
+        font-size: 32px;
+        letter-spacing: -1.3px;
+      }
+
+      .section-head p {
+        font-size: 12px;
+      }
+
+      .problem-grid,
+      .features-grid,
+      .steps-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .problem-card {
+        padding: 25px;
+      }
+
+      .feature-card {
+        min-height: auto;
+        padding: 25px;
+      }
+
+      .step-card {
+        padding: 25px;
+      }
+
+      .showcase-screen {
+        padding: 12px;
+      }
+
+      .screen-card {
+        padding: 15px;
+      }
+
+      .screen-fields {
+        gap: 8px;
+      }
+
+      .screen-field {
+        padding: 9px;
+      }
+
+      .screen-photo {
+        min-height: 62px;
+      }
+
+      .workflow-section {
+        padding: 20px 0 65px;
+      }
+
+      .workflow-panel {
+        padding: 30px 21px;
+        border-radius: 22px;
+      }
+
+      .workflow-visual {
+        padding: 15px;
+      }
+
+      .price-card {
+        padding: 28px;
+      }
+
+      .price-card.featured {
+        margin-top: 12px;
+      }
+
+      .final-cta {
+        padding: 15px 0 65px;
+      }
+
+      .final-cta-inner {
+        padding: 48px 18px;
+        border-radius: 22px;
+      }
+
+      .final-cta h2 {
+        font-size: 32px;
+        letter-spacing: -1.3px;
+      }
+
+      .footer-main {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        gap: 16px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .choice-box {
+        padding: 27px 21px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand {
+        width: 125px;
+      }
+
+      .nav-actions .btn {
+        padding-inline: 8px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .mock-row {
+        font-size: 7px;
+      }
+    }
+
+    /* =====================================================
+       REDUCED MOTION
+    ===================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .type-cursor {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Original Pipewise logo -->
+  <svg xmlns="http://www.w3.org/2000/svg"
+       class="visually-hidden"
+       aria-hidden="true">
+    <symbol id="pipewise-logo" viewBox="34.5 214.8 1352.2 411.9">
+      <path d="M100.00 500 V281.74 H223.32 A68.75 68.75 0 0 1 223.32 419.24 H181.21 V386.76 H223.32 A31.84 36.27 0 0 0 223.32 314.22 H136.91 V500 Z" fill="#0B0B0B"/>
+      <path d="M195.24 431.06 C199.91 451.85 216.46 461.76 216.46 480.57 A21.23 21.23 0 0 1 174.01 480.57 C174.01 461.76 190.57 451.85 195.24 431.06 Z" fill="#0645FF"/>
+      <path d="M308.4765625 500.0H345.390625V345.3125H308.4765625ZM326.93359375 322.314453125C339.53125 322.314453125 349.052734375 313.232421875 349.052734375 301.220703125C349.052734375 289.35546875 339.53125 280.2734375 326.93359375 280.2734375C314.3359375 280.2734375 304.814453125 289.35546875 304.814453125 301.220703125C304.814453125 313.232421875 314.3359375 322.314453125 326.93359375 322.314453125ZM378.203125 561.23046875H415.1171875V476.708984375H415.556640625C425.224609375 494.287109375 441.484375 503.076171875 461.69921875 503.076171875C502.12890625 503.076171875 528.642578125 470.703125 528.642578125 422.509765625C528.642578125 374.90234375 501.689453125 342.236328125 461.845703125 342.236328125C441.77734375 342.236328125 424.638671875 350.439453125 414.970703125 366.845703125H414.53125V345.3125H378.203125ZM453.056640625 472.16796875C428.88671875 472.16796875 413.06640625 452.685546875 413.06640625 422.509765625C413.06640625 392.48046875 428.88671875 372.8515625 453.056640625 372.8515625C475.908203125 372.8515625 491.2890625 390.576171875 491.2890625 422.509765625C491.2890625 454.58984375 475.908203125 472.16796875 453.056640625 472.16796875ZM622.5390625 503.515625C658.720703125 503.515625 687.431640625 482.568359375 693.291015625 452.24609375H658.720703125C654.47265625 465.4296875 642.021484375 474.365234375 623.41796875 474.365234375C598.515625 474.365234375 584.16015625 457.51953125 583.28125 432.32421875H695.1953125V422.216796875C695.1953125 374.755859375 665.60546875 341.796875 621.07421875 341.796875C577.71484375 341.796875 547.099609375 375.78125 547.099609375 422.802734375C547.099609375 469.677734375 576.103515625 503.515625 622.5390625 503.515625ZM583.57421875 406.8359375C586.064453125 384.716796875 600.2734375 371.09375 621.66015625 371.09375C643.046875 371.09375 657.40234375 384.716796875 659.74609375 406.8359375Z" fill="#0B0B0B"/>
+      <path d="M754.228515625 500.0H792.314453125L811.357421875 435.546875C815.60546875 421.19140625 819.4140625 406.103515625 823.22265625 391.015625C827.177734375 406.103515625 830.986328125 421.19140625 835.087890625 435.546875L853.837890625 500.0H892.216796875L940.1171875 345.3125H900.859375L884.892578125 404.052734375C880.05859375 422.36328125 875.517578125 441.9921875 871.123046875 461.181640625C866.2890625 441.9921875 861.6015625 422.36328125 856.62109375 404.052734375L840.361328125 345.3125H806.23046875L789.82421875 404.052734375C784.697265625 422.509765625 780.009765625 442.28515625 775.17578125 461.474609375C770.48828125 442.28515625 766.09375 422.509765625 761.259765625 404.052734375L745.29296875 345.3125H706.474609375ZM959.16015625 500.0H996.07421875V345.3125H959.16015625ZM977.6171875 322.314453125C990.21484375 322.314453125 999.736328125 313.232421875 999.736328125 301.220703125C999.736328125 289.35546875 990.21484375 280.2734375 977.6171875 280.2734375C965.01953125 280.2734375 955.498046875 289.35546875 955.498046875 301.220703125C955.498046875 313.232421875 965.01953125 322.314453125 977.6171875 322.314453125ZM1089.53125 503.662109375C1127.763671875 503.662109375 1155.15625 484.619140625 1155.15625 454.443359375C1155.15625 431.73828125 1140.947265625 418.26171875 1110.33203125 411.81640625L1082.5 406.103515625C1069.609375 403.3203125 1061.9921875 397.607421875 1061.9921875 388.37890625C1061.9921875 377.83203125 1071.953125 369.62890625 1088.212890625 369.62890625C1105.05859375 369.62890625 1116.337890625 379.736328125 1116.630859375 393.505859375H1151.34765625C1150.46875 361.71875 1124.833984375 341.943359375 1087.333984375 341.943359375C1049.541015625 341.943359375 1025.078125 361.1328125 1025.078125 389.55078125C1025.078125 412.98828125 1040.60546875 428.076171875 1070.1953125 434.228515625L1096.5625 439.6484375C1109.599609375 442.431640625 1117.65625 447.8515625 1117.65625 457.2265625C1117.65625 468.212890625 1106.81640625 475.9765625 1088.9453125 475.9765625C1070.48828125 475.9765625 1059.6484375 467.333984375 1058.037109375 452.24609375H1021.5625C1023.90625 485.498046875 1051.884765625 503.662109375 1089.53125 503.662109375ZM1248.61328125 503.515625C1284.794921875 503.515625 1313.505859375 482.568359375 1319.365234375 452.24609375H1284.794921875C1280.546875 465.4296875 1268.095703125 474.365234375 1249.4921875 474.365234375C1224.58984375 474.365234375 1210.234375 457.51953125 1209.35546875 432.32421875H1321.26953125V422.216796875C1321.26953125 374.755859375 1291.6796875 341.796875 1247.1484375 341.796875C1203.7890625 341.796875 1173.173828125 375.78125 1173.173828125 422.802734375C1173.173828125 469.677734375 1202.177734375 503.515625 1248.61328125 503.515625ZM1209.6484375 406.8359375C1212.138671875 384.716796875 1226.34765625 371.09375 1247.734375 371.09375C1269.12109375 371.09375 1283.4765625 384.716796875 1285.8203125 406.8359375Z" fill="#0645FF"/>
+    </symbol>
+  </svg>
+
+  <!-- Announcement -->
+  <div class="announcement">
+    Built for plumbing teams
+    <strong>·</strong>
+    Organize inspections. Preserve practical knowledge.
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+
+      <a class="brand" href="#top" aria-label="Pipewise home">
+        <svg role="img" aria-label="Pipewise logo">
+          <use href="#pipewise-logo"></use>
+        </svg>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#product">Product</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" type="button" data-open-auth>
+          Log in
+        </button>
+
+        <button class="btn btn-primary" type="button" data-open-auth>
+          Get started <span aria-hidden="true">↗</span>
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="navLinks">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Plumbing inspection workspace
+          </div>
+
+          <h1>
+            Better inspections.<br>
+            <span class="hero-highlight" id="rotatingWord">Faster</span><span class="type-cursor" aria-hidden="true"></span>
+            <br>
+            stronger teams.
+          </h1>
+
+          <p class="hero-copy">
+            Bring customer records, inspection documentation, job photos,
+            and practical team knowledge into one organized workspace —
+            built for modern plumbing businesses.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-open-auth>
+              Get started <span aria-hidden="true">↗</span>
+            </button>
+
+            <a class="btn btn-outline" href="#how-it-works">
+              Explore how it works ↓
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span>✓</span>
+            A focused workspace for plumbing teams. No unnecessary complexity.
+          </div>
+        </div>
+
+        <!-- Lightweight CSS product preview -->
+        <div class="product-scene" aria-label="Illustrative Pipewise interface preview">
+
+          <div class="mock-window">
+
+            <div class="mock-top">
+              <div class="mock-dots" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+
+              <div class="mock-brand">PIPE<span>WISE</span></div>
+
+              <span class="mock-top-label">Workspace preview</span>
+            </div>
+
+            <div class="mock-body">
+
+              <div class="mock-heading">Inspection workspace</div>
+              <div class="mock-sub">
+                Keep your inspection activity organized
+              </div>
+
+              <div class="mock-metrics">
+                <div class="mock-metric">
+                  <strong>01</strong>
+                  <small>Inspection record</small>
+                </div>
+
+                <div class="mock-metric">
+                  <strong>02</strong>
+                  <small>Photo documentation</small>
+                </div>
+
+                <div class="mock-metric">
+                  <strong>03</strong>
+                  <small>Team knowledge</small>
+                </div>
+              </div>
+
+              <div class="mock-section-title">Example workflow</div>
+
+              <div class="mock-row">
+                <div class="mock-row-left">
+                  <div class="mock-icon">01</div>
+                  <b>Customer & inspection details</b>
+                </div>
+                <span class="mock-status">Organized</span>
+              </div>
+
+              <div class="mock-row">
+                <div class="mock-row-left">
+                  <div class="mock-icon">02</div>
+                  <b>Findings & photos</b>
+                </div>
+                <span class="mock-status">Documented</span>
+              </div>
+
+              <div class="mock-row">
+                <div class="mock-row-left">
+                  <div class="mock-icon">03</div>
+                  <b>Team knowledge</b>
+                </div>
+                <span class="mock-status">Available</span>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="floating-tag one">
+            Inspection records
+            <span>Keep job details organized</span>
+          </div>
+
+          <div class="floating-tag two">
+            Team knowledge
+            <span>Capture practical experience</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip" aria-label="Pipewise capabilities">
+      <div class="container trust-inner">
+
+        <div class="trust-item"><b>✓</b> Customer records</div>
+        <div class="trust-item"><b>✓</b> Inspection documentation</div>
+        <div class="trust-item"><b>✓</b> Photo records</div>
+        <div class="trust-item"><b>✓</b> Knowledge library</div>
+        <div class="trust-item"><b>✓</b> Team progress</div>
+
+      </div>
+    </section>
+
+    <!-- PROBLEM / SOLUTION -->
+    <section class="section">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <div class="section-kicker">The everyday challenge</div>
+
+          <h2>
+            Important job knowledge deserves
+            <span class="blue-text">a better place.</span>
+          </h2>
+
+          <p>
+            When inspection details, job photos, and practical lessons
+            are scattered across different places, keeping a consistent
+            workflow becomes harder.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+
+          <article class="problem-card reveal">
+            <div class="problem-label">The challenge</div>
+
+            <h3>
+              Disconnected information makes work harder to follow.
+            </h3>
+
+            <p>
+              Teams need a clear way to keep important information
+              organized and accessible.
+            </p>
+
+            <ul class="problem-list">
+              <li><span>—</span> Inspection information spread across records and notes</li>
+              <li><span>—</span> Job photos separated from useful context</li>
+              <li><span>—</span> Practical experience difficult to reuse</li>
+              <li><span>—</span> Learning progress harder to follow</li>
+            </ul>
+          </article>
+
+          <article class="problem-card solution reveal">
+            <div class="problem-label">The Pipewise approach</div>
+
+            <h3>
+              Bring essential workflows into one workspace.
+            </h3>
+
+            <p>
+              Pipewise gives plumbing teams a structured place
+              to document work and preserve practical knowledge.
+            </p>
+
+            <ul class="problem-list">
+              <li><span>✓</span> Organize customer and inspection records</li>
+              <li><span>✓</span> Keep supporting photos with inspections</li>
+              <li><span>✓</span> Build a reusable knowledge library</li>
+              <li><span>✓</span> Follow team learning progress</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section features-section" id="features">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <div class="section-kicker">Built for the work</div>
+
+          <h2>
+            The essential tools.<br>
+            <span class="blue-text">One focused workspace.</span>
+          </h2>
+
+          <p>
+            Pipewise brings everyday inspection and team knowledge
+            workflows together without adding unnecessary complexity.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">⌕</div>
+            <h3>Customer records</h3>
+            <p>
+              Keep customer contact and address details organized
+              for your inspection workflow.
+            </p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon" aria-hidden="true">▤</div>
+            <h3>Inspection records</h3>
+            <p>
+              Capture inspection type, date, location, findings,
+              and status in a structured record.
+            </p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon" aria-hidden="true">▧</div>
+            <h3>Photo documentation</h3>
+            <p>
+              Attach supporting photos to inspection records
+              to preserve useful job context.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">▱</div>
+            <h3>Knowledge library</h3>
+            <p>
+              Save what was noticed, how it was solved,
+              and important lessons for future reference.
+            </p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon" aria-hidden="true">◷</div>
+            <h3>Learning progress</h3>
+            <p>
+              Track knowledge completion so team learning
+              activity is easier to follow.
+            </p>
+          </article>
+
+          <article class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon" aria-hidden="true">⌘</div>
+            <h3>Team workspace</h3>
+            <p>
+              Use role-based access and team tools to organize
+              how different members work.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <div class="section-kicker">How Pipewise works</div>
+
+          <h2>
+            From field information<br>
+            to an <span class="blue-text">organized workflow.</span>
+          </h2>
+
+          <p>
+            Keep customer details, inspection findings, supporting photos,
+            and the knowledge your team builds connected.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+
+          <article class="step-card reveal">
+            <div class="step-number">01</div>
+            <h3>Set up your workspace</h3>
+            <p>
+              Organize customer information and give your team
+              a central place for inspection and knowledge records.
+            </p>
+          </article>
+
+          <article class="step-card reveal reveal-delay-1">
+            <div class="step-number">02</div>
+            <h3>Document inspections</h3>
+            <p>
+              Record inspection details, findings, and supporting
+              photos so important job information is easier to review.
+            </p>
+          </article>
+
+          <article class="step-card reveal reveal-delay-2">
+            <div class="step-number">03</div>
+            <h3>Build team knowledge</h3>
+            <p>
+              Save practical lessons and track learning progress,
+              helping useful experience stay accessible to your team.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT -->
+    <section class="section" id="product">
+      <div class="container">
+
+        <div class="showcase-panel">
+
+          <div class="showcase-copy reveal">
+            <div class="section-kicker">Inside the workspace</div>
+
+            <h2>
+              Keep inspection details
+              <span class="blue-text">together.</span>
+            </h2>
+
+            <p>
+              Organize important inspection information in a structured
+              record. Keep findings and supporting photos connected
+              to the work.
+            </p>
+
+            <ul class="showcase-points">
+              <li><span>✓</span> Structured inspection information</li>
+              <li><span>✓</span> Supporting photo documentation</li>
+              <li><span>✓</span> Organized customer context</li>
+              <li><span>✓</span> Easier review of recorded work</li>
+            </ul>
+
+            <button class="btn btn-primary" type="button" data-open-auth>
+              Explore Pipewise ↗
+            </button>
+          </div>
+
+          <div class="showcase-screen reveal reveal-delay-2"
+               aria-label="Illustrative inspection record interface">
+
+            <div class="screen-card">
+
+              <div class="screen-top">
+                <div>
+                  <strong>Inspection record</strong>
+                  <small>Example interface preview</small>
+                </div>
+
+                <span class="screen-badge">Recorded</span>
+              </div>
+
+              <div class="screen-fields">
+
+                <div class="screen-field">
+                  <small>Customer</small>
+                  <strong>Customer record</strong>
+                </div>
+
+                <div class="screen-field">
+                  <small>Inspection type</small>
+                  <strong>General inspection</strong>
+                </div>
+
+                <div class="screen-field">
+                  <small>Record status</small>
+                  <strong>Documented</strong>
+                </div>
+
+                <div class="screen-field">
+                  <small>Attachments</small>
+                  <strong>Photo documentation</strong>
+                </div>
+
+              </div>
+
+              <div class="screen-photo-title">Supporting photos</div>
+
+              <div class="screen-photo-row" aria-hidden="true">
+                <div class="screen-photo">▧</div>
+                <div class="screen-photo">▧</div>
+                <div class="screen-photo">▧</div>
+              </div>
+
+              <div class="screen-caption">
+                Illustrative product preview — not a live customer record.
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW -->
+    <section class="workflow-section" id="workflow">
+      <div class="container">
+
+        <div class="workflow-panel">
+
+          <div class="workflow-copy reveal">
+            <div class="section-kicker">A connected workflow</div>
+
+            <h2>
+              Keep the details.<br>
+              Keep the experience.
+            </h2>
+
+            <p>
+              Important field knowledge should not disappear into scattered
+              notes and disconnected records. Pipewise gives teams
+              a structured place to document work and preserve useful experience.
+            </p>
+
+            <ul class="workflow-list">
+              <li><span class="check">✓</span> Record customer and inspection information</li>
+              <li><span class="check">✓</span> Keep supporting photos with the work</li>
+              <li><span class="check">✓</span> Build a reusable knowledge library</li>
+              <li><span class="check">✓</span> Follow team learning progress</li>
+            </ul>
+          </div>
+
+          <div class="workflow-visual reveal reveal-delay-2">
+
+            <div class="workflow-line">
+              <div class="workflow-bubble">01</div>
+              <div>
+                <strong>Customer information</strong>
+                <small>Customer details and records</small>
+              </div>
+            </div>
+
+            <div class="workflow-line">
+              <div class="workflow-bubble">02</div>
+              <div>
+                <strong>Inspection documentation</strong>
+                <small>Findings, status, and photos</small>
+              </div>
+            </div>
+
+            <div class="workflow-line">
+              <div class="workflow-bubble">03</div>
+              <div>
+                <strong>Knowledge library</strong>
+                <small>Practical lessons and media</small>
+              </div>
+            </div>
+
+            <div class="workflow-line">
+              <div class="workflow-bubble">04</div>
+              <div>
+                <strong>Team progress</strong>
+                <small>Learning completion tracking</small>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-kicker">Straightforward pricing</div>
+      <h2>A plan for your <span class="blue-text">next step.</span></h2>
+      <p>Choose the workspace capacity that fits your plumbing team. Every paid plan has a one-time setup fee.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="price-card reveal">
+        <div class="price-name">Basic</div>
+        <p class="price-description">For smaller teams organizing their inspection workflow.</p>
+        <div class="price-amount">$99</div>
+        <div class="price-period">per month · billed monthly</div>
+        <hr class="price-divider">
+        <ul class="price-list">
+          <li><span>✓</span> Up to 3 users and 1 manager</li>
+          <li><span>✓</span> Up to 200 customers</li>
+          <li><span>✓</span> 100 inspections per month</li>
+          <li><span>✓</span> 10 photos per inspection</li>
+          <li><span>✓</span> 100 PDFs per month</li>
+          <li><span>✓</span> 12-month inspection history</li>
+          <li><span>✓</span> Customer records and Knowledge Library</li>
+        </ul>
+        <div class="price-period"><strong>One-time setup: $499</strong></div>
+        <a class="btn btn-outline" href="signup.html?plan=basic">Choose Basic</a>
+      </article>
+
+      <article class="price-card featured reveal reveal-delay-1">
+        <div class="popular-label">POPULAR CHOICE</div>
+        <div class="price-name">Essential</div>
+        <p class="price-description">For growing teams coordinating more jobs and learning.</p>
+        <div class="price-amount">$199</div>
+        <div class="price-period">per month · or $1,999 per year</div>
+        <hr class="price-divider">
+        <ul class="price-list">
+          <li><span>✓</span> Up to 10 users and 3 managers</li>
+          <li><span>✓</span> Up to 1,000 customers</li>
+          <li><span>✓</span> 500 inspections per month</li>
+          <li><span>✓</span> 20 photos per inspection</li>
+          <li><span>✓</span> 500 PDFs per month</li>
+          <li><span>✓</span> 36-month inspection history</li>
+          <li><span>✓</span> Custom logo on PDF reports</li>
+          <li><span>✓</span> Team workspace and learning progress</li>
+        </ul>
+        <div class="price-period"><strong>One-time setup: $499</strong></div>
+        <a class="btn btn-primary" href="signup.html?plan=essential">Choose Essential ↗</a>
+      </article>
+
+      <article class="price-card reveal reveal-delay-2">
+        <div class="price-name">Pro</div>
+        <p class="price-description">For larger teams with higher inspection volume.</p>
+        <div class="price-amount">$299</div>
+        <div class="price-period">per month · or $2,999 per year</div>
+        <hr class="price-divider">
+        <ul class="price-list">
+          <li><span>✓</span> Up to 25 users and 5 managers</li>
+          <li><span>✓</span> Up to 10,000 customers</li>
+          <li><span>✓</span> 2,000 inspections per month</li>
+          <li><span>✓</span> 30 photos per inspection</li>
+          <li><span>✓</span> 2,000 PDFs per month</li>
+          <li><span>✓</span> Unlimited inspection history</li>
+          <li><span>✓</span> Custom logo on PDF reports</li>
+          <li><span>✓</span> Team workspace and learning progress</li>
+        </ul>
+        <div class="price-period"><strong>One-time setup: $999</strong></div>
+        <a class="btn btn-outline" href="signup.html?plan=pro">Choose Pro</a>
+      </article>
+    </div>
+
+    <div class="trial-strip reveal">
+      <div>
+        <strong>Try Pipewise free for 30 days</strong>
+        <p>Includes up to 5 customers, 5 inspections, 5 knowledge cards and 2 employee accounts.</p>
+      </div>
+      <a class="btn btn-primary" href="signup.html?plan=basic&amp;trial=1">Start free trial ↗</a>
+    </div>
+
+    <p class="pricing-note">
+      First payment includes the selected subscription period plus the one-time setup fee:
+      Basic $598, Essential $698 monthly or $2,498 annually, Pro $1,298 monthly or $3,998 annually.
+      Setup covers company account configuration, inspection workflow configuration, Knowledge Library setup,
+      employee onboarding, team training and initial configuration support. Setup is not charged again on renewal.
+    </p>
+    <p class="pricing-note"><a href="pricing.html">View full plan comparison, trial terms and billing details →</a></p>
+  </div>
+</section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <div class="section-kicker">Frequently asked questions</div>
+
+          <h2>
+            Questions about
+            <span class="blue-text">Pipewise?</span>
+          </h2>
+
+          <p>
+            Learn more about the workspace and how it supports plumbing teams.
+          </p>
+        </div>
+
+        <div class="faq-layout reveal">
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              What is Pipewise?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  Pipewise is a workspace designed for plumbing businesses
+                  to organize customer records, inspection documentation,
+                  photos, and practical team knowledge.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Who can use Pipewise?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  Plumbing business owners and authorized team members
+                  can use Pipewise according to their workspace roles
+                  and permissions.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Can I document inspection photos?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  Yes. Pipewise supports photo documentation associated
+                  with inspection records, helping teams preserve useful
+                  job context.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Does Pipewise include team knowledge management?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  Yes. Teams can organize practical knowledge and learning
+                  materials in a shared library and follow learning
+                  completion progress.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Does Pipewise replace my existing plumbing software?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  Pipewise focuses on inspection documentation and team
+                  knowledge workflows. It is designed around these
+                  specific needs rather than claiming to replace every
+                  business management system.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              How do I get started?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  Select Get started and choose whether you are a business
+                  owner or a team member. You can then access the
+                  appropriate Pipewise login page.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <div class="container">
+
+        <div class="final-cta-inner reveal">
+          <div class="section-kicker">Get started with Pipewise</div>
+
+          <h2>
+            Bring your plumbing workflow<br>
+            into <span class="blue-text">one workspace.</span>
+          </h2>
+
+          <p>
+            Start with organized customer records, inspection documentation,
+            and a knowledge library designed around practical team workflows.
+          </p>
+
+          <button class="btn btn-primary" type="button" data-open-auth>
+            Open your workspace ↗
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-main">
+
+        <a href="#top" class="footer-brand" aria-label="Pipewise home">
+          <svg role="img" aria-label="Pipewise logo">
+            <use href="#pipewise-logo"></use>
+          </svg>
+        </a>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Pipewise. All rights reserved.</span>
+        <span>Built for better plumbing workflows.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- OWNER / EMPLOYEE LOGIN MODAL -->
+  <div
+    class="auth-choice"
+    id="authChoice"
+    aria-hidden="true">
+
+    <div
+      class="choice-box"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="choiceTitle">
+
+      <button
+        class="choice-close"
+        type="button"
+        id="closeChoice"
+        aria-label="Close dialog">
+        ×
+      </button>
+
+      <h3 id="choiceTitle">Welcome to Pipewise</h3>
+
+      <p>
+        Choose how you want to access your workspace.
+      </p>
+
+      <button
+        class="choice-option"
+        type="button"
+        data-go="owner-login.html">
+
+        <span>
+          <strong>I'm a business owner</strong>
+          <small>Access your company workspace</small>
+        </span>
+
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button
+        class="choice-option"
+        type="button"
+        data-go="employee-login.html">
+
+        <span>
+          <strong>I'm a team member</strong>
+          <small>Access your employee workspace</small>
+        </span>
+
+        <span class="choice-arrow" aria-hidden="true">→</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- =====================================================
+       LIGHTWEIGHT JAVASCRIPT
+       No external library | No unnecessary dependencies
+  ====================================================== -->
+
+  <script>
+    (() => {
+      "use strict";
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      const navbar = document.getElementById("navbar");
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      const authChoice = document.getElementById("authChoice");
+      const closeChoiceButton = document.getElementById("closeChoice");
+
+      /* -----------------------------------------------
+         AUTH MODAL
+      ------------------------------------------------ */
+
+      let previousFocus = null;
+
+      const openAuthChoice = () => {
+        previousFocus = document.activeElement;
+
+        authChoice.classList.add("open");
+        authChoice.setAttribute("aria-hidden", "false");
+
+        document.body.classList.add("modal-open");
+
+        authChoice.querySelector("[data-go]")?.focus();
+      };
+
+      const closeAuthChoice = () => {
+        authChoice.classList.remove("open");
+        authChoice.setAttribute("aria-hidden", "true");
+
+        document.body.classList.remove("modal-open");
+
+        if (previousFocus && previousFocus.focus) {
+          previousFocus.focus();
+        }
+      };
+
+      document.querySelectorAll("[data-open-auth]").forEach(button => {
+        button.addEventListener("click", openAuthChoice);
+      });
+
+      closeChoiceButton.addEventListener("click", closeAuthChoice);
+
+      authChoice.addEventListener("click", event => {
+        if (event.target === authChoice) {
+          closeAuthChoice();
+        }
+      });
+
+      /* Login navigation */
+
+      authChoice.querySelectorAll("[data-go]").forEach(button => {
+        button.addEventListener("click", () => {
+          const destination = button.dataset.go;
+
+          if (
+            destination === "owner-login.html" ||
+            destination === "employee-login.html"
+          ) {
+            window.location.assign(destination);
+          }
+        });
+      });
+
+      /* Keyboard support */
+
+      document.addEventListener("keydown", event => {
+        if (
+          event.key === "Escape" &&
+          authChoice.classList.contains("open")
+        ) {
+          closeAuthChoice();
+        }
+
+        if (
+          event.key === "Tab" &&
+          authChoice.classList.contains("open")
+        ) {
+          const focusable = authChoice.querySelectorAll(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          );
+
+          if (!focusable.length) return;
+
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (
+            event.shiftKey &&
+            document.activeElement === first
+          ) {
+            event.preventDefault();
+            last.focus();
+          } else if (
+            !event.shiftKey &&
+            document.activeElement === last
+          ) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      /* -----------------------------------------------
+         MOBILE NAVIGATION
+      ------------------------------------------------ */
+
+      const closeMobileMenu = () => {
+        navLinks.classList.remove("open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+
+        menuToggle.textContent = "☰";
+      };
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation" : "Open navigation"
+        );
+
+        menuToggle.textContent = isOpen ? "×" : "☰";
+      });
+
+      navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      /* -----------------------------------------------
+         NAVBAR SCROLL
+      ------------------------------------------------ */
+
+      let scrollPending = false;
+
+      const updateNavbar = () => {
+        navbar.classList.toggle(
+          "scrolled",
+          window.scrollY > 30
+        );
+
+        scrollPending = false;
+      };
+
+      window.addEventListener("scroll", () => {
+        if (!scrollPending) {
+          window.requestAnimationFrame(updateNavbar);
+          scrollPending = true;
+        }
+      }, { passive: true });
+
+      updateNavbar();
+
+      /* -----------------------------------------------
+         HERO TEXT ANIMATION
+      ------------------------------------------------ */
+
+      const rotatingWord = document.getElementById("rotatingWord");
+
+      const words = ["Faster", "Smarter", "Easier"];
+
+      if (rotatingWord && !reducedMotion) {
+        let wordIndex = 0;
+        let characterIndex = words[0].length;
+        let deleting = true;
+        let timer;
+
+        const typeWriter = () => {
+          const currentWord = words[wordIndex];
+
+          characterIndex += deleting ? -1 : 1;
+
+          rotatingWord.textContent = currentWord.slice(
+            0,
+            Math.max(0, characterIndex)
+          );
+
+          let delay = deleting ? 55 : 90;
+
+          if (characterIndex <= 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            delay = 300;
+          } else if (
+            characterIndex >= words[wordIndex].length &&
+            !deleting
+          ) {
+            deleting = true;
+            delay = 1400;
+          }
+
+          timer = window.setTimeout(typeWriter, delay);
+        };
+
+        timer = window.setTimeout(typeWriter, 1800);
+
+        window.addEventListener("pagehide", () => {
+          window.clearTimeout(timer);
+        }, { once: true });
+      }
+
+      /* -----------------------------------------------
+         SCROLL REVEAL
+         Hero content is intentionally not hidden.
+      ------------------------------------------------ */
+
+      const revealElements = document.querySelectorAll(".reveal");
+
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.08,
+            rootMargin: "0px 0px -25px 0px"
+          }
+        );
+
+        revealElements.forEach(element => {
+          revealObserver.observe(element);
+        });
+
+      } else {
+        revealElements.forEach(element => {
+          element.classList.add("visible");
+        });
+      }
+
+      /* -----------------------------------------------
+         FAQ ACCORDION
+      ------------------------------------------------ */
+
+      const faqItems = document.querySelectorAll(".faq-item");
+
+      faqItems.forEach(item => {
+        const button = item.querySelector(".faq-question");
+
+        button.addEventListener("click", () => {
+          const shouldOpen = !item.classList.contains("active");
+
+          faqItems.forEach(otherItem => {
+            otherItem.classList.remove("active");
+
+            otherItem.querySelector(".faq-question")
+              .setAttribute("aria-expanded", "false");
+          });
+
+          if (shouldOpen) {
+            item.classList.add("active");
+
+            button.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      /* -----------------------------------------------
+         COPYRIGHT YEAR
+      ------------------------------------------------ */
+
+      document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    })();
+  </script>
+
+</body>
+</html>

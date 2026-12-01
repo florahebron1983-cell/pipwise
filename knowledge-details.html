@@ -806,19 +806,29 @@ async function loadKnowledgeDetails() {
       throw new Error("Database connection is not ready.");
     }
 
-    const {
-      data: membership,
-      error: membershipError
-    } = await client
-      .from("company_members")
-      .select("company_id,role")
-      .eq("user_id", user.id)
-      .limit(1)
-      .maybeSingle();
+    // Use the shared membership resolver. It rejects ambiguous
+    // multi-company accounts instead of silently choosing an arbitrary row.
+    if (typeof window.getCurrentMembership !== "function") {
+      throw new Error("Company membership service is unavailable.");
+    }
 
-    if (membershipError) throw membershipError;
+    const currentMembership = await window.getCurrentMembership(true);
 
-    const role = String(membership?.role || "").toLowerCase();
+    if (
+      !currentMembership ||
+      currentMembership.userId !== user.id ||
+      !currentMembership.companyId
+    ) {
+      throw new Error("Your company workspace could not be verified.");
+    }
+
+    // Keep the snake_case shape expected by the progress helper below.
+    const membership = {
+      company_id: currentMembership.companyId,
+      role: currentMembership.role
+    };
+
+    const role = String(membership.role || "").toLowerCase();
 
     const canComplete = [
       "technician",

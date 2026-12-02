@@ -78,7 +78,7 @@ const PIPEWISE_SETUP_OPTIONS = {
   }
 };
 
-};
+
 
 const PIPEWISE_PUBLIC_PAGES = new Set([
   "",
@@ -985,7 +985,7 @@ async function getPipewiseTrialStatus(forceRefresh = false) {
   if (usageResult.error) throw usageResult.error;
 
   const now = Date.now();
-
+const members = await getCompanyMembers();
   const startedAt = company.trial_started_at
     ? new Date(company.trial_started_at).getTime()
     : null;
@@ -1022,9 +1022,10 @@ async function getPipewiseTrialStatus(forceRefresh = false) {
       knowledge: Number(
         usageResult.data?.knowledge_used || 0
       ),
-      employees: Number(
-        usageResult.data?.employees_used || 0
-      )
+      employees: members.filter(
+  member => normalizeRole(member.role) !== "owner"
+).length
+      
     },
 
     limits: PIPEWISE_TRIAL_LIMITS

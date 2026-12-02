@@ -98,7 +98,7 @@ const PIPEWISE_PAGE_PERMISSIONS = {
   // ADD THESE TWO LINES
   "customer.html": "view_customers",
    "add-customer.html": "add_customer",
-
+"onboarding.html": "view_team",
   "team.html": "view_team",
   "team-progress.html": "view_team",
   "inspection.html": "view_inspections",

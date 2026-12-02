@@ -59,22 +59,25 @@ const PIPEWISE_PLAN_LIMITS = {
   }
 };
 
+
 const PIPEWISE_SETUP_OPTIONS = {
-  self: {
-    name: "Self Setup",
-    fee: 0,
-    allowedPlans: ["basic", "essential"]
-  },
-  guided: {
-    name: "Guided Setup",
+  basic: {
+    name: "Basic Setup",
     fee: 499,
-    allowedPlans: ["basic", "essential", "pro"]
+    allowedPlans: ["basic"]
   },
-  full: {
-    name: "Full Setup",
+  essential: {
+    name: "Essential Setup",
+    fee: 499,
+    allowedPlans: ["essential"]
+  },
+  pro: {
+    name: "Pro Setup",
     fee: 999,
-    allowedPlans: ["basic", "essential", "pro"]
+    allowedPlans: ["pro"]
   }
+};
+
 };
 
 const PIPEWISE_PUBLIC_PAGES = new Set([

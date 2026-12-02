@@ -988,18 +988,19 @@
     box.style.display = "none";
   }
 
-  function applyPermissionVisibility() {
-    document.querySelectorAll("[data-permission]").forEach(element => {
-      const permission = element.dataset.permission;
+  async function applyPermissionVisibility() {
+  const elements = document.querySelectorAll("[data-permission]");
 
-      const allowed =
-        typeof window.hasPermission === "function" &&
-        window.hasPermission(permission);
+  for (const element of elements) {
+    const permission = element.dataset.permission;
 
-      element.style.display = allowed ? "" : "none";
-    });
+    const allowed =
+      typeof window.hasPermission === "function" &&
+      await window.hasPermission(permission);
+
+    element.style.display = allowed ? "" : "none";
   }
-
+}
   function setCompanyLogo(logoUrl, companyName) {
     const image = $("companyLogo");
     const fallback = $("companyLogoFallback");
@@ -1306,7 +1307,7 @@
         }
       }
 
-      applyPermissionVisibility();
+      await applyPermissionVisibility();
 
       await loadCompanyTeam(window.pipewiseDB, company.id);
 

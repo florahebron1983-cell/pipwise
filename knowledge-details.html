@@ -688,52 +688,32 @@ async function renderKnowledgeMedia(media) {
   }
 }
 
-async function saveKnowledgeCompletion(client, user, membership, cardId) {
+async function saveKnowledgeCompletion(cardId) {
   const button = document.getElementById("detailCompleteBtn");
   const badge = document.getElementById("completedBadge");
   const description = document.getElementById("completionDescription");
 
-  if (button.disabled) return;
+  if (!button || button.disabled) return;
+
+  if (typeof window.markKnowledgeCompleted !== "function") {
+    showToast("Knowledge progress service is unavailable. Please refresh.", "error");
+    return;
+  }
 
   button.disabled = true;
   button.textContent = "Saving...";
 
   try {
-    const now = new Date().toISOString();
-
-    const { error } = await client
-      .from("knowledge_progress")
-      .upsert({
-        company_id: membership.company_id,
-        user_id: user.id,
-        card_id: cardId,
-        status: "completed",
-        completed_at: now,
-        updated_at: now
-      }, {
-        onConflict: "user_id,card_id"
-      });
-
-    if (error) throw error;
-
+    await window.markKnowledgeCompleted(cardId);
     button.hidden = true;
     badge.hidden = false;
-
-    description.textContent =
-      "You have completed this knowledge lesson.";
-
+    description.textContent = "You have completed this knowledge lesson.";
     showToast("Knowledge marked as completed.");
-
   } catch (error) {
     console.error("Knowledge completion error:", error);
-
     button.disabled = false;
     button.textContent = "✓ Mark as Complete";
-
-    showToast(
-      "Could not save your progress. Please try again.",
-      "error"
-    );
+    showToast(error.message || "Could not save your progress. Please try again.", "error");
   }
 }
 
@@ -800,14 +780,6 @@ async function loadKnowledgeDetails() {
 
     await renderKnowledgeMedia(item.media || []);
 
-    const client = window.pipewiseDB;
-
-    if (!client) {
-      throw new Error("Database connection is not ready.");
-    }
-
-    // Use the shared membership resolver. It rejects ambiguous
-    // multi-company accounts instead of silently choosing an arbitrary row.
     if (typeof window.getCurrentMembership !== "function") {
       throw new Error("Company membership service is unavailable.");
     }
@@ -822,11 +794,13 @@ async function loadKnowledgeDetails() {
       throw new Error("Your company workspace could not be verified.");
     }
 
-    // Keep the snake_case shape expected by the progress helper below.
     const membership = {
       company_id: currentMembership.companyId,
       role: currentMembership.role
     };
+
+    const client = window.pipewiseDB;
+    if (!client) throw new Error("Database connection is not ready.");
 
     const role = String(membership.role || "").toLowerCase();
 
@@ -863,7 +837,7 @@ async function loadKnowledgeDetails() {
 
       if (!completed) {
         document.getElementById("detailCompleteBtn").onclick = () =>
-          saveKnowledgeCompletion(client, user, membership, cardId);
+          saveKnowledgeCompletion(cardId);
       }
     }
 

@@ -1245,8 +1245,8 @@ async function getCompanyUsage() {
 }
 
 async function assertUserCapacity(additional = 1) {
-  // Trial employee allowance is checked server-side by the trial RPC.
-  await assertPipewiseTrialAccess("employees");
+  // Check trial expiry. Employee limit is enforced by the database trigger.
+  await assertPipewiseTrialAccess();
 
   const usage = await getCompanyUsage();
 

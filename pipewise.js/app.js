@@ -85,7 +85,7 @@ const PIPEWISE_PUBLIC_PAGES = new Set([
   "index.html",
   "owner-login.html",
   "employee-login.html",
-  "employee-forgot-password.html",
+  "forgot-password.html",
   "signup.html",
   "reset-password.html",
   "accept-invitation.html",

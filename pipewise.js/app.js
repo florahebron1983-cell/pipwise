@@ -413,16 +413,35 @@ function clearPipewiseAuthCache() {
    5. AUTHENTICATION
    ========================================================= */
 
+
 async function getCurrentUser() {
-  const { data, error } =
-    await getSupabase().auth.getUser();
+  try {
+    const { data, error } =
+      await getSupabase().auth.getUser();
 
-  if (error) {
-    console.error("Unable to retrieve current user:", error);
-    return null;
+    if (error) {
+      console.error(
+        "[PIPEWISE AUTH ERROR] getUser failed:",
+        error
+      );
+      throw error;
+    }
+
+    if (!data?.user) {
+      console.error(
+        "[PIPEWISE AUTH ERROR] Supabase returned no user."
+      );
+    }
+
+    return data?.user || null;
+
+  } catch (error) {
+    console.error(
+      "[PIPEWISE AUTH FATAL ERROR]",
+      error
+    );
+    throw error;
   }
-
-  return data?.user || null;
 }
 
 async function getCurrentSession() {

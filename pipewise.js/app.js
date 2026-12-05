@@ -243,19 +243,33 @@ function normalizePlan(plan) {
   return value;
 }
 
+f
 function getPageName() {
-  return (
+  let name =
     window.location.pathname
       .split("/")
-      .pop()
-      .toLowerCase() || "index.html"
-  );
+      .filter(Boolean)
+      .pop() || "index.html";
+
+  name = name.toLowerCase();
+
+  // Restore .html for Cloudflare clean URLs
+  if (!name.includes(".")) {
+    name += ".html";
+  }
+
+  return name;
 }
+
 
 function redirectTo(page) {
   if (!page) return;
-  window.location.replace(page);
+
+  const target = "/" + String(page).replace(/^\/+/, "");
+
+  window.location.replace(target);
 }
+
 
 function getLoginPageForCurrentPage() {
   const role = normalizeRole(

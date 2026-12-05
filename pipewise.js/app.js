@@ -811,77 +811,99 @@ async function assertCompanyAction(permissionName) {
    8. PAGE ACCESS PROTECTION
    ========================================================= */
 
+
 async function checkPageAccess() {
-  if (accessCheckRunning) return false;
+  if (accessCheckRunning) {
+    console.warn("[Pipewise Debug] Access check already running");
+    return false;
+  }
 
   accessCheckRunning = true;
 
   try {
     const page = getPageName();
+    console.log("[Pipewise Debug] Current page:", page);
 
     if (PIPEWISE_PUBLIC_PAGES.has(page)) {
+      console.log("[Pipewise Debug] Public page: allowed");
       return true;
     }
 
+    console.log("[Pipewise Debug] Checking Supabase session...");
+
     const session = await getCurrentSession();
 
+    console.log("[Pipewise Debug] Session exists:", !!session);
+    console.log("[Pipewise Debug] Session user exists:", !!session?.user);
+
     if (!session?.user) {
+      console.error("[Pipewise Debug] No active session");
       redirectTo("owner-login.html");
       return false;
     }
 
-    const membership =
-      await getCurrentMembership(true);
+    console.log("[Pipewise Debug] Checking company membership...");
+
+    const membership = await getCurrentMembership(true);
+
+    console.log("[Pipewise Debug] Membership exists:", !!membership);
+    console.log("[Pipewise Debug] Company ID exists:", !!membership?.companyId);
+    console.log("[Pipewise Debug] Role:", membership?.role || "none");
 
     if (!membership) {
-      showPipewiseMessage(
-        "Your account is not linked to a company.",
-        "warning"
-      );
-
+      console.error("[Pipewise Debug] No company membership");
       redirectTo("employee-login.html");
       return false;
     }
 
     if (page === "dashboard.html") {
+      console.log("[Pipewise Debug] Dashboard access allowed");
       return true;
     }
 
     const requiredPermission =
       PIPEWISE_PAGE_PERMISSIONS[page];
 
-    // Default deny: unknown protected pages are not allowed.
     if (
       !Object.prototype.hasOwnProperty.call(
         PIPEWISE_PAGE_PERMISSIONS,
         page
       )
     ) {
-      console.warn("No page permission configured:", page);
+      console.error("[Pipewise Debug] Page permission not configured:", page);
       redirectTo("dashboard.html");
       return false;
     }
 
-    if (!requiredPermission) return true;
+    if (!requiredPermission) {
+      console.log("[Pipewise Debug] No additional permission required");
+      return true;
+    }
 
-    const allowed =
-      await hasPermission(requiredPermission);
+    console.log("[Pipewise Debug] Checking permission:", requiredPermission);
+
+    const allowed = await hasPermission(requiredPermission);
+
+    console.log("[Pipewise Debug] Permission allowed:", allowed);
 
     if (!allowed) {
-      showPipewiseMessage(
-        "You do not have access to this page.",
-        "warning"
-      );
-
+      console.error("[Pipewise Debug] Permission denied");
       redirectTo("dashboard.html");
       return false;
     }
 
+    console.log("[Pipewise Debug] Page access allowed");
     return true;
+
+  } catch (error) {
+    console.error("[Pipewise Debug] ACCESS CHECK ERROR:", error);
+    throw error;
+
   } finally {
     accessCheckRunning = false;
   }
 }
+
 
 async function protectDashboard() {
   return checkPageAccess();

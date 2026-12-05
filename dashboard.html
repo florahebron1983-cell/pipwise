@@ -554,48 +554,116 @@ async function loadMetrics(){
     catch(error){console.warn("Learning progress unavailable:",error);$("progressCount").textContent="—";}
   }else $("progressCount").textContent="—";
 }
-async function start(){
-  if(started)return;
-  started=true;
 
-  try{
-    if(!db)throw new Error("Pipewise database client is unavailable. Check app.js.");
+async function start() {
+  if (started) return;
+  started = true;
 
-    if(
-      typeof window.getCurrentSession!=="function" ||
-      typeof window.getCurrentMembership!=="function"
-    ){
-      throw new Error("Pipewise account services could not be loaded.");
+  const debug = (step, details = "") => {
+    console.error("[PIPEWISE DEBUG]", step, details);
+
+    let panel = document.getElementById("pipewiseDebugPanel");
+
+    if (!panel) {
+      panel = document.createElement("pre");
+      panel.id = "pipewiseDebugPanel";
+      panel.style.cssText = `
+        position:fixed;
+        z-index:999999;
+        left:10px;
+        right:10px;
+        bottom:10px;
+        max-height:45vh;
+        overflow:auto;
+        background:#171717;
+        color:#fff;
+        padding:14px;
+        border:2px solid #ff4545;
+        border-radius:8px;
+        font:12px/1.5 monospace;
+        white-space:pre-wrap;
+      `;
+      document.body.appendChild(panel);
     }
+
+    panel.textContent +=
+      "\n[" + new Date().toISOString() + "] " +
+      step + "\n" + String(details) + "\n";
+  };
+
+  try {
+    debug("STEP 1", "Dashboard initialization started");
+
+    if (!db) {
+      throw new Error("Database client is missing");
+    }
+
+    debug("STEP 2", "Checking Supabase session");
 
     const session = await window.getCurrentSession();
-    user = session?.user || null;
 
-    if(!user){
-      console.error("Dashboard: No active Supabase session.");
-      window.location.replace("owner-login.html");
-      return;
+    debug(
+      "STEP 3",
+      session?.user
+        ? "Session found. User ID: " + session.user.id
+        : "NO ACTIVE SESSION"
+    );
+
+    if (!session?.user) {
+      throw new Error(
+        "Supabase session is missing. Dashboard cannot identify the logged-in user."
+      );
     }
+
+    user = session.user;
+
+    debug("STEP 4", "Checking company membership");
 
     membership = await window.getCurrentMembership(true);
 
-    if(!membership?.companyId){
-      throw new Error("Your account is not connected to a company workspace.");
+    debug(
+      "STEP 5",
+      membership
+        ? JSON.stringify(membership)
+        : "Company membership is NULL"
+    );
+
+    if (!membership?.companyId) {
+      throw new Error(
+        "Company membership missing. Check company_members table and user_id."
+      );
     }
+
+    debug("STEP 6", "Loading dashboard permissions");
 
     renderProfile();
     await loadPermissions();
     renderPermissionPanel();
     applyPermissions();
+
+    debug("STEP 7", "Loading company data");
+
     await loadCompany();
     await loadTeam();
     await loadMetrics();
 
-  }catch(error){
-    console.error("Pipewise dashboard error:",error);
-    showMessage(error?.message||"Unable to load your workspace. Please refresh.");
+    debug("SUCCESS", "Dashboard loaded successfully");
+
+  } catch (error) {
+    debug(
+      "DASHBOARD ERROR",
+      (error?.message || String(error)) +
+      "\nName: " + (error?.name || "Unknown") +
+      "\nStack: " + (error?.stack || "Not available")
+    );
+
+    showMessage(
+      "PIPEWISE DEBUG ERROR: " +
+      (error?.message || "Unknown error")
+    );
   }
 }
+
     if(!membership?.companyId)throw new Error("Your account is not connected to a company workspace.");
     renderProfile();
     await loadPermissions();

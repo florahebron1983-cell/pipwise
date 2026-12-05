@@ -3032,18 +3032,17 @@ function initializeAuthListener() {
       Promise.resolve().then(async () => {
         const page = getPageName();
 
-        if (event === "SIGNED_OUT" || !session?.user) {
-          const loginPage =
-            getLoginPageForCurrentPage();
+        if (event === "SIGNED_OUT") {
+  const loginPage = getLoginPageForCurrentPage();
 
-          clearPipewiseAuthCache();
+  clearPipewiseAuthCache();
 
-          if (!PIPEWISE_PUBLIC_PAGES.has(page)) {
-            redirectTo(loginPage);
-          }
+  if (!PIPEWISE_PUBLIC_PAGES.has(page)) {
+    redirectTo(loginPage);
+  }
 
-          return;
-        }
+  return;
+}
 
         const validEvents = [
           "SIGNED_IN",

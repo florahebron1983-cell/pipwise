@@ -243,7 +243,7 @@ function normalizePlan(plan) {
   return value;
 }
 
-f
+
 function getPageName() {
   let name =
     window.location.pathname

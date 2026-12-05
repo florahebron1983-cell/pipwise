@@ -555,13 +555,47 @@ async function loadMetrics(){
   }else $("progressCount").textContent="—";
 }
 async function start(){
-  if(started)return;started=true;
+  if(started)return;
+  started=true;
+
   try{
     if(!db)throw new Error("Pipewise database client is unavailable. Check app.js.");
-    if(typeof window.getCurrentUser!=="function"||typeof window.getCurrentMembership!=="function")throw new Error("Pipewise account services could not be loaded.");
-    user=await window.getCurrentUser();
-    if(!user){window.location.replace("owner-login.html");return;}
-    membership=await window.getCurrentMembership(true);
+
+    if(
+      typeof window.getCurrentSession!=="function" ||
+      typeof window.getCurrentMembership!=="function"
+    ){
+      throw new Error("Pipewise account services could not be loaded.");
+    }
+
+    const session = await window.getCurrentSession();
+    user = session?.user || null;
+
+    if(!user){
+      console.error("Dashboard: No active Supabase session.");
+      window.location.replace("owner-login.html");
+      return;
+    }
+
+    membership = await window.getCurrentMembership(true);
+
+    if(!membership?.companyId){
+      throw new Error("Your account is not connected to a company workspace.");
+    }
+
+    renderProfile();
+    await loadPermissions();
+    renderPermissionPanel();
+    applyPermissions();
+    await loadCompany();
+    await loadTeam();
+    await loadMetrics();
+
+  }catch(error){
+    console.error("Pipewise dashboard error:",error);
+    showMessage(error?.message||"Unable to load your workspace. Please refresh.");
+  }
+}
     if(!membership?.companyId)throw new Error("Your account is not connected to a company workspace.");
     renderProfile();
     await loadPermissions();

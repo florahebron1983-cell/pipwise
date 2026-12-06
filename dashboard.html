@@ -664,17 +664,7 @@ async function start() {
   }
 }
 
-    if(!membership?.companyId)throw new Error("Your account is not connected to a company workspace.");
-    renderProfile();
-    await loadPermissions();
-    renderPermissionPanel();
-    applyPermissions();
-    await loadCompany();
-    await loadTeam();
-    await loadMetrics();
-  }catch(error){console.error("Pipewise dashboard error:",error);showMessage(error?.message||"Unable to load your workspace. Please refresh.");}
-}
-
+    
 /* Keep permission-controlled links visible so restricted clicks can show a clear notice. */
 document.addEventListener("click",event=>{
   const link=event.target.closest("a[data-permission]");
